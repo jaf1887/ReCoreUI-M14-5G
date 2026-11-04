@@ -1,0 +1,3 @@
+device/samsung/m14xq/sepolicy/vendor/property_contexts
+ro.build.oneui u:object_r:m14xq_prop:s0
+ro.product.oneui.version u:object_r:m14xq_prop:s0

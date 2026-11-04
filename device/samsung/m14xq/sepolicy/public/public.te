@@ -1,0 +1,4 @@
+device/samsung/m14xq/sepolicy/vendor/public.te
+type m14xq_public, domain;
+
+allow m14xq_public m14xq_prop:property_service get;

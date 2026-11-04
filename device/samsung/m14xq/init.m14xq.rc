@@ -1,0 +1,43 @@
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+import /init.qcom.rc
+import /init.qcom.usb.rc
+import /init.target.rc
+import /init.recovery.qcom.rc
+
+on early-init
+    start ueventd
+    setprop ro.build.product m14xq
+    setprop ro.product.device m14xq
+    setprop ro.product.model SM-M146B/DS
+    setprop ro.product.brand samsung
+    setprop ro.product.manufacturer samsung
+    setprop ro.product.name m14xq
+    setprop ro.product.board sm6225
+    setprop ro.hardware keaton
+
+on init
+    sysclktz 0
+    write /proc/sys/kernel/hung_task_timeout_secs 0
+
+    # One UI properties
+    setprop ro.build.oneui 6.1
+    setprop ro.product.oneui.version 6.1
+    setprop ro.samsung.oneui.theme.enable true
+    setprop ro.samsung.oneui.home.enable true
+    setprop ro.samsung.oneui.enable true
+
+on post-fs-data
+    # One UI framework setup
+    setprop persist.sys.oneui.theme light
+    setprop persist.sys.oneui.home.enable true
+
+on boot
+    # Start Samsung services
+    start secril-rild
+    start sec_settle
+
+on property:sys.boot_completed=1
+    # One UI services ready
+    setprop sys.oneui.boot.completed 1

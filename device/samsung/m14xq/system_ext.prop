@@ -1,0 +1,5 @@
+# System_ext properties for m14xq
+
+# One UI
+persist.sys.oneui.theme=light
+ro.samsung.oneui.enable=true

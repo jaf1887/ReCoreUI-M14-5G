@@ -1,0 +1,6 @@
+device/samsung/m14xq/sepolicy/vendor/property.te
+type m14xq_prop, property_type;
+type m14xq_oneui_prop, property_type;
+
+allow m14xq_prop m14xq_oneui_prop:property_service set;
+allow m14xq_oneui_prop m14xq_prop:property_service get;

@@ -1,0 +1,5 @@
+device/samsung/m14xq/sepolicy/vendor/private.te
+type m14xq_private, domain;
+type m14xq_private_exec, exec_type, file_type, mlstrustedobject;
+
+init_daemon_domain(m14xq_private)

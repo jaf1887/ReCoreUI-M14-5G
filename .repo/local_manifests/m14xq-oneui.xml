@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Galaxy M14 5G One UI 6.1 Port Manifest -->
+  <!-- Source: LineageOS 21 (Android 14) + One UI 6.1 from S24 FE -->
+
+  <remote name="lineageos" fetch="https://github.com/LineageOS" />
+  <remote name="samsung" fetch="https://github.com/SamsungDevices" />
+
+  <!-- LineageOS base -->
+  <project remote="lineageos" name="android_build" path="build" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_device_lineage_common" path="device/lineage/common" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_device_qcom_common" path="device/qcom/common" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_audio" path="hardware/qcom/audio" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_display" path="hardware/qcom/display" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_media" path="hardware/qcom/media" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_data" path="hardware/qcom/data" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_telephony" path="hardware/qcom/telephony" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_wlan" path="hardware/qcom/wlan" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_power" path="hardware/qcom/power" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_bt" path="hardware/qcom/bt" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_gps" path="hardware/qcom/gps" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_hardware_qcom_nfc" path="hardware/qcom/nfc" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_packages_apps_Settings" path="packages/apps/Settings" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_packages_apps_LineageParts" path="packages/apps/LineageParts" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_packages_modules_VPN" path="packages/modules/VPN" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_frameworks_base" path="frameworks/base" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_system_core" path="system/core" revision="lineage-21.0" />
+  <project remote="lineageos" name="android_system_sepolicy" path="system/sepolicy" revision="lineage-21.0" />
+
+  <!-- Samsung common Exynos 1380 / SM6225 -->
+  <project remote="samsung" name="android_device_samsung_exynos1380-common" path="device/samsung/exynos1380-common" revision="lineage-21.0" />
+  <project remote="samsung" name="android_device_samsung_sm6225-common" path="device/samsung/sm6225-common" revision="lineage-21.0" />
+
+  <!-- Galaxy M14 5G device tree (this port) -->
+  <project name="android_device_samsung_m14xq" path="device/samsung/m14xq" revision="main" />
+  <project name="proprietary_vendor_samsung_m14xq" path="vendor/samsung/m14xq" revision="main" />
+
+  <!-- Kernel -->
+  <project remote="samsung" name="android_kernel_samsung_sm6225" path="kernel/samsung/sm6225" revision="lineage-21.0" />
+
+  <!-- Vendor security patch level -->
+  <project remote="lineageos" name="android_vendor_lineage" path="vendor/lineage" revision="lineage-21.0" />
+
+  <!-- One UI 6.1 common framework -->
+  <project name="device_samsung_oneui-common" path="device/samsung/oneui-common" revision="main" />
+
+</manifest>

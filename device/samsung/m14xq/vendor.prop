@@ -1,0 +1,27 @@
+# Vendor properties for m14xq
+
+# One UI
+ro.product.oneui.version=6.1
+ro.samsung.oneui.theme.enable=true
+ro.samsung.oneui.home.enable=true
+
+# RIL
+persist.radio.add_power_save=1
+persist.radio.custom_ecclist=1,0,0,1
+persist.radio.enable_ecsfb=1
+persist.radio.rat_on=release
+ril.subscription.types=NV,RUIM
+ril.ecclist=911,112,999,000,08,110,118,119,1100
+
+# Audio
+ro.vendor.audio.sdk.fluencetype=fluence
+persist.vendor.audio.fluence.speaker=true
+persist.vendor.audio.fluence.voicecall=true
+
+# Camera
+persist.vendor.camera.expose.aux=1
+
+# Samsung
+ro.samsung.model.name=SM-M146B
+ro.samsung.build.country=XX
+ro.samsung.build.language=en

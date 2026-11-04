@@ -1,0 +1,4 @@
+device/samsung/m14xq/sepolicy/vendor/file_contexts
+/vendor/bin/samsung-ril u:object_r:m14xq_exec:s0
+/vendor/lib/hw/camera.sm6225\.so u:object_r:m14xq_exec:s0
+/vendor/lib64/hw/camera.sm6225\.so u:object_r:m14xq_exec:s0

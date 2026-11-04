@@ -1,0 +1,7 @@
+device/samsung/m14xq/sepolicy/vendor/file.te
+type m14xq_firmware_file, fs_type, mlstrustedobject;
+type m14xq_modem_file, fs_type;
+type m14xq_nvram_file, fs_type;
+
+genfscon vfat /firmware u:object_r:m14xq_firmware_file:s0
+genfscon vfat /persist u:object_r:m14xq_modem_file:s0

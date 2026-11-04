@@ -1,0 +1,15 @@
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# fstab for m14xq (sm6225)
+
+# src                  mount_point          type       options                                       fs_mgr_flags
+/boot                  /boot                vfat       defaults                                      wait,slotselect,ramdisk
+/dtbo                  /dtbo                vfat       defaults                                      wait
+/system                /system              ext4       ro,noatime                                    wait,check,logical
+/vendor                /vendor              ext4       ro,noatime                                    wait,check,logical
+/product               /product             ext4       ro,noatime                                    wait,check,logical
+/system_ext            /system_ext          ext4       ro,noatime                                    wait,check,logical
+/cache                 /cache               ext4       noatime,nosuid,nodev                          wait,check
+/data                  /data                f2fs       noatime,nosuid,nodev,encryptable=footer       wait,check,quota
+/frp                   /frp                 ext4       ro,noatime                                    wait

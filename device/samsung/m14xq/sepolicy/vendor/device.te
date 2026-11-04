@@ -1,0 +1,5 @@
+device/samsung/m14xq/sepolicy/vendor/device.te
+type m14xq_device, device_type;
+type m14xq_modem_device, device_type;
+
+gencon m14xq_device /dev/socket/... u:object_r:m14xq_device:s0
