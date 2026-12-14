@@ -253,7 +253,7 @@
       "patch": "2026-08-05",
       "soc": "s5e9925",
       "build": "S711BXXSIGZH9",
-      "status": "Existing unpacked property files, provenance pending",
+      "status": "All five Odin MD5 trailers passed. Existing unpacked tree linkage and publisher authenticity unverified.",
       "android": 16,
       "device": "r11s",
       "layout": {
@@ -332,6 +332,13 @@
             ]
           }
         }
+      },
+      "odin_sha256": {
+        "CP": "24a05cac0a72847d303742394b94a2e1638c6911b789edec88ccaceec6326578",
+        "CSC": "277ca7f84cb8686b351611fa71f1744e2bc9b04b60225efd0cee3d9959380f65",
+        "AP": "de85959b72435cccf9ee8cf61fbec4868138bc95bae584aa474edbe6f1268964",
+        "HOME_CSC": "bce76f6ae3bf5035cde1b18bc2f20869a17f1f1ead17aee8a9dbe3eedc339e5d",
+        "BL": "63cbabc98fbf24011ee5b00bdb6fdc06d2348813b7b656fea4c045df2bce3dc6"
       }
     }
   }

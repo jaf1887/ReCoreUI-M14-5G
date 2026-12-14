@@ -11,3 +11,6 @@ The vendor thermal manifest declares android.hardware.thermal HIDL 1.0 and 2.0 p
 Stock ssrm.jar classes.dex contains /dev/freezer/abnormal/tasks, battery temperature and SIOP paths, thermistor alternatives and CPU policy paths. String presence does not establish the failing call or the existence of these nodes at runtime. libcfms.ssrm.samsung.so needs libhyperintf.so and libprocessgroup.so among other libraries. Check symbols and linker namespaces before changing userspace.
 
 Run python3 scripts/port9/thermal.py ~/recore9/m14-tree --baseline scripts/port9/m14-f-thermal.json on the extracted target and repeat against staged Core. This checks specific file hashes and policy selection only. Runtime safety remains untested.
+
+## Secondary reference exclusion
+The S711BXXSIGZH9 selector is siop_r11s_exynos2200. Its Device Health Manager APK includes assets/siop_default and assets/siop_model. No resource called res/raw/siop_m14x_s5e8535.xml appeared in the APK directory. Asset contents have not been resolved. Changing the selector alone cannot demonstrate that this service loads the M14 policy. Exclude this donor service from the port.

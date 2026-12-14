@@ -14,7 +14,8 @@
     "Boot header inspection",
     "M14 six EROFS trees extracted",
     "M14 SIOP policy match",
-    "M14 VINTF inventory"
+    "M14 VINTF inventory",
+    "S711BXXSIGZH9 trailer checks and HAL comparison"
   ],
   "pending": [
     "Input verification",
@@ -45,7 +46,7 @@
     "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "3c1df5b981d53206a73a58459a66d81aaf6fbc14",
+  "last_successful_commit": "befcbdbbfe9fa8789c12aa2c188019fb35c45125",
   "build": "Development, no images",
   "tests": [
     "13 WSL cases passed",

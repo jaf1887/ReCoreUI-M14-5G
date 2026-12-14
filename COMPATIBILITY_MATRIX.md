@@ -28,3 +28,23 @@ Samsung release records establish OS families only. Upstream m14x configuration 
 | Power | AIDL IPower 2, HIDL thermal 1.0 and 2.0 | Preserve target and test physically |
 
 The older S711BXXSIGZH9 reference uses s5e9925, device r11s and a 12,002,000,896-byte group including optics and prism. Its 9,849,319,424 bytes of used extents exceed the M14 group. Its partition layout cannot be reused. No M17 image has been measured.
+
+## Selected device manifest declarations
+
+These entries precede SKU selection and override resolution. M17 remains unmeasured. Keep M14 implementations and validate the M17 framework against them.
+
+| HAL | M14 F | S23 FE GZH9 |
+|---|---|---|
+| android.hardware.camera.provider | aidl 1  ICameraProvider/internal/0 | hidl 2.6 @2.6::ICameraProvider/legacy/0 ICameraProvider/legacy/0 |
+| android.hardware.biometrics.fingerprint | aidl 2 IFingerprint/default | hidl 2.1  IBiometricsFingerprint/default |
+| android.hardware.thermal | hidl 1.0,2.0 @1.0::IThermal/default,@2.0::IThermal/default IThermal/default / hidl  @1.0::IThermal/default,@2.0::IThermal/default  override | hidl 1.0,2.0 @1.0::IThermal/default,@2.0::IThermal/default IThermal/default / hidl  @1.0::IThermal/default,@2.0::IThermal/default  override |
+| vendor.samsung.hardware.thermal | hidl 1.0  ISehThermal/default | hidl 1.0  ISehThermal/default |
+| android.hardware.power | aidl 2 IPower/default | aidl  IPower/default |
+| android.hardware.usb | hidl 1.3  IUsb/default | hidl 1.3  IUsb/default |
+| android.hardware.bluetooth | hidl 1.1 @1.1::IBluetoothHci/default IBluetoothHci/default | hidl 1.0 @1.0::IBluetoothHci/default IBluetoothHci/default |
+| android.hardware.sensors | hidl 2.0  ISensors/default | hidl 2.0  ISensors/default |
+| android.hardware.security.keymint | aidl 2 IKeyMintDevice/default,IRemotelyProvisionedComponent/default IKeyMintDevice/default,IRemotelyProvisionedComponent/default override | aidl  IKeyMintDevice/default,IKeyMintDevice/strongbox,IRemotelyProvisionedComponent/default IKeyMintDevice/default,strongbox,IRemotelyProvisionedComponent/default override |
+| android.hardware.health | aidl 1 IHealth/default | hidl 2.1 @2.1::IHealth/default IHealth/default / hidl  @2.1::IHealth/default  override |
+| android.hardware.wifi | hidl 1.6  IWifi/default | hidl 1.5  IWifi/default |
+| android.hardware.nfc | hidl 1.2  INfc/default | hidl 1.2  INfc/default |
+| android.hardware.gnss | aidl 2 IGnss/default IGnss/default | hidl 1.1 @1.1::IGnss/default IGnss/default / hidl 2.1 @2.1::IGnss/default IGnss/default |
