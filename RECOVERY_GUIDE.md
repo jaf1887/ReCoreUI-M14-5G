@@ -1,0 +1,2 @@
+# Recovery prerequisites
+Remain on the current binary while matching stock. Confirm Download Mode access and obtain a verified official package for the exact M14 variant with a permitted rollback index before testing. Never use donor radio, PIT, EFS or bootloader. If boot fails, stop repeated trials and use Samsung-supported recovery or service. Expect possible data loss. Do not relock with custom partitions.

@@ -1,0 +1,3 @@
+# SSRM triage
+Upstream objectives/m14x/m14x.sh selects siop_m14x_s5e8535. Verify the actual stock policy and all thermal zones before reuse. The A14x ssrm_fix.sh inserts rcClean after sysfs reads in ProcessRestrictionManager. The substitution can repeat on rerun. Do not apply it to M17 without reproducing the empty freezer task input and inspecting the method and caller.
+Compare stock and Core service PIDs, stack traces, thermal HAL zone units, CPU/GPU limits, charging current and battery temperature under matching conditions. Separate parser errors from missing nodes or SELinux denials. Stop on abnormal heating, charging or sensor failure. No fixes validated.

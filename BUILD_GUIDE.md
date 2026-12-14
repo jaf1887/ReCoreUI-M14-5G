@@ -1,0 +1,16 @@
+# Core input validation
+Use Ubuntu x86_64 with Python 3.10+, e2fsprogs, erofs-utils, android-sdk-libsparse-utils and lz4. Run from the repository root. Put all firmware on private Linux storage. Check underlying host free space as WSL reports virtual capacity.
+
+```sh
+bash build.sh --check-port9
+mkdir -p ~/recore9
+python3 scripts/port9/intake.py archive primary "$M17_ZIP" "$TRUSTED_SHA256" ~/recore9/m17
+python3 scripts/port9/images.py ~/recore9/m17/AP-super.img.lz4 ~/recore9/super.raw "$SOURCE_LIMIT_BYTES"
+python3 scripts/port9/intake.py properties "$SYSTEM_BUILD_PROP"
+```
+
+Use a separately trusted digest. ZIP CRC and local hashes alone cannot authenticate a source. Repeat archive intake with target and secondary roles in separate directories. Strict filename rules may require review for regional packages. The AP image example assumes that name exists in inventory.json. Set a positive expansion ceiling from verified layout evidence. Never infer M14 capacity from M17 geometry.
+
+Before the property check, review LP metadata and unpack logical images using verified tools. Locate unmodified system properties. SDK 37 and Samsung encoding 90000 are expected values pending extraction. Missing or partition-specific keys require manual reconciliation. Do not rewrite properties. The check alone cannot prove authenticity.
+
+The inherited 8.5 path is blocked. No packaging command is available. Preserve originals and resume in fresh output paths after failures.

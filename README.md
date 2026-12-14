@@ -1,3 +1,9 @@
+# ReCoreUI 9 Ultra — Development
+
+M14 5G research branch. No flashable release. See [build checks](BUILD_GUIDE.md), [status](PROJECT_STATUS.md) and [security](SECURITY.md). The original 8.5 documentation below is historical. Do not follow its build or installation steps for this port.
+
+---
+
 ## About ReCore-Revamp
 
 ReCore-Revamp is a maintained fork of [ReCoreUI](https://github.com/KrrishJaat/ReCoreUI), a OneUI port framework for Samsung phones. It patches supported Samsung firmware builds and generates a flashable ROM package with minimal manual intervention.

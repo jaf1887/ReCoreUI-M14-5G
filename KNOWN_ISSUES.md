@@ -1,0 +1,2 @@
+# Open investigations
+No installed build. Upstream marks M14 untested. Review ae61271 and 213c219 against the exact kernel before any USB OTG changes. Reproduce speaker gain, Bluetooth calls, camera recording, black screen, Eye Comfort Shield, LockStar, call screening, gestures, reboots, SystemUI, notifications, missing services, SSRM, charging and idle drain on stock and Core before assigning causes.
