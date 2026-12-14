@@ -1,0 +1,18 @@
+{
+  "upstream": "9541962eb12a511d368c917c6a3fa426711a4f45",
+  "target": "m14x",
+  "profiles": {
+    "Core": [
+      "target",
+      "primary"
+    ],
+    "Ultra": [
+      "target",
+      "primary",
+      "secondary"
+    ]
+  },
+  "enabled_modules": [],
+  "release": "Development",
+  "outputs": []
+}

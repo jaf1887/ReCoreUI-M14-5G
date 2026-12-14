@@ -33,3 +33,15 @@ __pycache__/
 !.github/
 !.github/workflows/
 !.github/workflows/**
+
+/local9/
+*.img
+*.lz4
+*.zip
+*.tar.md5
+*.pem
+*.key
+*.jks
+*.p12
+*.enc4
+*.log

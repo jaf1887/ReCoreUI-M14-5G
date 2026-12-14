@@ -1,0 +1,47 @@
+{
+  "target": {
+    "model": "SM-M146B",
+    "csc": "INS",
+    "build": "M146BXXSGDZK3",
+    "android": 15,
+    "oneui": null,
+    "patch": "2026-11-05",
+    "binary": "G",
+    "record": "https://doc.samsungmobile.com/SM-M146B/026611230407/eng.html",
+    "source": "https://samfw.com/firmware/SM-M146B/INS",
+    "status": "catalogue only",
+    "bytes": null,
+    "sha256": null,
+    "extracted": false
+  },
+  "primary": {
+    "model": "SM-M176B",
+    "csc": "INS",
+    "build": "M176BXXS8DZK6",
+    "android": 17,
+    "oneui": "9",
+    "patch": "2026-11-05",
+    "binary": "8",
+    "record": "https://doc.samsungmobile.com/SM-M176B/035791251015/eng.html",
+    "source": "https://samfw.com/firmware/SM-M176B/INS",
+    "status": "catalogue only",
+    "bytes": null,
+    "sha256": null,
+    "extracted": false
+  },
+  "secondary": {
+    "model": "SM-S711B",
+    "csc": "INS",
+    "build": "S711BXXSKGZK1",
+    "android": 16,
+    "oneui": null,
+    "patch": "2026-11-05",
+    "binary": "K",
+    "record": "https://doc.samsungmobile.com/SM-S711B/028041231011/eng.html",
+    "source": "https://samfw.com/firmware/SM-S711B/INS",
+    "status": "catalogue only",
+    "bytes": null,
+    "sha256": null,
+    "extracted": false
+  }
+}
