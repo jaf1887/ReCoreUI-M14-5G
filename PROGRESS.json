@@ -59,7 +59,7 @@
     "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
   },
   "branch": "9.0-nexus",
-  "last_successful_commit": "79ac8ae5e7232ad27811da00814465544f49c603",
+  "last_successful_commit": "2042db23de62c728a2764646b52e6477af7118a9",
   "build": "Development, no images",
   "tests": [
     "28 WSL fixture cases passed",
@@ -79,6 +79,8 @@
     "repository": "https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G",
     "backup": "backup/pre-nexus-20261214",
     "previous_branch": "9.0-m17-ultra",
-    "status": "Local implementation complete, publication checks pending"
+    "status": "Published and verified on GitHub. Firmware remains in development.",
+    "default_branch": "9.0-nexus",
+    "source_checks": "https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/runs/49320561824"
   }
 }
