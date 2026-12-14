@@ -216,6 +216,60 @@
       "patch": "2026-09-05",
       "soc": "s5e8535",
       "vintf_level": 7
+    },
+    "avb_embedded_key_audit": {
+      "vbmeta": {
+        "signature": true,
+        "flags": 0,
+        "rollback_index": 0,
+        "checks": {
+          "boot": true,
+          "bootloader": true,
+          "fld": true,
+          "harx": true,
+          "init_boot": true,
+          "keystorage": true,
+          "ldfw": true,
+          "recovery": true,
+          "tzsw": true,
+          "vendor_boot": true,
+          "odm": true,
+          "product": true,
+          "system": true,
+          "system_dlkm": true,
+          "vendor": true,
+          "vendor_dlkm": true
+        }
+      },
+      "dtbo": {
+        "signature": true,
+        "flags": 0,
+        "rollback_index": 0,
+        "checks": {
+          "dtbo": true
+        }
+      },
+      "prism": {
+        "signature": true,
+        "flags": 0,
+        "rollback_index": 0,
+        "checks": {
+          "prism": false
+        }
+      },
+      "optics": {
+        "signature": true,
+        "flags": 0,
+        "rollback_index": 0,
+        "checks": {
+          "optics": false
+        }
+      }
+    },
+    "vendor_boot_dlkm": {
+      "load_list_lines": 296,
+      "modules": 296,
+      "vermagic": "5.15.197-android13-3-31192385 SMP preempt mod_unload modversions aarch64"
     }
   },
   "primary": {

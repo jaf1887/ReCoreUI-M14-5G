@@ -8,3 +8,7 @@ All ten host cases passed after adding metadata corruption, range, overlap, grou
 
 ## Extracted reference
 All 13 cases passed after adding SIOP mapping, duplicate entry and missing charging component tests. The binary F reference passed the static thermal baseline comparison. The LP reader reconstructed six partition images. Ubuntu erofs-utils 1.7.1 fsck.erofs extracted all six as an unprivileged user. The device VINTF scan recorded 79 declarations including overrides. This is an inventory only. No framework matrix check was possible.
+
+## Binary F boot chain
+
+17 of 19 partition checks passed with the embedded AVB key. The two CSC failures are detailed in SECURITY.md. This reference is unsuitable for release sign-off. The v4 vendor_boot ramdisk table contains platform and DLKM fragments. The latter contains 296 kernel modules with matching stock vermagic and 296 load-list lines. This includes mali_kbase, exynos_thermal_v2, dwc3-exynos-usb and M14x FT8720 and NT36672C panel modules. Matching vermagic does not establish runtime ABI compatibility.
