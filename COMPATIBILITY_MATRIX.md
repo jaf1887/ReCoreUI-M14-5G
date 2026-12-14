@@ -48,3 +48,7 @@ These entries precede SKU selection and override resolution. M17 remains unmeasu
 | android.hardware.wifi | hidl 1.6  IWifi/default | hidl 1.5  IWifi/default |
 | android.hardware.nfc | hidl 1.2  INfc/default | hidl 1.2  INfc/default |
 | android.hardware.gnss | aidl 2 IGnss/default IGnss/default | hidl 1.1 @1.1::IGnss/default IGnss/default / hidl 2.1 @2.1::IGnss/default IGnss/default |
+
+## Model identity checks
+
+[Google Play supported devices](https://storage.googleapis.com/play_public/supported_devices.html) lists SM-M146B as m14x, SM-M176B as a17x and SM-S711B as r11s. The a17x identifier is shared with SM-A176B and SM-E176B among others. Require both the M17 model and its Samsung PDA. Confirm the vendor property layout on the original M17 before accepting it. The reference HTML SHA-256 was 428e765495e7d1fd48dd257f27d5a15314207fe7f099a6cf35fb150d5f5ade6d.

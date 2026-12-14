@@ -16,6 +16,14 @@
 #
 
 set -o pipefail
+case "${1:-}" in
+    --prepare-port9|--compare-core)
+        task=prepare
+        [[ "$1" == --compare-core ]] && task=core
+        shift
+        exec python3 "$(dirname "$0")/scripts/port9/$task.py" "$@"
+        ;;
+esac
 if [[ "${1:-}" == "--check-port9" ]]; then
     exec python3 -m unittest discover -s "$(dirname "$0")/scripts/port9" -v
 fi

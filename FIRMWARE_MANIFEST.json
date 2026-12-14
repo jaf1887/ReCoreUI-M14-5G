@@ -284,7 +284,9 @@
         "path": "system/system/apex/com.google.android.art_compressed.apex",
         "sha256": "532bfe5de73077f172caa28ebd18e8466406d7b8938724f748f1eb81f370bcf4"
       }
-    }
+    },
+    "play_device": "m14x",
+    "device_record": "https://storage.googleapis.com/play_public/supported_devices.html"
   },
   "primary": {
     "model": "SM-M176B",
@@ -299,7 +301,9 @@
     "status": "catalogue only",
     "bytes": null,
     "sha256": null,
-    "extracted": false
+    "extracted": false,
+    "play_device": "a17x",
+    "device_record": "https://storage.googleapis.com/play_public/supported_devices.html"
   },
   "secondary": {
     "model": "SM-S711B",
@@ -408,6 +412,8 @@
         "HOME_CSC": "bce76f6ae3bf5035cde1b18bc2f20869a17f1f1ead17aee8a9dbe3eedc339e5d",
         "BL": "63cbabc98fbf24011ee5b00bdb6fdc06d2348813b7b656fea4c045df2bce3dc6"
       }
-    }
+    },
+    "play_device": "r11s",
+    "device_record": "https://storage.googleapis.com/play_public/supported_devices.html"
   }
 }

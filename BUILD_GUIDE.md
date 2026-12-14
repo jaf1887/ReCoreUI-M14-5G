@@ -1,6 +1,27 @@
 # Core input validation
 Use Ubuntu x86_64 with Python 3.10+, e2fsprogs, erofs-utils, android-sdk-libsparse-utils and lz4. Run from the repository root. Put all firmware on private Linux storage. Check underlying host free space as WSL reports virtual capacity.
 
+## Resumable Core analysis
+
+These commands produce analysis trees and static reports only. Supply original archives, a separately established donor SHA-256, AOSP avbtool.py pinned in scripts/port9/avb_audit.py and fsck.erofs 1.7.1 with directory extraction. Run inside WSL in a private Linux directory outside the repository for outputs. Use the repository root for the commands. Prefer an unprivileged user. The shell refuses a legacy build by default.
+
+```sh
+set -eu
+R="$HOME/recore9"
+F_SHA=8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707
+bash build.sh --check-port9
+bash build.sh --prepare-port9 target "$M14_ZIP" "$F_SHA" "$R/prepared-f"
+bash build.sh --compare-core "$R/prepared-f" "$R/avbtool.py" "$R/erofs/bin/fsck.erofs" --stock-control
+bash build.sh --prepare-port9 primary "$M17_ZIP" "$TRUSTED_SHA256" "$R/prepared-m17"
+bash build.sh --compare-core "$R/prepared-f" "$R/avbtool.py" "$R/erofs/bin/fsck.erofs" --primary "$R/prepared-m17" --sha256 "$TRUSTED_SHA256"
+```
+
+The local F digest pins the inspected sample only. Its CSC AVB failures remain open. The preparation stage checks archive identity, unpacks containers and reconstructs logical images. Reuse the same arguments to resume. Each stage publishes a directory only after completing its output fingerprint. A modified checkpoint requires investigation and a fresh destination. Keep the workspace private. Fingerprints detect accidental changes and cannot authenticate a compromised cache. Do not move or edit checkpoint directories. Events are recorded in events.jsonl.
+
+The comparison stage checks the logical partitions against embedded vbmeta_system, extracts EROFS, checks the two firmware identities, compares the target thermal baseline and looks for the level 7 framework matrix. The provider search combines the target hardware with the chosen framework. Read the generated summary.json, native.json and device.json together. The estimate substitutes source system and product sizes in the target layout. It excludes future patches, alignment and regeneration overhead. Missing platform packages or incompatible formats stop analysis. A passed comparison cannot authorise installation or substitute for checkvintf, kernel testing or physical acceptance. The donor path awaits a real M17 archive.
+
+## Individual diagnostic commands
+
 ```sh
 bash build.sh --check-port9
 mkdir -p ~/recore9
