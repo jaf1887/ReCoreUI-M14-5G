@@ -47,3 +47,17 @@ python3 scripts/port9/csc_check.py ~/recore9/avbtool.py ~/recore9/avb-raw
 ```
 
 The kernel comparison applies only to the arm64 Android 13 5.15 kernel line and the two pinned requirement files. It does not evaluate Samsung-specific requirements. The CSC diagnostic expects one signed SHA-256 tree per raw partition, validates every tree level and reports 4096-byte data block indices. It exits nonzero on any mismatch. Never treat a matching embedded key as independent proof of provenance.
+
+## Native dependency comparison
+
+Use WSL on Linux storage with binutils, e2fsprogs, util-linux and the pinned AOSP avbtool.py. Use fresh output paths. Keep the two M14 arguments for the stock reference. For the donor comparison, replace only the framework tree and its APEX directory with their M17 equivalents.
+
+```sh
+R="$HOME/recore9"
+python3 scripts/port9/apex_scan.py "$R/m14-tree" "$R/verified-apex-f" "$R/avbtool.py" &&
+python3 scripts/port9/native.py "$R/m14-tree" "$R/m14-tree" "$R/verified-apex-f" > "$R/elf-f.json"
+```
+
+The APEX reader checks the embedded key and AVB payload before unprivileged debugfs extraction. It supports the observed Android runtime, ART and VNDK 33 packaging. It does not establish trust in the APK certificate or mount an APEX. A missing VNDK 33 package requires explicit compatibility review.
+
+The ELF tool uses readelf without executing target binaries. It scans vendor/bin/hw ELF roots and both bitness variants of the two SSRM libraries. It checks candidate providers, ARM class and strong dynamic imports. Missing names or symbols return a nonzero status. It approximates library search paths, including vendor hw directories and shared LLNDK lists. It does not model every linker namespace, load order, runtime dlopen, Java binding, ABI layout or SELinux rule. Verify actual services on hardware.

@@ -270,6 +270,20 @@
       "load_list_lines": 296,
       "modules": 296,
       "vermagic": "5.15.197-android13-3-31192385 SMP preempt mod_unload modversions aarch64"
+    },
+    "apex_payloads": {
+      "com.android.runtime": {
+        "path": "system/system/apex/com.android.runtime.apex",
+        "sha256": "06f6a2b28ca89ef4dfc27730177ffeb5c35011dd5bd7a35e0cb16e5e8a79849a"
+      },
+      "com.android.vndk.v33": {
+        "path": "system/system/system_ext/apex/com.android.vndk.v33.apex",
+        "sha256": "dbc42499348cabadbd2a6d25cf623dbd70de9c35462babba81da0ea981aa5c0b"
+      },
+      "com.android.art": {
+        "path": "system/system/apex/com.google.android.art_compressed.apex",
+        "sha256": "532bfe5de73077f172caa28ebd18e8466406d7b8938724f748f1eb81f370bcf4"
+      }
     }
   },
   "primary": {

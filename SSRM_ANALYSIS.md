@@ -14,3 +14,5 @@ Run python3 scripts/port9/thermal.py ~/recore9/m14-tree --baseline scripts/port9
 
 ## Secondary reference exclusion
 The S711BXXSIGZH9 selector is siop_r11s_exynos2200. Its Device Health Manager APK includes assets/siop_default and assets/siop_model. No resource called res/raw/siop_m14x_s5e8535.xml appeared in the APK directory. Asset contents have not been resolved. Changing the selector alone cannot demonstrate that this service loads the M14 policy. Exclude this donor service from the port.
+
+The stock vendor compatibility matrix requires vendor-ndk 33. The thermal service graph selects libbase, libc++, libcamera_metadata, libcutils, libhardware, libhidlbase and libutils from the VNDK 33 APEX. The power service selects libbase, libc++, libcutils and libutils there. The system device health SSRM library imports libnativehelper from ART in both ARM ABIs. Retain these as comparison points for the M17 scan. Library name matches alone do not justify transplanting an older APEX.
