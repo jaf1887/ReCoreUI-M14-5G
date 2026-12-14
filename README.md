@@ -1,8 +1,10 @@
 # ReCoreUI 9 Ultra — Development
 
-M14 5G research branch. No flashable release. See [build checks](BUILD_GUIDE.md), [status](PROJECT_STATUS.md) and [security](SECURITY.md). The original 8.5 documentation below is historical. Do not follow its build or installation steps for this port.
+**Main development device — Samsung Galaxy M14 5G (SM-M146B, `m14x`).** Physical validation is pending. The Galaxy M17 5G supplies the intended Android 17 / One UI 9 base. The Galaxy S23 FE is a secondary donor for individually reviewed features. No flashable release. See [build checks](BUILD_GUIDE.md), [status](PROJECT_STATUS.md) and [security](SECURITY.md). The original 8.5 documentation below is historical. Do not follow its build or installation steps for this port.
 
 ---
+
+<details><summary>Historical upstream 8.5 documentation</summary>
 
 ## About ReCore-Revamp
 
@@ -24,9 +26,9 @@ To provide a modular, device-adaptive OneUI port framework that can patch suppor
 
 | Device | Model | Build objective | Status |
 |---|---|---|---|
-| Galaxy A14 5G | SM-A146B | `a14x` | Main development device |
+| Galaxy A14 5G | SM-A146B | `a14x` | Upstream only |
 | Galaxy A14 5G (Latin America) | SM-A146M | `a146m` | Untested |
-| Galaxy M14 5G | SM-M146B | `m14x` | Untested |
+| Galaxy M14 5G | SM-M146B | `m14x` | Main development device, physical tests pending |
 | Galaxy F14 5G | SM-E146B | `f14x` | Untested |
 
 "Untested" means the build is set up but has not been checked on a real phone by the maintainer. Expect bugs and report them.
@@ -136,3 +138,5 @@ This is an independent project and is not affiliated with or endorsed by Samsung
 *If ReCore-Revamp helped you, consider supporting the project*
 
 </div>
+
+</details>
