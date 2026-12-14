@@ -14,3 +14,25 @@ Use a separately trusted digest. ZIP CRC and local hashes alone cannot authentic
 Before the property check, review LP metadata and unpack logical images using verified tools. Locate unmodified system properties. SDK 37 and Samsung encoding 90000 are expected values pending extraction. Missing or partition-specific keys require manual reconciliation. Do not rewrite properties. The check alone cannot prove authenticity.
 
 The inherited 8.5 path is blocked. No packaging command is available. Preserve originals and resume in fresh output paths after failures.
+
+## Dynamic partition inspection
+
+After normalising a single-device raw super image, run the following in WSL with a fresh output directory.
+
+```sh
+python3 scripts/port9/logical.py ~/recore9/m14.raw --extract ~/recore9/m14-lp
+```
+
+The reader checks geometry, slot zero metadata and its backup, table hashes, extents, capacity and group usage. It requires 4096-byte logical blocks and one physical device. Other slots are unexamined. Review layout.json and validate each filesystem separately. Do not build to the donor layout.
+
+Use erofs-utils 1.7.1 or a reviewed newer version supporting --extract=DIR. For each EROFS partition extract into a new private directory as an unprivileged user. These analysis trees do not preserve all labels or ownership for rebuilding.
+
+```sh
+for part in vendor odm vendor_dlkm system_dlkm system product; do
+  fsck.erofs --extract="$TREE/$part" "$LP/$part.img" || exit 1
+done
+python3 scripts/port9/vintf.py "$TREE" > "$HOME/recore9/m14-vintf.json"
+python3 scripts/port9/thermal.py "$TREE" --baseline scripts/port9/m14-f-thermal.json
+```
+
+The loop assumes the binary F layout only. Set TREE and LP to the new extraction directory and logical image directory before running. The inventory does not merge overrides, select SKU manifests or replace Android checkvintf.

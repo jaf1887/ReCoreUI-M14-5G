@@ -1,3 +1,9 @@
-# Development
+# ReCoreUI 9 Ultra · Development
 
-Source checkpoint 10003fa2cbcea180b305f9c87eb3d392e5ca5c6f. See PROGRESS.json for blockers and git log for later reporting commits. Samsung records confirm M17 One UI 9. M14 F is provisional. S23 FE Android 16 is isolated. No verified archives or packages. WSL host tests only.
+**Main development device — Galaxy M14 5G (SM-M146B, m14x)**
+
+The binary F reference M146BXXSFDZI1 passed ZIP integrity checks and all five embedded Odin checksums. An independently authenticated digest and the phone's full build and board revision remain outstanding. No device writes have been performed.
+
+The M17 INS catalogue confirms Android 17 and One UI 9. Its firmware payload is still missing. The local S23 FE reference is Android 16 and remains isolated. No release package exists.
+
+See [firmware evidence](FIRMWARE_MANIFEST.json), [progress](PROGRESS.json) and [host tests](TEST_REPORT.md).

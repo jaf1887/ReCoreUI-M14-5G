@@ -4,7 +4,7 @@
     "csc": "INS",
     "build": "M146BXXSFDZI1",
     "android": 15,
-    "oneui": null,
+    "oneui": "7.0",
     "patch": "2026-09-05",
     "binary": "F",
     "record": "https://doc.samsungmobile.com/SM-M146B/026611230407/eng.html",
@@ -107,6 +107,115 @@
       "recovery": 2,
       "vendor_boot": 4,
       "init_boot": 4
+    },
+    "layout": {
+      "device": "super",
+      "capacity": 8287944704,
+      "slots": 2,
+      "slot": 0,
+      "metadata_size": 65536,
+      "alignment": 1048576,
+      "groups": [
+        {
+          "name": "default",
+          "maximum": 0,
+          "used": 0
+        },
+        {
+          "name": "group_basic",
+          "maximum": 8283750400,
+          "used": 7852240896
+        }
+      ],
+      "partitions": {
+        "system": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 5517877248,
+          "runs": [
+            [
+              1048576,
+              5517877248
+            ]
+          ],
+          "sha256": "09aef060768c986bd2ac0d05cd16b05205fa9e1eed7b09274cfdf93f4c673062",
+          "filesystem": "erofs"
+        },
+        "odm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 1396736,
+          "runs": [
+            [
+              5519704064,
+              1396736
+            ]
+          ],
+          "sha256": "8369e600534fcb7bcfe59a2ffbc5136cf818c3c76f3b38e127af417befa8756d",
+          "filesystem": "erofs"
+        },
+        "product": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 1646886912,
+          "runs": [
+            [
+              5521801216,
+              1646886912
+            ]
+          ],
+          "sha256": "48a4b1f9946ae5db6d58575218625610dac68a689674cf2eb04f27788ed82355",
+          "filesystem": "erofs"
+        },
+        "system_dlkm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 348160,
+          "runs": [
+            [
+              7169114112,
+              348160
+            ]
+          ],
+          "sha256": "2f87c5210df1ccfd21e009c28d4d9b72d4b04843810b4c638aaa7670d920f9fa",
+          "filesystem": "erofs"
+        },
+        "vendor": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 685383680,
+          "runs": [
+            [
+              7170162688,
+              685383680
+            ]
+          ],
+          "sha256": "84c452357d52ffc5e8975a970fb505fa3eb4ef34e00fbdc6e9ec53dade865083",
+          "filesystem": "erofs"
+        },
+        "vendor_dlkm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 348160,
+          "runs": [
+            [
+              7855931392,
+              348160
+            ]
+          ],
+          "sha256": "c53d4035671c89f8d80cdbb5848f163f785a29b580dd863fe130abe47bb7d6a2",
+          "filesystem": "erofs"
+        }
+      }
+    },
+    "vendor": {
+      "egl": "mali",
+      "sdk": 33,
+      "board": "erd8535",
+      "device": "m14x",
+      "patch": "2026-09-05",
+      "soc": "s5e8535",
+      "vintf_level": 7
     }
   },
   "primary": {
@@ -146,7 +255,84 @@
       "build": "S711BXXSIGZH9",
       "status": "Existing unpacked property files, provenance pending",
       "android": 16,
-      "device": "r11s"
+      "device": "r11s",
+      "layout": {
+        "device": "super",
+        "capacity": 12006195200,
+        "slots": 2,
+        "slot": 0,
+        "metadata_size": 65536,
+        "alignment": 1048576,
+        "groups": [
+          {
+            "name": "default",
+            "maximum": 0,
+            "used": 0
+          },
+          {
+            "name": "group_basic",
+            "maximum": 12002000896,
+            "used": 9849319424
+          }
+        ],
+        "partitions": {
+          "system": {
+            "attributes": 1,
+            "group": "group_basic",
+            "bytes": 7183724544,
+            "runs": [
+              [
+                1048576,
+                7183724544
+              ]
+            ]
+          },
+          "odm": {
+            "attributes": 1,
+            "group": "group_basic",
+            "bytes": 626688,
+            "runs": [
+              [
+                7184842752,
+                626688
+              ]
+            ]
+          },
+          "product": {
+            "attributes": 1,
+            "group": "group_basic",
+            "bytes": 1463422976,
+            "runs": [
+              [
+                7185891328,
+                1463422976
+              ]
+            ]
+          },
+          "vendor": {
+            "attributes": 1,
+            "group": "group_basic",
+            "bytes": 1194868736,
+            "runs": [
+              [
+                8649703424,
+                1194868736
+              ]
+            ]
+          },
+          "vendor_dlkm": {
+            "attributes": 1,
+            "group": "group_basic",
+            "bytes": 6676480,
+            "runs": [
+              [
+                9845080064,
+                6676480
+              ]
+            ]
+          }
+        }
+      }
     }
   }
 }

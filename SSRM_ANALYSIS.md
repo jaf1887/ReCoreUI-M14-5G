@@ -1,3 +1,13 @@
 # SSRM triage
 Upstream objectives/m14x/m14x.sh selects siop_m14x_s5e8535. Verify the actual stock policy and all thermal zones before reuse. The A14x ssrm_fix.sh inserts rcClean after sysfs reads in ProcessRestrictionManager. The substitution can repeat on rerun. Do not apply it to M17 without reproducing the empty freezer task input and inspecting the method and caller.
 Compare stock and Core service PIDs, stack traces, thermal HAL zone units, CPU/GPU limits, charging current and battery temperature under matching conditions. Separate parser errors from missing nodes or SELinux denials. Stop on abnormal heating, charging or sensor failure. No fixes validated.
+
+## Stock M146BXXSFDZI1 evidence
+
+The selector in system/system/etc/floating_feature.xml resolves to res/raw/siop_m14x_s5e8535.xml inside SamsungDeviceHealthManagerService.apk. The same package also contains an A14x resource. The target policy uses SKIN for AP, CHG, CHG+DISPLAY, CP, DISPLAY and WIFI. CAM uses LRP. These are policy names, not confirmed physical sensor mappings.
+
+The vendor thermal manifest declares android.hardware.thermal HIDL 1.0 and 2.0 plus Samsung ISehThermal 1.0. The init service sec-thermal-1-0 runs as system. power-samsung.xml declares AIDL IPower version 2. Preserve these contracts and validate against the M17 framework matrix.
+
+Stock ssrm.jar classes.dex contains /dev/freezer/abnormal/tasks, battery temperature and SIOP paths, thermistor alternatives and CPU policy paths. String presence does not establish the failing call or the existence of these nodes at runtime. libcfms.ssrm.samsung.so needs libhyperintf.so and libprocessgroup.so among other libraries. Check symbols and linker namespaces before changing userspace.
+
+Run python3 scripts/port9/thermal.py ~/recore9/m14-tree --baseline scripts/port9/m14-f-thermal.json on the extracted target and repeat against staged Core. This checks specific file hashes and policy selection only. Runtime safety remains untested.

@@ -1,0 +1,19 @@
+{
+  "components": {
+    "AP": "SKIN",
+    "CAM": "LRP",
+    "CHG": "SKIN",
+    "CHG+DISPLAY": "SKIN",
+    "CP": "SKIN",
+    "DISPLAY": "SKIN",
+    "WIFI": "SKIN"
+  },
+  "policy": "res/raw/siop_m14x_s5e8535.xml",
+  "sha256": "597e550157644f0a15cef77419bed8506c5ca9471485e85e2538e493cdf72030",
+  "vendor_sha256": {
+    "vendor/bin/hw/vendor.samsung.hardware.thermal@1.0-service": "556553dcd1dff62433048f1608bb5609ff5553bd0688055f89d7f4c6a2b1fdae",
+    "vendor/etc/init/vendor.samsung.hardware.thermal@1.0-service.rc": "684d6339ce3fa2d746b33cba3288577e48117be2c7516bc7a5d83efdd252795e",
+    "vendor/etc/vintf/manifest/power-samsung.xml": "d0dfa418a5735e9e6cc2652fb68c67442c71dae16e061390e35c35be4049f97e",
+    "vendor/etc/vintf/manifest/vendor.samsung.hardware.thermal@1.0-manifest.xml": "3f5b1c78f8a06eb25ae5b4e873a010802ec8bd6546091095c5fdee22b45e1566"
+  }
+}
