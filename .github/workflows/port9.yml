@@ -1,15 +1,37 @@
-name: Port source checks
+name: Nexus source build
 on:
+  push:
+    branches: [9.0-nexus]
+  pull_request:
+    branches: [9.0-nexus]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  fixtures:
+  checks:
+    name: Source, documentation and fixtures
     runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check out source only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          sparse-checkout: scripts/port9
-      - run: sudo apt-get update && sudo apt-get install -y erofs-utils e2fsprogs android-sdk-libsparse-utils lz4
-      - run: python3 -m unittest discover -s scripts/port9 -v
+          sparse-checkout: |
+            scripts/port9
+            docs
+            assets/brand
+            .github
+      - name: Install host tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y e2fsprogs erofs-utils android-sdk-libsparse-utils lz4 python3-markdown-it librsvg2-bin
+      - name: Check sources and branding
+        run: |
+          bash -n build.sh
+          python3 -m compileall -q scripts/port9
+          /usr/bin/python3 .github/check_docs.py
+      - name: Run synthetic firmware tests
+        run: bash build.sh --check-port9
