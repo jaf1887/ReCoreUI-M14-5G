@@ -2,17 +2,19 @@
   "target": {
     "model": "SM-M146B",
     "csc": "INS",
-    "build": "M146BXXSGDZK3",
+    "build": "M146BXXSFDZI1",
     "android": 15,
     "oneui": null,
-    "patch": "2026-11-05",
-    "binary": "G",
+    "patch": "2026-09-05",
+    "binary": "F",
     "record": "https://doc.samsungmobile.com/SM-M146B/026611230407/eng.html",
     "source": "https://samfw.com/firmware/SM-M146B/INS",
     "status": "catalogue only",
     "bytes": null,
     "sha256": null,
-    "extracted": false
+    "extracted": false,
+    "latest_catalogue": "M146BXXSGDZK3",
+    "match": "India binary F reported, full build and hardware revision pending"
   },
   "primary": {
     "model": "SM-M176B",

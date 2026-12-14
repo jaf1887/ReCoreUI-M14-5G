@@ -16,6 +16,11 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--check-port9" ]]; then
+    exec python3 -m unittest discover -s "$(dirname "$0")/scripts/port9" -v
+fi
+echo "Legacy 8.5 disabled on this branch. Port under development. See BUILD_GUIDE.md." >&2
+exit 2
 
 RECOREUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export RECOREUI

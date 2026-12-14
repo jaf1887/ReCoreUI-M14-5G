@@ -5,7 +5,10 @@
   "completed": [
     "Fork",
     "Sparse checkout",
-    "Samsung INS catalogue lookup"
+    "Samsung INS catalogue lookup",
+    "WSL image tools",
+    "Container intake",
+    "F candidate lookup"
   ],
   "pending": [
     "Input verification",
@@ -23,16 +26,19 @@
     "FOTA XML denied in WSL"
   ],
   "blockers": [
-    "Target revision unknown",
+    "Indian binary F reported, verify exact build and board",
     "No verified archives",
     "No attached authorised ADB target"
   ],
   "paths": {},
   "checksums": {},
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "9541962eb12a511d368c917c6a3fa426711a4f45",
+  "last_successful_commit": "28b2f56587c5efcb4bc9fee8a6382aaf45cb206e",
   "build": "Development, no images",
-  "tests": [],
+  "tests": [
+    "6 WSL fixture tests passed",
+    "Legacy build refused with status 2"
+  ],
   "artifacts": [],
-  "next": "Confirm target and acquire authorised firmware with trusted digests"
+  "next": "Obtain authorised M176BXXS8DZK6 archive and trusted digest, run intake"
 }
