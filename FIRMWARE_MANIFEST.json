@@ -9,12 +9,105 @@
     "binary": "F",
     "record": "https://doc.samsungmobile.com/SM-M146B/026611230407/eng.html",
     "source": "https://samfw.com/firmware/SM-M146B/INS",
-    "status": "catalogue only",
-    "bytes": null,
-    "sha256": null,
-    "extracted": false,
+    "status": "Local ZIP CRC and five Odin MD5 checks passed. Publisher authenticity unverified.",
+    "bytes": 6677657910,
+    "sha256": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707",
+    "extracted": true,
     "latest_catalogue": "M146BXXSGDZK3",
-    "match": "India binary F reported, full build and hardware revision pending"
+    "match": "India binary F reported, full build and hardware revision pending",
+    "containers": {
+      "BL-ldfw.img.lz4": {
+        "bytes": 294605,
+        "sha256": "39d7d5e9ff925320fe6725151f16c7ee14783de55762dec7363aed0702c4c8a8"
+      },
+      "BL-tzsw.img.lz4": {
+        "bytes": 737851,
+        "sha256": "c314cddac06aa63fd026fa2f8811804ecab36aa8bc9ce288ab80152a47fb0c5a"
+      },
+      "BL-tzar.img.lz4": {
+        "bytes": 3249170,
+        "sha256": "b734bc772e2dfc773b1ed0aee5ae8dc5fb3788e84c3a5ca06d2e77859663a389"
+      },
+      "BL-vbmeta.img.lz4": {
+        "bytes": 4213,
+        "sha256": "dbe59b50ecd7702184e21dea93a925948f9998c00f2b5ef7bac660d2c5d19d1d"
+      },
+      "BL-ssp.img.lz4": {
+        "bytes": 769927,
+        "sha256": "d0c7d6024000048d81b40294973308bf0c42a752320c6603a2efb58be326638e"
+      },
+      "AP-boot.img.lz4": {
+        "bytes": 24690879,
+        "sha256": "9673c5acfa05d72982336fb0cf61d680d8da04c7c60642d4c4f574453bb1c72a"
+      },
+      "AP-init_boot.img.lz4": {
+        "bytes": 2542248,
+        "sha256": "c8814a407ca15ca4d401f2d30da4e5c668cf6382c44a16f68354e2b52617bfcc"
+      },
+      "AP-vendor_boot.img.lz4": {
+        "bytes": 14654113,
+        "sha256": "696483868b610dc1b2c3167a009ddf3a2960fcbfe635a6cff40780674aee9150"
+      },
+      "AP-dtbo.img.lz4": {
+        "bytes": 213502,
+        "sha256": "5bc270ff99164fc66de9f0b1987e925cb7325fdd9a4696ba26c0f1695d2e3929"
+      },
+      "AP-recovery.img.lz4": {
+        "bytes": 56476786,
+        "sha256": "f99ef81048877261f49ad793874f2a6f0b259dec954464c01dc224c38882c9ea"
+      },
+      "AP-super.img.lz4": {
+        "bytes": 5029602612,
+        "sha256": "20212546dc8e7444b802c623c55cd135325aa97ff95d4d17c92f713b9f9eea87"
+      },
+      "AP-userdata.img.lz4": {
+        "bytes": 1277315994,
+        "sha256": "0300e8851574e291b3bed75062f481410373baf576ccd49898d2ed8d8e04700e"
+      },
+      "AP-vbmeta.img.lz4": {
+        "bytes": 4213,
+        "sha256": "dbe59b50ecd7702184e21dea93a925948f9998c00f2b5ef7bac660d2c5d19d1d"
+      },
+      "AP-vbmeta_system.img.lz4": {
+        "bytes": 3031,
+        "sha256": "6962b412c9a0afd74c899a3cd78238728dc4af8c262ed111a84e6650ee561173"
+      },
+      "HOME_CSC-cache.img.lz4": {
+        "bytes": 1385,
+        "sha256": "07eec8c9f83c6b33fa062d90c686b79e4dcee6d8bf9d36d42d8903a1719acc34"
+      },
+      "HOME_CSC-prism.img.lz4": {
+        "bytes": 380087660,
+        "sha256": "9012d2ddead9ebbe36ee9fe7f61a12804e8a699ddde828f4af7260b8eae7a771"
+      },
+      "HOME_CSC-optics.img.lz4": {
+        "bytes": 235555,
+        "sha256": "e1780e1faac69c4a7c33a95b5a54b758af8496b4242b8f690a5d3502a02256fb"
+      },
+      "CSC-cache.img.lz4": {
+        "bytes": 1413,
+        "sha256": "a2dffb43951c963aff38b6b8135ad419161270ebeb62d2f86f23fa742643a391"
+      },
+      "CSC-omr.img.lz4": {
+        "bytes": 1129,
+        "sha256": "35e485fa58e27133081cf14f7ec6be4b37914f4f82a77f7ac442081bc1fae4a0"
+      },
+      "CSC-prism.img.lz4": {
+        "bytes": 380087660,
+        "sha256": "9012d2ddead9ebbe36ee9fe7f61a12804e8a699ddde828f4af7260b8eae7a771"
+      },
+      "CSC-optics.img.lz4": {
+        "bytes": 235555,
+        "sha256": "e1780e1faac69c4a7c33a95b5a54b758af8496b4242b8f690a5d3502a02256fb"
+      }
+    },
+    "kernel": "5.15.197-android13-3-31192385",
+    "header_versions": {
+      "boot": 4,
+      "recovery": 2,
+      "vendor_boot": 4,
+      "init_boot": 4
+    }
   },
   "primary": {
     "model": "SM-M176B",
@@ -44,6 +137,16 @@
     "status": "catalogue only",
     "bytes": null,
     "sha256": null,
-    "extracted": false
+    "extracted": false,
+    "local_reference": {
+      "sdk": 36,
+      "oneui": "8.5",
+      "patch": "2026-08-05",
+      "soc": "s5e9925",
+      "build": "S711BXXSIGZH9",
+      "status": "Existing unpacked property files, provenance pending",
+      "android": 16,
+      "device": "r11s"
+    }
   }
 }

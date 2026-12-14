@@ -1,14 +1,17 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
-  "phase": "Foundation / firmware acquisition",
-  "task": "Match target and verify archives",
+  "phase": "Firmware analysis",
+  "task": "Extract binary F logical partitions and compare hardware",
   "completed": [
     "Fork",
     "Sparse checkout",
     "Samsung INS catalogue lookup",
     "WSL image tools",
     "Container intake",
-    "F candidate lookup"
+    "F candidate lookup",
+    "M14 set as main development device on GitHub",
+    "Target archive integrity and Odin extraction",
+    "Boot header inspection"
   ],
   "pending": [
     "Input verification",
@@ -27,16 +30,21 @@
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
-    "No verified archives",
+    "Missing M17 archive and trusted source digests",
     "No attached authorised ADB target"
   ],
-  "paths": {},
-  "checksums": {},
+  "paths": {
+    "target": "~/recore9/m14",
+    "secondary_reference": "../ReCoreUI-Development/references/ReCoreUI-Revamp/firmware/unpacked/SM-S711B"
+  },
+  "checksums": {
+    "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
+  },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "10003fa2cbcea180b305f9c87eb3d392e5ca5c6f",
+  "last_successful_commit": "e75ed6f109adf5e6711a8b2c3d32bd3fd61e92b7",
   "build": "Development, no images",
   "tests": [
-    "6 WSL fixture tests passed",
+    "10 WSL tests passed",
     "Legacy build refused with status 2"
   ],
   "artifacts": [],

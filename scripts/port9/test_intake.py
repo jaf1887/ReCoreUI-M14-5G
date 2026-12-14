@@ -25,7 +25,7 @@ class Intake(unittest.TestCase):
             tar.addfile(entry, io.BytesIO(b"abc"))
         with zipfile.ZipFile(self.file, "w") as z:
             for key in keys:
-                z.writestr(key + "_M176BXXS8DZK6_test.tar.md5", data.getvalue())
+                z.writestr(key + "_M176BXXS8DZK6_test.tar", data.getvalue())
         with self.file.open("rb") as f:
             return intake.digest(f)
 

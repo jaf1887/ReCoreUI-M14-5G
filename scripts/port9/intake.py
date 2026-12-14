@@ -1,5 +1,6 @@
 """Offline Samsung archive intake. No mounting or device writes."""
 import argparse
+from odin import verify
 import hashlib
 import json
 import re
@@ -72,9 +73,15 @@ def inspect(role, archive, expected, dest):
                     raw = out / item.filename
                     with z.open(item) as src, raw.open("xb") as dst:
                         shutil.copyfileobj(src, dst, 4 << 20)
+                    if raw.name.endswith('.md5'):
+                        verify(raw)
                     with tarfile.open(raw, "r:") as tar:
                         for member in tar:
                             name = member.name.removeprefix("./")
+                            if member.isdir() and name == "meta-data":
+                                continue
+                            if member.isfile() and name in ("meta-data/fota.zip", "meta-data/download-list.txt"):
+                                continue
                             if not member.isfile() or "/" in name or "\\" in name:
                                 raise ValueError("unsafe tar entry")
                             if not PART.fullmatch(name):
