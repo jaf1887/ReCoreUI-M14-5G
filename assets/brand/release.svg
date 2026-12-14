@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="22" viewBox="0 0 156 22" role="img" aria-label="release unreleased">
+  <rect width="156" height="22" rx="5" fill="#0B1120"/>
+  <path d="M64 0H151q5 0 5 5v12q0 5-5 5H64Z" fill="#CFDEFA"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="32" y="15" fill="#FFFFFF">release</text>
+    <text x="110" y="15" font-weight="bold" fill="#0B1120">unreleased</text>
+  </g>
+</svg>

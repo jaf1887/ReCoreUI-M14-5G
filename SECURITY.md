@@ -1,4 +1,13 @@
-# Security boundaries
+# ReCoreUI Nexus security
+
+## Reporting a concern
+
+Use GitHub’s private vulnerability reporting form under Security when available. Otherwise contact the maintainer through a private channel listed on [the maintainer profile](https://github.com/jaf1887). If no private channel is available, request one without disclosing the issue. Keep credentials, account identifiers, private logs and exploit details out of public reports.
+
+No supported production release exists. The inherited AOSP test certificate and key match the public Android 15 r1 test pair. Anyone can use that pair. It cannot establish release authenticity and must never be used for a Nexus release. Production keys must remain outside the repository and CI.
+
+## Local analysis
+
 Treat all inputs as untrusted. Use an isolated unprivileged workspace and verified tools. Avoid mounting images. Do not run inherited binaries without provenance checks.
 Unlocking can wipe data and weakens verified boot. Custom firmware may permanently trip Knox. Wallet, Secure Folder, Play Integrity and banking apps may fail. No bypasses. AVB chain, signed rollback indexes, SELinux enforcement, KeyMint, file encryption and patch coverage remain unverified. A newer framework cannot update older vendor security patches.
 

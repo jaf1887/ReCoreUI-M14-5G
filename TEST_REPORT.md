@@ -24,3 +24,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## Stock native baseline
 
 22 local host tests passed. In binary F the runtime, ART and VNDK 33 APEX payloads passed embedded key and tree checks. The ELF graph reached 463 unique files from 47 hardware services and four SSRM library roots. It recorded 4,107 dependency edges and 52,149 distinct strong imports summed across files. No missing candidates remained in this model. Of these imports, 36 matched unversioned global exports in direct providers lacking version definitions. See check_symbol_version in [Android 17 Bionic](https://android.googlesource.com/platform/bionic/+/android-17.0.0_r1/linker/linker_soinfo.cpp) and [Android 15 Bionic](https://android.googlesource.com/platform/bionic/+/android-15.0.0_r1/linker/linker_soinfo.cpp). The report lists those matches separately. Runtime linkage and M17 compatibility remain unverified.
+
+## End-to-end stock control
+
+The local suite reached 28 passing synthetic cases with checkpoint recovery, group capacity and model validation included. A fresh run of `--prepare-port9 target` and `--compare-core --stock-control` reproduced the previous layout and six logical image hashes. The report lists 47 hardware services, 463 unique ELF files and no missing candidates or unresolved strong imports in the model. The only firmware input was M146BXXSFDZI1. The output is explicitly non-flashable. This run does not resolve the separate CSC integrity failures.

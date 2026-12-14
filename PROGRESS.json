@@ -1,7 +1,7 @@
 {
-  "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
+  "objective": "ReCoreUI Nexus 9.0 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Firmware analysis",
-  "task": "Validate the new pipeline with the full binary F reference",
+  "task": "Acquire authorised M17 firmware for Core comparison",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -23,7 +23,9 @@
     "Verified embedded APEX payload keys and trees for runtime, ART and VNDK 33",
     "Stock ELF service and SSRM graph",
     "Google Play model and codename cross-check",
-    "Resumable archive preparation and Core comparison entry points"
+    "Resumable archive preparation and Core comparison entry points",
+    "Full binary F stock control completed on WSL",
+    "Nexus branding, source checks and documentation"
   ],
   "pending": [
     "Input verification",
@@ -56,8 +58,8 @@
   "checksums": {
     "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
   },
-  "branch": "9.0-m17-ultra",
-  "last_successful_commit": "ff21424e715c854bced7613fe763f6c05daf6f9f",
+  "branch": "9.0-nexus",
+  "last_successful_commit": "79ac8ae5e7232ad27811da00814465544f49c603",
   "build": "Development, no images",
   "tests": [
     "28 WSL fixture cases passed",
@@ -71,5 +73,12 @@
     "~/recore9/thermal.json",
     "~/recore9/elf-f.json"
   ],
-  "next": "Obtain authorised M176BXXS8DZK6 archive and trusted digest, run intake"
+  "next": "Obtain authorised M176BXXS8DZK6 archive and trusted digest, run intake",
+  "rebrand": {
+    "objective": "ReCoreUI Nexus — Complete Professional Rebranding and GitHub Portfolio Transformation",
+    "repository": "https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G",
+    "backup": "backup/pre-nexus-20261214",
+    "previous_branch": "9.0-m17-ultra",
+    "status": "Local implementation complete, publication checks pending"
+  }
 }

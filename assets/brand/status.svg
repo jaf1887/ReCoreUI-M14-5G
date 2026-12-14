@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="22" viewBox="0 0 170 22" role="img" aria-label="stage development">
+  <rect width="170" height="22" rx="5" fill="#0B1120"/>
+  <path d="M64 0H165q5 0 5 5v12q0 5-5 5H64Z" fill="#C7B4FF"/>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="32" y="15" fill="#FFFFFF">stage</text>
+    <text x="117" y="15" font-weight="bold" fill="#0B1120">development</text>
+  </g>
+</svg>

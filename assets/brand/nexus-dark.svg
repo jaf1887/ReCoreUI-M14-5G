@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+<title id="title">ReCoreUI Nexus</title>
+<defs>
+<linearGradient id="left" x2="0" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/></linearGradient>
+<linearGradient id="bridge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#87ECFF"/><stop offset=".28" stop-color="#38BDF8"/><stop offset=".62" stop-color="#5480FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+<linearGradient id="right" x2="0" y2="1"><stop stop-color="#BEA9FF"/><stop offset=".37" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5436C5"/></linearGradient>
+</defs>
+<rect width="256" height="256" rx="56" fill="#0B1120"/><g transform="translate(20 20) scale(0.844)">
+<path fill="url(#left)" d="M16 60 66 31V196L16 225Z"/>
+<path fill="url(#right)" d="M190 60 240 31V196L190 225Z"/>
+<path fill="#45249B" d="M190 108 240 165V196L190 225Z"/>
+<path fill="#1642B4" d="M16 60 66 31V149L16 92Z"/>
+<path fill="url(#bridge)" d="M16 60 66 31 240 196 190 225Z"/>
+<path fill="#FFF" opacity=".38" d="M16 60 66 31 240 196 66 35Z"/>
+<path fill="#89ECFF" d="M16 60 20 64V219L16 225Z"/>
+<path fill="#D9CCFF" d="M190 60 240 31 236 38 190 64Z"/>
+<path fill="#38BDF8" d="M85 163 112 189 85 205Z"/>
+<path fill="#8B5CF6" d="M171 93 144 67 171 51Z"/>
+</g>
+</svg>

@@ -4,23 +4,23 @@ setdefault   extraction_speed     default
 
 #ReCoreUI script starts here:
 ui_print " "
-ui_print "Welcome to ReCoreUI Installer!"
+ui_print "ReCoreUI Nexus installer"
 ui_print " "
-ui_print "ReCoreUI  __ROM_VERSION__  for __MODEL_NAME__  "
+ui_print "ReCoreUI Nexus __ROM_VERSION__ for __MODEL_NAME__  "
 ui_print " "
-ui_print "ReCoreUI is coded by @KrrishJaat "
+ui_print "Based on ReCoreUI by @KrrishJaat and ReCoreUI-Revamp "
 ui_print " "
 ui_print "Build: __ROM_VERSION__"
 
 # Install
-   ui_print "Installing ROM.... .It will take some time."
+   ui_print "Installing ReCoreUI Nexus. This may take several minutes."
    ui_print "Do not cancel or force reboot until installation is complete."
 
    update_zip super.img $(find_block super)
 
 __EXTRA_ASSERTS__
 
-   ui_print "ReCoreUI successfully installed."
+   ui_print "ReCoreUI Nexus installer finished. Boot verification is pending."
 
 
 # Ending

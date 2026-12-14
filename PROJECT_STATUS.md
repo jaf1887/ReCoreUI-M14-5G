@@ -1,11 +1,11 @@
-# ReCoreUI 9 Ultra — M14x Edition
+# ReCoreUI Nexus 9.0 Ultra
 
-**Development**
+**Development · Galaxy M14 5G · SM-M146B**
 
-**Main development device — Galaxy M14 5G (SM-M146B, m14x)**
+The binary F control run completed on Linux. It reproduced six logical image hashes and found candidate libraries for the stock hardware services. The [test report](TEST_REPORT.md) records what was measured. The regional `prism` and `optics` integrity failures still prevent acceptance of the complete stock reference.
 
-The binary F reference M146BXXSFDZI1 passed ZIP integrity checks and all five embedded Odin checksums. An independently authenticated digest and the phone's full build and board revision remain outstanding. No device writes have been performed.
+Samsung lists One UI 9 for the [M17 INS build](https://doc.samsungmobile.com/SM-M176B/035791251015/eng.html). The archive is still needed for donor analysis. The local S23 FE reference uses Android 16 and remains isolated. The handset’s full build and board revision are unconfirmed.
 
-The M17 INS catalogue confirms Android 17 and One UI 9. Its firmware payload is still missing. The local S23 FE reference is Android 16 and remains isolated. No release package exists.
+No Core or Ultra image has been built, released or physically tested. The source workflow runs synthetic tests. It does not upload firmware.
 
-See [firmware evidence](FIRMWARE_MANIFEST.json), [progress](PROGRESS.json) and [host tests](TEST_REPORT.md).
+[Project overview](docs/PROJECT_OVERVIEW.md) · [Open issues](docs/KNOWN_ISSUES.md) · [Roadmap](docs/ROADMAP.md) · [Progress](PROGRESS.json)

@@ -1,144 +1,95 @@
-# ReCoreUI 9 Ultra — M14x Edition
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-light.png">
+  <img alt="ReCoreUI Nexus for Samsung Galaxy M14 5G. Engineered Beyond Stock." src="assets/brand/banner-light.png" width="100%">
+</picture>
 
-**Development**
+<h1 align="center">ReCoreUI Nexus</h1>
 
-**Main development device — Samsung Galaxy M14 5G (SM-M146B, `m14x`).** Physical validation is pending. The Galaxy M17 5G supplies the intended Android 17 / One UI 9 base. The Galaxy S23 FE is a secondary donor for individually reviewed features. No flashable release. See [build checks](BUILD_GUIDE.md), [status](PROJECT_STATUS.md) and [security](SECURITY.md). The original 8.5 documentation below is historical. Do not follow its build or installation steps for this port.
+<p align="center">
+  <a href="https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/workflows/port9.yml"><img src="https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/actions/workflows/port9.yml/badge.svg?branch=9.0-nexus" alt="GitHub Actions source build and tests"></a>
+  <a href="https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G/releases"><img src="assets/brand/release.svg" alt="Firmware release unavailable"></a>
+  <a href="LICENSE"><img src="assets/brand/licence.svg" alt="MIT licence"></a>
+  <a href="PROJECT_STATUS.md"><img src="assets/brand/status.svg" alt="In development"></a>
+</p>
 
----
+<p align="center">
+  <a href="docs/PROJECT_OVERVIEW.md">Portfolio overview</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="TEST_REPORT.md">Test evidence</a> ·
+  <a href="docs/ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
+</p>
 
-<details><summary>Historical upstream 8.5 documentation</summary>
+ReCoreUI Nexus is an independent firmware project for the **Samsung Galaxy M14 5G**. It builds on [ReCoreUI-Revamp](https://github.com/Abhinav-Sharmaaaa/ReCoreUI-Revamp) and the original ReCoreUI framework. The engineering question is whether a newer Samsung operating system can work with the M14’s existing kernel, hardware services and safety controls.
 
-## About ReCore-Revamp
+> [!IMPORTANT]
+> **Development only. No flashable release exists.** ReCoreUI Nexus 9.0 Ultra is the target release. The build badge covers source checks on a Linux host. No Nexus build has booted on a physical M14.
 
-ReCore-Revamp is a maintained fork of [ReCoreUI](https://github.com/KrrishJaat/ReCoreUI), a OneUI port framework for Samsung phones. It patches supported Samsung firmware builds and generates a flashable ROM package with minimal manual intervention.
+## What works today
 
-The upstream developer has ended support for ReCoreUI. This fork continues it with bug fixes for the Exynos 1330 phones listed below.
+The repository can inspect a firmware archive, recover its logical partitions and check dependencies without writing to a phone. The full stock control used the Indian M14 binary F reference `M146BXXSFDZI1`.
 
-Current release: **ReCore-Revamp 8.5**
+| Question | Evidence from the M14 reference |
+| --- | --- |
+| Can the extraction be reproduced? | A fresh run matched the layout and SHA-256 values of all six logical images. |
+| How much space does stock leave? | The dynamic group has 431,509,504 bytes of nominal headroom before changes. |
+| Can the stock kernel meet the public configuration baseline? | Its embedded configuration matched 267 base and 19 applicable conditional rules for Android 17’s level 7 matrix. |
+| Can we trace hardware services to their libraries? | The static scan covered 47 services and 463 ELF files. The [test report](TEST_REPORT.md) explains the limits of that result. |
+| Is the entire stock reference verified? | **No.** Two regional configuration images failed verified boot checks. See the [security analysis](SECURITY.md). |
 
-### Project Aim
+## Devices and architecture
 
-To provide a modular, device-adaptive OneUI port framework that can patch supported Samsung firmware builds and generate a flashable ROM package with minimal manual intervention.
+| Role | Device | Engineering decision |
+| --- | --- | --- |
+| Sole development target | Galaxy M14 5G · `SM-M146B` · `m14x` | Retain the kernel, vendor interfaces, display, radio, battery and thermal controls. Physical validation is pending. |
+| Planned system donor | Galaxy M17 5G · `SM-M176B` · `a17x` | Samsung lists Android 17 and One UI 9. The archive is still needed to test compatibility. |
+| Optional feature donor | Galaxy S23 FE · `SM-S711B` · `r11s` | The inspected reference runs Android 16. Assess each feature separately after Core works. |
 
-![Logo](readme/recore_banner.png)
+**Core** is the proposed baseline for boot, calls, cameras, encryption, charging and thermal tests. **Ultra** will add only features with evidence that their dependencies, permissions and hardware requirements are satisfied. No Galaxy AI feature has been demonstrated on the target.
 
----
+[Hardware matrix](COMPATIBILITY_MATRIX.md) · [Thermal policy](SSRM_ANALYSIS.md) · [Galaxy AI assessment](GALAXY_AI_COMPATIBILITY.md) · [Firmware references](FIRMWARE_MANIFEST.json)
 
-## Supported devices
+## Run the source checks
 
-| Device | Model | Build objective | Status |
-|---|---|---|---|
-| Galaxy A14 5G | SM-A146B | `a14x` | Upstream only |
-| Galaxy A14 5G (Latin America) | SM-A146M | `a146m` | Untested |
-| Galaxy M14 5G | SM-M146B | `m14x` | Main development device, physical tests pending |
-| Galaxy F14 5G | SM-E146B | `f14x` | Untested |
+Use Ubuntu or WSL2 with Python 3.10 or later, Git, Bash and the image utilities below. These tests use synthetic inputs. No firmware download, connected phone or signing key is required.
 
-"Untested" means the build is set up but has not been checked on a real phone by the maintainer. Expect bugs and report them.
+```bash
+git clone --filter=blob:none --sparse --branch 9.0-nexus https://github.com/jaf1887/ReCoreUI-Nexus-M14-5G.git
+cd ReCoreUI-Nexus-M14-5G
+git sparse-checkout set scripts/port9 docs assets/brand .github
+sudo apt-get update
+sudo apt-get install -y e2fsprogs erofs-utils android-sdk-libsparse-utils lz4
+bash build.sh --check-port9
+```
 
----
+The [build guide](BUILD_GUIDE.md) covers the separate, local workflow for inspecting authorised firmware. It verifies the input identity, checks partition metadata, extracts filesystems and compares native dependencies. Intermediate results stay outside Git.
 
-## Fixes in this fork
+## Installation and safety
 
-- Fixed a black screen at the lowest brightness setting: the minimum backlight is no longer 0.
-- Fixed the Samsung Camera crashing when switching to Video:
-  - removed camera feature flags that this camera version cannot handle;
-  - corrected the image codec entry to the version the camera app accepts, while keeping each device's own camera list.
+**Do not flash anything from this branch.** The installation method and recovery path remain unverified. Unlocking can erase data and permanently affect Knox. Samsung Wallet, Secure Folder, banking apps and device integrity checks may stop working.
 
-## Known issues
+Never use a donor bootloader, modem, partition table or EFS on the M14. Keep thermal protection and charging controls intact. Read the [installation prerequisites](INSTALL_GUIDE.md), [recovery notes](RECOVERY_GUIDE.md) and [known issues](docs/KNOWN_ISSUES.md).
 
-- Bluetooth call audio (calls and microphone use over Bluetooth) may fail while music playback works.
-- UPI and banking apps may refuse to run, because an unlocked bootloader cannot pass the stricter Play Integrity checks.
-- Overall smoothness on devices with about 6 GB of RAM or less can be lower than stock.
-- The kernel is a community build (see credits), not Samsung's stock kernel.
+## What comes next
 
----
+1. Verify the exact M17 firmware and compare it with the M14 hardware interfaces.
+2. Build Core and check filesystem sizes, security policy, encryption and recovery.
+3. Test on the M14 under controlled conditions. Measure boot time, heat and battery use against stock.
+4. Evaluate Ultra additions individually and retain a rollback path for each.
 
-## ✨ Features
+See the [development roadmap](docs/ROADMAP.md) for acceptance criteria. Contributions should include a reproducible test, the affected model and a clear account of what changed. Start with the [contributor guide](CONTRIBUTING.md).
 
-###  AI
-- Selected AI features inspired by flagship Galaxy devices.
+## Lineage and licence
 
-### Misc
-- Selected flagship features 
-- Battery health and charging cycles info
-- Multiuser support enabled
-- Dialogue booster AI in sound
-- Fullscreen wallpaper on Always On Display
-- Adaptive color tone
-- Outdoor mode
-- Custom font support 
-- Official status in device information
-- Modular debloat system
-- Bluetooth library patched
-- Samsung encryption removed
-- Fixed Knox apps (Secure Folder,Secure WiFi,Private Share,Health etc)
-- Fixed samsung wearables 
-- Disabled secure screenshot detection
-- Fixed SmartView
-- Unlimited google photos storage with original quality 
-- Enables some hidden device features
-- And many more!
+Maintained by [jaf1887](https://github.com/jaf1887). Based on **Abhinav-Sharmaaaa’s ReCoreUI-Revamp** and **Krrish Jaat’s ReCoreUI**. The [credits](docs/UPSTREAM_CREDITS.md) distinguish inherited work from the Nexus additions.
 
-\* DeX via HDMI not available for devices without USB-C DP support
-
-### CSC Features
-- Network speed Meter
-- AppLock support
-- Data usage display on notification shade
-- App blocker and permission manager
-- AltZlife
-- Native call recording
-- And many more 
+The project carries the [MIT licence](LICENSE), copyright © 2026 Krrish Jaat. Third-party tools retain their own terms. Samsung firmware and trademarks remain the property of their respective owners. This project has no affiliation with Samsung or Google.
 
 ---
 
-## Special Thanks
-
-This project wouldn't be possible without the incredible work of:
-
-- **[Salvo Giangreco](https://github.com/salvogiangri)** - The man behind the **[UN1CA](https://github.com/salvogiangri/UN1CA)** project and a true leader in the Samsung community. The initial ideas and inspiration that influenced early OneUI port development. 
-- **[SameerAlSahab](https://github.com/SameerAlSahab)** - The initial ideas and inspiration behind the original framework of [AstroROM](https://github.com/SameerAlSahab/ProjectAstro).
-- **[KrrishJaat](https://github.com/KrrishJaat)** - Creator of the original ReCoreUI, which this fork continues.
-- **[BlassGO](https://github.com/BlassGO)** - For his Dynamic Installer.
-- **[Danda420](https://github.com/Danda420)** - For his genfscontexts.
-- **[jesec](https://github.com/jesec)** - For samfirm.js , which we use to download the latest firmwares.
-- **[3arthur6](https://github.com/3arthur6)** - For bluetooth library patcher.
-- **[soulr344](https://github.com/soulr344/OMCDecoder)** - For omc decoder.
-- **[Pritam](https://github.com/nostalgiceagle)** - For fp patch and helping us to boot 8.5 on exynos 1330.
-- **[Hunter](https://github.com/devhunter1)** - For Exynos 1330 [Kernel](https://github.com/devhunter1/android_kernel_samsung_s5e8535).
-- **[Majaahh](https://github.com/majaahh)** - Gay Trans Polish Kid 
-- **Thanks to Testers too**
----
-
-## Licensing
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-This project includes modifications based on the original framework by Sameer Al Sahab and the ReCoreUI project by KrrishJaat.
-
-- **[android-tools](https://github.com/nmeum/android-tools)** - Licensed under Apache License 2.0
-- **[apktool](https://github.com/iBotPeaches/Apktool)** - Licensed under Apache License 2.0  
-- **[erofs-utils](https://github.com/sekaiacg/erofs-utils)** - Dual licensed (GPL-2.0, Apache-2.0)
-- **[platform_build](https://android.googlesource.com/platform/build)** - Licensed under Apache License 2.0
-- **[smali](https://github.com/google/smali)** - Licensed under BSD 3-Clause License
-- **[e2fsprogs](https://github.com/tytso/e2fsprogs)** - Licensed under GPL-2.0 / LGPL-2.1
----
-
-## Contributing
-
-Contributors are welcome! Bug reports are most useful with a short description of the problem and the log from `adb logcat`.
-
----
-
-## Disclaimer
-
-This is an independent project and is not affiliated with or endorsed by Samsung Electronics or Google. All trademarks belong to their respective owners. Flashing a custom ROM can brick your phone and may void your warranty. You do this at your own risk.
-
----
-
-<div align="center">
-
-*If ReCore-Revamp helped you, consider supporting the project*
-
-</div>
-
-</details>
+<p align="center">
+  <img src="assets/brand/nexus.svg" width="42" alt=""><br>
+  <strong>ReCoreUI Nexus</strong><br>
+  <em>Engineered Beyond Stock.</em>
+</p>
