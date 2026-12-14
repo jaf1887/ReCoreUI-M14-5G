@@ -12,3 +12,11 @@ All 13 cases passed after adding SIOP mapping, duplicate entry and missing charg
 ## Binary F boot chain
 
 17 of 19 partition checks passed with the embedded AVB key. The two CSC failures are detailed in SECURITY.md. This reference is unsuitable for release sign-off. The v4 vendor_boot ramdisk table contains platform and DLKM fragments. The latter contains 296 kernel modules with matching stock vermagic and 296 load-list lines. This includes mali_kbase, exynos_thermal_v2, dwc3-exynos-usb and M14x FT8720 and NT36672C panel modules. Matching vermagic does not establish runtime ABI compatibility.
+
+## Android 17 kernel baseline and repeated CSC failure
+
+17 host cases passed. Additional cases cover boot config extraction and truncation, conditional rule selection, source pin rejection and separate data and tree corruption.
+
+The [Android 17 r1 matrix build](https://android.googlesource.com/platform/hardware/interfaces/+/android-17.0.0_r1/compatibility_matrices/Android.bp) includes level 7 in SYSTEM_MATRIX_DEPS_A17 and uses kernel_config_t_5.15 for that level. The binary F boot image SHA-256 is c273ebc54038e9eb6cec23fd7d8c155dcd2579659fe6fa5ab5c5435a503ea865. Its embedded 5.15.197 configuration met the [Android 13 kernel requirements in Android 17 r1](https://android.googlesource.com/kernel/configs/+/refs/tags/android-17.0.0_r1/t/android-5.15/) with 267 base rules, 6 applicable groups, 19 conditional rules and no discrepancies. The branch minimum is 5.15.41. These are configuration checks only.
+
+The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49c66a1e1c4efe8640932d83245768fb1cf20269c0aee3. Its embedded Odin MD5 passed. The binary F and G CSC diagnostics each returned exit code 1. In both releases, prism failed only at block 0 of 165266 and optics only at block 0 of 7539. Stored tree levels matched each signed root. Binary G is a comparison sample only.

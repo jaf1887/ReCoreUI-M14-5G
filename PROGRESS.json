@@ -17,7 +17,9 @@
     "M14 VINTF inventory",
     "S711BXXSIGZH9 trailer checks and HAL comparison",
     "GitHub and build display names updated to M14x Edition",
-    "Binary F AVB descriptor audit and vendor_boot DLKM inventory"
+    "Binary F AVB descriptor audit and vendor_boot DLKM inventory",
+    "Compared F IKCONFIG to Android 17 r1 level 7 kernel baseline",
+    "Cross-checked binary G CSC against F failure pattern"
   ],
   "pending": [
     "Input verification",
@@ -33,7 +35,8 @@
   "failed": [
     "SamFW HTTP challenge",
     "FOTA XML denied in WSL",
-    "Stock CSC prism and optics AVB data mismatch at block zero"
+    "Stock CSC prism and optics AVB data mismatch at block zero",
+    "Independent binary G comparison also failed prism and optics at data block zero"
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
@@ -50,12 +53,13 @@
     "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "522e0a7e3c5c788fe39504931463d9fd3f4407e8",
+  "last_successful_commit": "ba68a0e8fec5e8b9eeba2a0d4be446b291e334e8",
   "build": "Development, no images",
   "tests": [
-    "13 WSL cases passed",
+    "17 WSL fixture cases passed",
     "Legacy build refused with status 2",
-    "17 of 19 binary F partition descriptor checks passed. Full chain failed."
+    "17 of 19 binary F partition descriptor checks passed. Full chain failed.",
+    "Binary F 267 base and 19 conditional Android kernel requirements matched"
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",

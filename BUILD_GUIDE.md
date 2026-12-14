@@ -36,3 +36,14 @@ python3 scripts/port9/thermal.py "$TREE" --baseline scripts/port9/m14-f-thermal.
 ```
 
 The loop assumes the binary F layout only. Set TREE and LP to the new extraction directory and logical image directory before running. The inventory does not merge overrides, select SKU manifests or replace Android checkvintf.
+
+## Stock kernel and CSC checks
+
+Use a decompressed M14 F boot image. The first command fetches two pinned config files from the Android 17 r1 tag. Omit --fetch on later offline runs. The second command takes a directory containing raw prism.img and optics.img and the pinned AOSP tool from the AVB instructions.
+
+```sh
+python3 scripts/port9/kernel_check.py ~/recore9/boot-f/boot.img ~/recore9/kernel-refs --fetch
+python3 scripts/port9/csc_check.py ~/recore9/avbtool.py ~/recore9/avb-raw
+```
+
+The kernel comparison applies only to the arm64 Android 13 5.15 kernel line and the two pinned requirement files. It does not evaluate Samsung-specific requirements. The CSC diagnostic expects one signed SHA-256 tree per raw partition, validates every tree level and reports 4096-byte data block indices. It exits nonzero on any mismatch. Never treat a matching embedded key as independent proof of provenance.
