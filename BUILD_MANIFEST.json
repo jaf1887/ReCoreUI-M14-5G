@@ -14,5 +14,9 @@
   },
   "enabled_modules": [],
   "release": "Development",
-  "outputs": []
+  "outputs": [],
+  "display_names": {
+    "Core": "ReCoreUI 9 Core — M14x Edition",
+    "Ultra": "ReCoreUI 9 Ultra — M14x Edition"
+  }
 }

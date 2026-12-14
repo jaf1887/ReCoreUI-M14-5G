@@ -1,4 +1,6 @@
-# ReCoreUI 9 Ultra · Development
+# ReCoreUI 9 Ultra — M14x Edition
+
+**Development**
 
 **Main development device — Galaxy M14 5G (SM-M146B, m14x)**
 
