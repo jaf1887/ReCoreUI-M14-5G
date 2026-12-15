@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Thermal policy and health framework migration",
+  "task": "M14 early boot and vendor module compatibility",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -52,7 +52,9 @@
     "Compared 16 security client ELF transport bindings and scanned loose system/product consumers on both devices",
     "Located raw CSC discrepancies in bytes 0 through 151 on F and G using parity against the authenticated leaf. Originals unchanged.",
     "Matched eight CSC/HOME_CSC compressed members and reproduced the block-zero parity discrepancy on both DZK6 CSC partitions",
-    "Verified DZI1 platform ramdisk and vendor CSC fstab entries, recovery-only layout, signed boot image hashes and rollback locations 2 and 3"
+    "Verified DZI1 platform ramdisk and vendor CSC fstab entries, recovery-only layout, signed boot image hashes and rollback locations 2 and 3",
+    "Restored CSC checkpoint on isolated development checkout and pushed it",
+    "Verified DZI1 module inventory, early input booster requirement, 585 hard edges and 15575 symbol versions against kernel and module exports"
   ],
   "pending": [
     "Input verification",
@@ -103,7 +105,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "2551b5b4007a30c0e7cfd32f34f73ffb20d2ba9c",
+  "last_successful_commit": "3a4f2d4038f5fe13fb953e7f457172632687ded6",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -128,7 +130,8 @@
     "90 WSL tests passed. Health review exit 2 reproduced. M14/M17/Core VINTF diagnostics 7/8/13.",
     "96 WSL tests passed. Dispatch exit 2. Both CSC checks exit 1. No rollback acceptance.",
     "All eight archive member SHA-256 comparisons matched. DZK6 csc_check exit 1 on both images.",
-    "99 WSL tests passed. CSC mount audit exit 2, both block-zero discrepancies reproduced."
+    "99 WSL tests passed. CSC mount audit exit 2, both block-zero discrepancies reproduced.",
+    "105 WSL tests passed. Two identical module reports exit 2 on six unmatched soft names."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -172,7 +175,8 @@
     "~/recore9/csc-g-parity.json",
     "~/recore9/csc-dzk6.LcNdDW/report.json",
     "~/recore9/csc-dzk6.LcNdDW/sources.json",
-    "~/recore9/csc-mounts.json"
+    "~/recore9/csc-mounts.json",
+    "~/recore9/modules-f-1.json"
   ],
-  "next": "Compare M14 vendor_boot module load order and vendor_dlkm dependencies against the pinned kernel and init service requirements. Preserve the pending external merge."
+  "next": "Check the six unmatched soft dependencies against stock kernel configuration, platform device bindings and actual early-init loader behavior. Validate M14 vendor_boot device-tree selection before any boot trial."
 }

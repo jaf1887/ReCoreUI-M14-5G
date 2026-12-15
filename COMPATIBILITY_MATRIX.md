@@ -106,3 +106,31 @@ the target export set. This cannot prove signatures or runtime behavior.
 The loose system/product ELF scan found 17 candidate consumers on DZI1
 and 18 on DZK6, including the clients themselves. DZK6 sbauth adds a
 VaultKeeper dependency. No security clients or declarations were changed.
+
+## Binary F kernel module linkage
+
+The signed reference kernel release string and all 297 vermagic records
+agree on 5.15.197-android13-3-31192385. Vendor boot supplies 296 modules.
+The early-init action in vendor/etc/init/init.s5e8535.rc requests
+input_booster_lkm from vendor_dlkm. Its two providers exynos_pm_qos
+and exynos-ufcc are in the first-stage list at lines 67 and 74.
+
+The offline model processes modules.dep in reverse dependency order,
+following Android 17 r1 system/core/libmodprobe/libmodprobe.cpp. It
+resolves all 585 direct edges, including 187 with a later provider in
+modules.load. The model excludes parallel scheduling and optional effects.
+The stock load order remains unchanged.
+
+The checker reads 8,099 exports from the pinned kernel's two PREL32
+tables and their adjacent CRC array. All 13,633 kernel version records
+and 1,942 inter-module versions matched. All 15,278 strong undefined
+imports have version entries. This checks symbol version agreement only.
+Module signing, initialization, device probing and runtime timing require
+separate evidence.
+
+Six soft references have no named module or matching alias in the stock
+ramdisk. They are memory_group_manager, s2mf301-usbpd, pcie-exynos-rc,
+s2dos05-regulator, exynos_thermal and exynos-migov. The stock configuration
+disables EXYNOS_THERMAL and builds EXYNOS_THERMAL_V2 as a module.
+AOSP libmodprobe uses non-strict soft lookups. Samsung behavior remains
+unverified. Do not substitute modules based on similar names.

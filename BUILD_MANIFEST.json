@@ -217,5 +217,61 @@
       "vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm/default"
     ],
     "hardware_verified": false
+  },
+  "stock_module_review": {
+    "vermagic": "5.15.197-android13-3-31192385 SMP preempt mod_unload modversions aarch64",
+    "module_count": 297,
+    "hard_edges": 585,
+    "soft_alias_matches": {
+      "memory_group_manager": [],
+      "s2mf301-usbpd": [],
+      "pcie-exynos-rc": [],
+      "s2dos05-regulator": [],
+      "exynos_thermal": [],
+      "exynos-migov": []
+    },
+    "later_providers": 187,
+    "soft_names_outside_load_list": [
+      [
+        "mali_kbase",
+        "pre",
+        "memory_group_manager"
+      ],
+      [
+        "muic_s2mf301",
+        "post",
+        "s2mf301-usbpd"
+      ],
+      [
+        "fimc_is",
+        "pre",
+        "pcie-exynos-rc"
+      ],
+      [
+        "mcd_panel",
+        "pre",
+        "s2dos05-regulator"
+      ],
+      [
+        "exynos_devfreq",
+        "pre",
+        "exynos_thermal"
+      ],
+      [
+        "exynos_gpu_profiler",
+        "pre",
+        "exynos-migov"
+      ]
+    ],
+    "crc": {
+      "imports_checked": 1942,
+      "provider_edges": 585,
+      "strong_imports": 15278,
+      "kernel_imports_checked": 13633,
+      "distinct_kernel_symbols": 2240,
+      "edges_without_version_match": []
+    },
+    "physical_load_verified": false,
+    "kernel_export_crc_verified": true
   }
 }

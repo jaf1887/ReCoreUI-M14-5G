@@ -16,6 +16,9 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--check-modules" ]]; then
+    exec python3 "$(dirname "$0")/scripts/port9/module_graph.py" "${2:?WSL analysis root required}"
+fi
 if [[ "${1:-}" == "--check-dispatch" ]]; then
     exec python3 "$(dirname "$0")/scripts/port9/service_dispatch.py" "${2:?WSL analysis root required}"
 fi

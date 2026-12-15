@@ -93,3 +93,9 @@ python3 scripts/port9/csc_mounts.py "$HOME/recore9" returned 2.
 The JSON chain entries reproduced avb-raw-parity.json with the expected
 rollback locations. vendor_boot and recovery each passed the signed
 hash check against pinned DZI1 vbmeta. No phone test or flash occurred.
+
+### DZI1 module graph
+105 WSL tests passed with bash build.sh --check-port9. Bash syntax passed.
+Two --check-modules runs produced identical JSON and returned 2 for
+six unresolved soft dependency names. All 585 hard provider edges had
+matching versioned imports. No kernel code was loaded on host or device.

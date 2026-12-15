@@ -306,3 +306,14 @@ Use GNU cpio and lz4 for the DZI1 ramdisk review. Run
 with the stock avb-raw directory, pinned avbtool.py and both extracted
 trees. The checker reads vendor_boot v4 and recovery v2 with separate
 header layouts. A CSC mismatch returns 2. Keep the original images.
+
+### DZI1 module compatibility
+
+Use a WSL Linux temporary directory, Python 3.10+, GNU nm, kmod, cpio
+and lz4. From the development branch with boot-f and m14-tree populated,
+run `bash build.sh --check-modules "$HOME/recore9" > "$HOME/recore9/modules-f-1.json"`.
+The command verifies pinned boot and vendor_boot inputs and reads the
+DLKM fragment in temporary storage. It never inserts modules. The kernel
+export offsets apply only to the SHA-256 pinned DZI1 arm64 image.
+Exit 2 indicates outstanding dependency review. Invalid geometry, missing
+hard providers or CRC mismatches abort before a report is accepted.
