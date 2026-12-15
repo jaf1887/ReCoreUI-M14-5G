@@ -296,10 +296,32 @@
     "binary": "8",
     "record": "https://doc.samsungmobile.com/SM-M176B/035791251015/eng.html",
     "source": "https://samfw.com/firmware/SM-M176B/INS",
-    "status": "catalogue only",
-    "bytes": null,
+    "status": "Five local SHA-256 and Odin trailer checks passed, publisher unverified",
+    "bytes": 9249280559,
     "sha256": null,
-    "extracted": false
+    "extracted": false,
+    "archives": {
+      "AP_M176BXXS8DZK6_M176BXXS8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5": {
+        "sha256": "b728d37fec59e692d6c7d659faed634ac17b42facd4200cca0eecd12cfeae7da",
+        "bytes": 8658524283
+      },
+      "BL_M176BXXS8DZK6_M176BXXS8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": {
+        "sha256": "3d8f59fd10f401284e24f00edf9fd773da6697cd1feb7b738c61be5c8ab6d860",
+        "bytes": 9984113
+      },
+      "CP_M176BXXS8DZK6_CP37574609_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": {
+        "sha256": "93876f32f38322eb7c7944eab4c1eee0916262526771c42a66b9ea1a09cbccb9",
+        "bytes": 42936430
+      },
+      "CSC_ODM_M176BODM8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": {
+        "sha256": "3615ae884790a844160132577c20fe57fc30c67e2494ff35dba0ae1d473502f4",
+        "bytes": 268922984
+      },
+      "HOME_CSC_ODM_M176BODM8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": {
+        "sha256": "38cc4baff4f0dfb0229c76f2f4ea8a09b1c75457f17573b4603151303166cb72",
+        "bytes": 268912749
+      }
+    }
   },
   "secondary": {
     "model": "SM-S711B",

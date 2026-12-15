@@ -21,7 +21,8 @@
     "Compared F IKCONFIG to Android 17 r1 level 7 kernel baseline",
     "Cross-checked binary G CSC against F failure pattern",
     "Verified embedded APEX payload keys and trees for runtime, ART and VNDK 33",
-    "Stock ELF service and SSRM graph"
+    "Stock ELF service and SSRM graph",
+    "M17 split package integrity and inventory"
   ],
   "pending": [
     "Input verification",
@@ -42,20 +43,28 @@
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
-    "Missing M17 archive and trusted source digests",
+    "Independent publisher digests unavailable",
     "No attached authorised ADB target",
     "Resolve CSC hash mismatches before relying on these images for rollback"
   ],
   "paths": {
     "target": "~/recore9/m14",
     "secondary_reference": "../ReCoreUI-Development/references/ReCoreUI-Revamp/firmware/unpacked/SM-S711B",
-    "target_tree": "~/recore9/m14-tree"
+    "target_tree": "~/recore9/m14-tree",
+    "primary": "~/recore9/firmware/m17"
   },
   "checksums": {
-    "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707"
+    "target": "8ccf6b18d40c3c6b4b7e9745306858eca0978f9f8759a2abb889bb2e2942f707",
+    "primary": {
+      "AP_M176BXXS8DZK6_M176BXXS8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5": "b728d37fec59e692d6c7d659faed634ac17b42facd4200cca0eecd12cfeae7da",
+      "BL_M176BXXS8DZK6_M176BXXS8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": "3d8f59fd10f401284e24f00edf9fd773da6697cd1feb7b738c61be5c8ab6d860",
+      "CP_M176BXXS8DZK6_CP37574609_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": "93876f32f38322eb7c7944eab4c1eee0916262526771c42a66b9ea1a09cbccb9",
+      "CSC_ODM_M176BODM8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": "3615ae884790a844160132577c20fe57fc30c67e2494ff35dba0ae1d473502f4",
+      "HOME_CSC_ODM_M176BODM8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": "38cc4baff4f0dfb0229c76f2f4ea8a09b1c75457f17573b4603151303166cb72"
+    }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "22e3081e3aee425d1cd3be84fd1d1816f58bcb9a",
+  "last_successful_commit": "ff21424e715c854bced7613fe763f6c05daf6f9f",
   "build": "Development, no images",
   "tests": [
     "22 WSL fixture cases passed",
@@ -69,5 +78,5 @@
     "~/recore9/thermal.json",
     "~/recore9/elf-f.json"
   ],
-  "next": "Obtain authorised M176BXXS8DZK6 archive and trusted digest, run intake"
+  "next": "Check M17 logical partitions and system properties"
 }
