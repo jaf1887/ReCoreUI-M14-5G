@@ -103,3 +103,7 @@ matching versioned imports. No kernel code was loaded on host or device.
 DZI1 board audit passed twice with byte-identical JSON. Bash syntax
 passed and 110 host tests passed including five board parser tests.
 Physical revision, charger binding and thermal behavior remain unverified.
+
+Power supply comparison passed all five paired file hashes. Both
+attribute parser tests passed within the 112-test WSL suite. String
+presence cannot verify sysfs registration, access or actual readings.

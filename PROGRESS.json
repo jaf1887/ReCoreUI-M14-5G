@@ -55,7 +55,8 @@
     "Verified DZI1 platform ramdisk and vendor CSC fstab entries, recovery-only layout, signed boot image hashes and rollback locations 2 and 3",
     "Restored CSC checkpoint on isolated development checkout and pushed it",
     "Verified DZI1 module inventory, early input booster requirement, 585 hard edges and 15575 symbol versions against kernel and module exports",
-    "Verified DZI1 DTBO revision coverage, merged tree differences and SM5714 child registration path"
+    "Verified DZI1 DTBO revision coverage, merged tree differences and SM5714 child registration path",
+    "Compared five shared health HAL files and traced three battery attributes into stock sec-battery module strings"
   ],
   "pending": [
     "Input verification",
@@ -106,7 +107,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "2820a13a2ebc3c0560377b0c6fec7efc0191b89f",
+  "last_successful_commit": "a3646245032a22432005985d5ba072baa7d1970f",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -133,7 +134,8 @@
     "All eight archive member SHA-256 comparisons matched. DZK6 csc_check exit 1 on both images.",
     "99 WSL tests passed. CSC mount audit exit 2, both block-zero discrepancies reproduced.",
     "105 WSL tests passed. Two identical module reports exit 2 on six unmatched soft names.",
-    "110 WSL tests passed. Two identical --check-board reports. Physical binding unverified."
+    "110 WSL tests passed. Two identical --check-board reports. Physical binding unverified.",
+    "112 tests passed. Two of three HAL attribute names found in sec-battery. Runtime unverified."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -179,7 +181,8 @@
     "~/recore9/csc-dzk6.LcNdDW/sources.json",
     "~/recore9/csc-mounts.json",
     "~/recore9/modules-f-1.json",
-    "~/recore9/board-f-1.json"
+    "~/recore9/board-f-1.json",
+    "~/recore9/power-f.json"
   ],
-  "next": "Trace M14 health HAL power supply names against stock charger drivers and M17 userspace. Verify actual board revision and driver binding on stock hardware when available."
+  "next": "Check health service handling of absent wc_param_info and trace Android 17 framework health startup references. Confirm stock sysfs and board binding when hardware is available."
 }

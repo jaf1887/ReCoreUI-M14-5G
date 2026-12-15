@@ -309,5 +309,21 @@
       "sm5714-fled"
     ],
     "physical_binding_verified": false
+  },
+  "power_f": {
+    "shared_vendor_files": {
+      "bin/hw/vendor.samsung.hardware.health-service": "7d47770a792d42e91e576cde627565b410b40c7fd65b8ba8c3711be499e9b3d6",
+      "etc/init/vendor.samsung.hardware.health-service.rc": "496218eb480fe77e0118a2af392acbb057d70878631066be4cb6a8d9db9a2f66",
+      "etc/vintf/manifest/vendor.samsung.hardware.health-service.xml": "034b6dd38782057353b42648e1f7041150bd582344d80ea5408e5bdf85ac564f",
+      "lib64/vendor.samsung.hardware.health-V1-ndk.so": "d328bff81e834aa0a0593b7831f3e79ac7be8e40137561387b6b3cd68fa84397",
+      "lib64/vendor.samsung.hardware.thermal@1.0.so": "d602a9d7ed3abc01b93e7ed408cc5a1ad601078e23e628c3e9db94a1b9c1c095"
+    },
+    "battery_module": "f1c164361189561db5d80adf11410b93658b5fb17d1c918f8c6df5d2dd6115bd",
+    "literal_matches": {
+      "cisd_wire_count": true,
+      "lrp": true,
+      "wc_param_info": false
+    },
+    "runtime_verified": false
   }
 }
