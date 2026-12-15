@@ -52,3 +52,20 @@ These entries precede SKU selection and override resolution. M17 remains unmeasu
 ## DZK6 donor comparison
 
 Both vendors report s5e8535 and VNDK 33. M14 m14x has 79 HAL declarations and M17 a17x has 83, both target level 7. Full checkvintf remains pending. Keep M14 vendor, ODM and both DLKM images. Unmodified M17 system and product leave a 696,565,760 byte deficit, or 699,400,192 bytes with conservative alignment.
+
+## M14 binary F against DZK6
+
+The extracted M17 level 7 matrix accepts kernel 5.15.197 against minimum 5.15.41 with 267 baseline and 19 applicable conditional configuration rules. This is a configuration check only.
+
+The normalized declaration sets share 90 tuples. Nine appear only on M14 and 14 only on M17, counting override markers. M17 has an empty radio.ims override, which is not proof of a working IMS service. Both declare IOemService dm0, dm1 and pst, with M14 HIDL 1.0 versus M17 AIDL. Inspect the actual client selection before radio testing.
+
+The following 64-bit system clients link to different service libraries according to readelf -dW.
+
+| Function | M14 client and HIDL version | M17 client and AIDL version |
+|---|---|---|
+| Engineering mode | lib.engmode.samsung.so 1.0 | lib.engmode.samsung.so V1 |
+| VaultKeeper | libvkmanager.so 2.0 | libvkmanager.so V1 |
+| ICCC | hidl_comm_iccc_client.so 1.0 | aidl_comm_iccc_client.so V3 |
+| UCM | libucm_tlc_hidl_api.so 2.0 | libucm_tlc_aidl_api.so V1 |
+
+Retain target security services and require legitimate compatible clients. No entitlement, integrity or runtime compatibility conclusion follows from these declarations.

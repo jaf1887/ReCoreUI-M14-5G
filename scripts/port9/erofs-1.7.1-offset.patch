@@ -1,0 +1,6 @@
+--- a/lib/inode.c
++++ b/lib/inode.c
+@@ -480,2 +480 @@
+-		ret = lseek(fd, fpos, SEEK_SET);
+-		if (ret < 0)
++		if (lseek(fd, fpos, SEEK_SET) < 0)

@@ -32,5 +32,25 @@
         "bytes": 3993993216
       }
     }
+  },
+  "metadata_roundtrip": {
+    "flashable": false,
+    "source": "M176BXXS8DZK6",
+    "images": {
+      "system.img": {
+        "bytes": 3994390528,
+        "sha256": "51c127a7cd6c94a118dd91d57705a6c98531b7dbe3921de698e4a0e29696d14c"
+      },
+      "product.img": {
+        "bytes": 1670840320,
+        "sha256": "5c40dbd0539150e5c5c8b0bcef3276db49c67eacca20b81b288e9a1c38f93f3a"
+      }
+    },
+    "aligned_remaining_before_avb": 1927282688,
+    "entries": {
+      "system": 7100,
+      "product": 404
+    },
+    "scope": "Unmodified donor file data and metadata, no AVB footers, no hardware adaptation"
   }
 }

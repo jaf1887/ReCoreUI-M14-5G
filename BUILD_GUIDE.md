@@ -137,3 +137,21 @@ python3 avbtool.py verify_image --image m17-avb/vbmeta_system.img | tee m17-logi
 ```
 
 The first check compares signatures, keys and logical descriptors. The second reads the six data trees. Neither verifies a publisher trust anchor or authorizes a donor boot image.
+
+## Metadata-preserving donor rebuild
+
+Use the configured erofs-holes source from the extraction step, GCC, make, libssl-dev, uuid-dev, liblz4-dev and zlib1g-dev. Run in WSL from the repo root. Use fresh paths and Linux storage. The EROFS tar writer temporarily uses a sparse scratch range up to 2 TiB. Never copy an in-progress output.
+
+```bash
+set -eo pipefail
+P=$PWD/scripts/port9
+R=~/recore9
+cp -a "$R/erofs-holes" "$R/erofs-wide"
+patch -d "$R/erofs-wide" -p1 < "$P/erofs-1.7.1-offset.patch"
+make -C "$R/erofs-wide" -j4
+bash "$P/roundtrip.sh" "$R" "$R/roundtrip-new"
+python3 "$P/matrix_kernel.py" "$R/boot-f/boot.img" "$R/m17-fixed/system/system/etc/vintf/compatibility_matrix.7.xml"
+python3 "$P/hal_delta.py" "$R/m14-tree" "$R/m17-fixed"
+```
+
+The offset patch checks the full lseek return value when compression falls back to uncompressed storage. Truncating it to int broke libincident.so beyond 2 GiB with both index formats. The roundtrip checks source partition hashes and compares file or symlink hashes, paths, modes, owners, timestamps, link counts and extended attributes after rebuilding. It rejects unsupported hard links, special files and unexpected attributes. SHA256SUMS appears only after both filesystems pass. Images are unsigned donor validation outputs. Do not flash.
