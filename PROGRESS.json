@@ -1,0 +1,53 @@
+{
+  "project": "Nexus Kernel M14x — BakaSU v4.2.0-rc3 Integration",
+  "device": "Samsung Galaxy M14 5G (SM-M146B / m14x / Exynos 1330)",
+  "branch": "kernel/resukisu-v4.1.0",
+  "commit": "ee9a379",
+  "remote": "jaf1887/ReCoreUI-Nexus-M14-5G",
+  "lastUpdated": "2026-12-15T21:57:33.242Z",
+  "milestones": [
+    {
+      "id": 1,
+      "name": "anykernel.sh updated to BakaSU v4.2.0-rc3",
+      "status": "done",
+      "evidence": "kernel.string=Nexus Kernel by @jaf1887 - BakaSU v4.2.0-rc3; legacy GKI abort removed"
+    },
+    {
+      "id": 2,
+      "name": "banner ReSukiSU/Zeromount -> BakaSU v4.2.0-rc3",
+      "status": "done",
+      "evidence": "ReSukiSU=false, Zeromount=false, BakaSU v4.2.0-rc3=true"
+    },
+    {
+      "id": 3,
+      "name": "AGENTS.md + PROGRESS.json",
+      "status": "done",
+      "evidence": "AGENTS.md and PROGRESS.json written to workspace root"
+    },
+    {
+      "id": 4,
+      "name": "Repackage flashable kernel zip + SHA256SUMS",
+      "status": "todo",
+      "evidence": "zip anykernel.sh, banner, Image, META-INF/, tools/"
+    },
+    {
+      "id": 5,
+      "name": "GitHub Actions workflow",
+      "status": "todo",
+      "evidence": ".github/workflows producing zip + public Release"
+    },
+    {
+      "id": 6,
+      "name": "Publish GitHub Release",
+      "status": "todo",
+      "evidence": "kernel zip + SHA256SUMS + flash-at-your-own-risk disclaimer"
+    },
+    {
+      "id": 7,
+      "name": "Nexus Kernel Manager rebrand + debug APK",
+      "status": "todo",
+      "evidence": "BakaSU v4.2.0-rc3 based manager debug APK published"
+    }
+  ],
+  "notes": "MIT attribution preserved. No automatic flashing/rooting/signature bypass. User flashes manually via Odin/TWRP."
+}
