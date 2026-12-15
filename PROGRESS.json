@@ -26,7 +26,9 @@
     "M17 split extraction and six logical image hashes",
     "M17 corrected EROFS extraction, version and vendor identity",
     "Four M17 APEX payload checks and Core native static comparison",
-    "EROFS LZ4 size trial with CONFIG_EROFS_FS_ZIP=y, 2025848832 bytes estimated margin before AVB"
+    "EROFS LZ4 size trial with CONFIG_EROFS_FS_ZIP=y, 2025848832 bytes estimated margin before AVB",
+    "Inventoried source inode metadata and SHA-256 for 7100 system and 404 product entries",
+    "Verified M17 vbmeta and vbmeta_system logical descriptor consistency, six signed footers and six data hashtrees"
   ],
   "pending": [
     "Input verification",
@@ -43,7 +45,8 @@
     "SamFW HTTP challenge",
     "FOTA XML denied in WSL",
     "Stock CSC prism and optics AVB data mismatch at block zero",
-    "Independent binary G comparison also failed prism and optics at data block zero"
+    "Independent binary G comparison also failed prism and optics at data block zero",
+    "Discarded first compact-index tar rebuild from consideration after invalid logical cluster at libincident.so"
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
@@ -71,7 +74,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "19edd02a01955cc75a655778c9b1bed50a001aed",
+  "last_successful_commit": "cad0901a7f47df13f370fdd57efa393f4eaee813",
   "build": "Development, non-flashable size experiments only",
   "tests": [
     "22 WSL fixture cases passed",
@@ -80,7 +83,8 @@
     "Binary F 267 base and 19 conditional Android kernel requirements matched",
     "26 WSL tests passed including Core sizing",
     "27 WSL tests passed",
-    "47 M14 services and SSRM roots, 461 ELF files, no missing providers or unresolved strong imports in model"
+    "47 M14 services and SSRM roots, 461 ELF files, no missing providers or unresolved strong imports in model",
+    "32 WSL host tests passed including five metadata cases"
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -92,7 +96,11 @@
     "~/recore9/m17-fixed-vintf.json",
     "~/recore9/elf-core-v2.json",
     "~/recore9/system-estimate.img",
-    "~/recore9/product-estimate.img"
+    "~/recore9/product-estimate.img",
+    "~/recore9/system.tsv",
+    "~/recore9/product.tsv",
+    "~/recore9/m17-descriptors.json",
+    "~/recore9/m17-logical-verify.log"
   ],
-  "next": "Capture source UID/GID, modes, capabilities and SELinux labels from EROFS and compare rebuilt metadata before AVB and VINTF validation"
+  "next": "Compare rebuilt EROFS images to source manifests and validate file hashes and attributes"
 }

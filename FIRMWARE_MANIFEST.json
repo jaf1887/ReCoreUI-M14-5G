@@ -443,6 +443,18 @@
         "path": "system/system/apex/com.google.android.tethering_compressed.apex",
         "sha256": "e318e471e8441ff1b2a5280ef1fc6d676e7ff4f42b68c71c73a52479ce18a3f2"
       }
+    },
+    "logical_avb": {
+      "embedded_key_sha256": "479ac58cee7d3c83790bb62bd5a7bbd9f052447f7b2d3670b69b4a4a4b3b06dc",
+      "descriptor_sha256": {
+        "odm": "523b088b3b0a5ac6232323a76112744698b3e73168c32600a9b347d82528e3bf",
+        "product": "088793889af60e002053d887344e3ef9448b343b60880f9b2415b7136e16f623",
+        "system": "cd7d9648330cc819828c961b201994930a73ae5a353a69f929c6f53d1e47c5fc",
+        "system_dlkm": "a821067d7b2fc9794749d3099cd19ffa2fcaab8fb4a66d0a6b520f220acb6bf1",
+        "vendor": "0304379afd425e107159ce0fd4467665c4ccc8be057b4c6ebb5f920efc633b78",
+        "vendor_dlkm": "11a13f8ac6b86664c137187715e2a26ff1cd0b52ea2651d2b0f69c9f04732c09"
+      },
+      "status": "Six SHA-256 trees passed against vbmeta_system. Embedded key only. Full boot chain untested."
     }
   },
   "secondary": {

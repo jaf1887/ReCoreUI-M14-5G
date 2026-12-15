@@ -118,3 +118,22 @@ for image in system-estimate.img product-estimate.img; do
 done
 sha256sum system-estimate.img product-estimate.img
 ```
+
+## M17 original partition verification
+
+Use the pinned avbtool.py recorded in scripts/port9/avb_audit.py. From the repository root in WSL run
+
+```bash
+set -eo pipefail
+P=$PWD/scripts/port9
+cd ~/recore9
+mkdir m17-avb
+for n in vbmeta vbmeta_system; do
+  lz4 -dc m17-parts/AP/$n.img.lz4 > m17-avb/$n.img
+done
+for f in m17-lp/*.img; do ln -s "../$f" m17-avb/; done
+python3 "$P/logical_avb.py" avbtool.py m17-avb > m17-descriptors.json
+python3 avbtool.py verify_image --image m17-avb/vbmeta_system.img | tee m17-logical-verify.log
+```
+
+The first check compares signatures, keys and logical descriptors. The second reads the six data trees. Neither verifies a publisher trust anchor or authorizes a donor boot image.
