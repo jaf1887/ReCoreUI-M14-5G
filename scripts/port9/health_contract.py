@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 import thermal
 import thermal_names
+import health_callers
 
 HERE = Path(__file__).resolve().parent
 APK = "system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk"
@@ -163,7 +164,9 @@ def run(root):
     checks = dex(root)
     differences = compare(data["m14-tree"], data["m17-fixed"])
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
+    callers = health_callers.audit(root, APK, INPUTS["m14-tree"][1], checks["m14-tree"]["missing"])
     return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
+                stock_callers=callers,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(
                     data["m14-tree"]["siop_model"], data["m17-fixed"]),

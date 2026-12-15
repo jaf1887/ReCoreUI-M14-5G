@@ -256,3 +256,8 @@ The health review also requires baksmali with --classes support and its
 Java dependencies in ~/recore9/dex-tools/usr/share/java or /usr/share/java.
 It disassembles only the two relevant classes per pinned APK in temporary
 storage. Inspect lrp2 in the JSON even when the review returns 2.
+
+The --check-health review uses aapt dump xmltree and a temporary full
+baksmali disassembly of the pinned DZI1 APK on case-sensitive Linux storage.
+Inspect stock_callers.sites for possible Android application startup paths
+and callback_dispatch_candidate for the separately reviewed virtual edge.

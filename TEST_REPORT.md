@@ -61,3 +61,8 @@ sections reproduced both prior JSON reports structurally. No physical tests.
 reviewed eight keys. The --check-health result remained exit 2. Excluding
 the new lrp2 report, the JSON matched health-expanded.json. Physical
 sensor delivery remains unverified.
+
+### DZI1 health caller analysis
+76 host tests passed with bash build.sh --check-port9. The health review
+returned 2. All 21 missing descriptors were mapped. Removing stock_callers
+from the result reproduced the previous report structurally. No device test.

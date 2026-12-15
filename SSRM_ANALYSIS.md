@@ -109,3 +109,29 @@ All four regions occur on both sides of all three Mercury maps.
 
 This resolves the static name question only. No callback delivery,
 temperature accuracy, throttling or signed policy compatibility is proven.
+
+### DZI1 application startup against DZK6
+
+The 21 missing descriptors map to 62 distinct combinations of descriptor,
+caller and operation. Five descriptors have possible exact call paths from
+MainApplication.onCreate. Branches and early returns can prevent execution.
+
+* The battery callback stub and its constructor account for two descriptors.
+  MainApplication.c can initialize p/b via d. Its constructor calls e,
+  which constructs K/f and its K/e callback before the registration
+  duplicate check. K/e extends the missing IBatteryStatsCallback$Stub.
+  Separately, p/b.j dispatches q/q.i for a new key. K/f.i calls the missing
+  registerBatteryStatsCallback. DZK6 uses IBatteryStatsNetworkCallback
+  with a void registration result and a separate asynchronous usage request.
+* n1/g construction invokes the unavailable no-argument SemAppRestrictionManager
+  constructor. DZK6 health code passes Context.
+* O1/r0.p and R1/w.c can reach invokeOemRilRequestRawForSubscriber within
+  loops. Neither invocation is unconditional. DZK6 calls the phone-based
+  variant. Subscriber identifiers cannot be assumed to be phone indices.
+* O1/e0 construction references the absent smart FPS interface in a field
+  assignment. This alone does not establish camera policy execution.
+
+A null path in stock_callers means unknown. No general virtual dispatch,
+handler scheduling, callback invocation, reflection or control-flow proof
+is included. Retaining DZI1 would require more than a temperature API
+adapter. Do not suppress callbacks or redirect modem calls by name.
