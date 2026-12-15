@@ -56,7 +56,8 @@
     "Restored CSC checkpoint on isolated development checkout and pushed it",
     "Verified DZI1 module inventory, early input booster requirement, 585 hard edges and 15575 symbol versions against kernel and module exports",
     "Verified DZI1 DTBO revision coverage, merged tree differences and SM5714 child registration path",
-    "Compared five shared health HAL files and traced three battery attributes into stock sec-battery module strings"
+    "Compared five shared health HAL files and traced three battery attributes into stock sec-battery module strings",
+    "Traced DZI1 and DZK6 BattUtils IOException fallback through BatteryService wireless parameter registration"
   ],
   "pending": [
     "Input verification",
@@ -107,7 +108,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "a3646245032a22432005985d5ba072baa7d1970f",
+  "last_successful_commit": "ea766928d24e90b56650119692fa9803cbde8356",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -135,7 +136,8 @@
     "99 WSL tests passed. CSC mount audit exit 2, both block-zero discrepancies reproduced.",
     "105 WSL tests passed. Two identical module reports exit 2 on six unmatched soft names.",
     "110 WSL tests passed. Two identical --check-board reports. Physical binding unverified.",
-    "112 tests passed. Two of three HAL attribute names found in sec-battery. Runtime unverified."
+    "112 tests passed. Two of three HAL attribute names found in sec-battery. Runtime unverified.",
+    "113 WSL tests passed. Two identical power traces including DEX 041 branch checks."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -182,7 +184,8 @@
     "~/recore9/csc-mounts.json",
     "~/recore9/modules-f-1.json",
     "~/recore9/board-f-1.json",
-    "~/recore9/power-f.json"
+    "~/recore9/power-f.json",
+    "~/recore9/power-trace.json"
   ],
-  "next": "Check health service handling of absent wc_param_info and trace Android 17 framework health startup references. Confirm stock sysfs and board binding when hardware is available."
+  "next": "Inspect the five Android 17 health APK startup descriptors for exception coverage and concrete dispatch. Hardware binding still requires stock validation."
 }

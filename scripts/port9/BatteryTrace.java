@@ -44,6 +44,34 @@ public final class BatteryTrace extends DexBackedDexFile {
             for (var cl : dex.getClasses()) {
                 String type = cl.getType();
                 for (var method : cl.getMethods()) {
+                    if (Boolean.getBoolean("wireless")) {
+                        boolean reader = type.equals("Lcom/android/server/battery/BattUtils;")
+                            && method.getName().equals("readNode");
+                        if (!reader && !type.startsWith("Lcom/android/server/BatteryService")) continue;
+                        var body = method.getImplementation();
+                        if (body == null) continue;
+                        int pc = 0;
+                        var lines = new StringBuilder();
+                        for (var insn : body.getInstructions()) {
+                            if (reader && insn instanceof org.jf.dexlib2.iface.instruction.OneRegisterInstruction reg)
+                                lines.append("v").append(reg.getRegisterA()).append(" ");
+                            lines.append(pc).append(" ").append(insn.getOpcode());
+                            if (insn instanceof ReferenceInstruction ref)
+                                lines.append(" ").append(ref.getReference());
+                            if (insn instanceof org.jf.dexlib2.iface.instruction.OffsetInstruction jump)
+                                lines.append(" target=").append(pc + jump.getCodeOffset());
+                            lines.append("\n");
+                            pc += insn.getCodeUnits();
+                        }
+                        if (reader) for (var block : body.getTryBlocks())
+                            for (var handler : block.getExceptionHandlers())
+                                lines.append("catch ").append(block.getStartCodeAddress()).append("+")
+                                    .append(block.getCodeUnitCount()).append(" ").append(handler.getExceptionType())
+                                    .append(" at ").append(handler.getHandlerCodeAddress()).append("\n");
+                        if (reader || lines.indexOf("wc_param_info") >= 0 || lines.indexOf("wc.param.offset") >= 0)
+                            System.out.println(method + "\n" + lines);
+                        continue;
+                    }
                     if (Boolean.getBoolean("subBattery")) {
                         var code = method.getImplementation();
                         if (code != null) for (var insn : code.getInstructions()) {

@@ -324,6 +324,20 @@
       "lrp": true,
       "wc_param_info": false
     },
-    "runtime_verified": false
+    "runtime_verified": false,
+    "registration": {
+      "m14-tree": {
+        "empty_branch_pc": 652,
+        "write_pc": 680,
+        "return_pc": 692,
+        "io_exception_handler_pc": 62
+      },
+      "m17-fixed": {
+        "empty_branch_pc": 697,
+        "write_pc": 732,
+        "return_pc": 744,
+        "io_exception_handler_pc": 67
+      }
+    }
   }
 }
