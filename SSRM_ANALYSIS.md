@@ -210,3 +210,24 @@ not establish branch execution or a device crash.
 
 Keep both candidates blocked. The signed DZK6 app resolves the checked
 framework descriptors but still needs a supported target thermal policy.
+
+### DZK6 policy selector and subscription path
+
+The application reads SEC_FLOATING_FEATURE_SYSTEM_CONFIG_SIOP_POLICY_FILENAME.
+At initial assignment it maps the literal ssrm_default to siop_a17x_s5e8535.
+Later conditional assignments exist. This is a static branch review and
+does not establish the effective runtime value. The bundled ssrm_default
+asset selects the packaged asset path. In memory all three DZK6 assets
+parse under the stock donor selector. None parse under siop_m14x_s5e8535.
+Changing the floating feature alone cannot supply M14 policy data.
+
+The DZK6 dispatcher can skip registration via A1. Otherwise it tests
+whether Android IThermal/default is declared through ServiceManager.
+The reviewed vendor manifests on both builds declare HIDL IThermal
+1.0 and 2.0 plus ISehThermal 1.0. The HIDL branch registers a Samsung
+thermal callback. This inventory covers vendor declarations only.
+The event consumer queries samples by enum name. A missing map key
+returns a shared sample with four fields initialized to -999. Neither
+SKIN presence nor a valid calibrated reading follows from HAL registration.
+Retain target thermal control. Require valid readings and a reviewed
+target-compatible signed policy before a Core trial.

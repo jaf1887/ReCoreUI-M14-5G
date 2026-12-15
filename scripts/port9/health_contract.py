@@ -97,6 +97,25 @@ def policies(root, tree, documents=None):
     return result
 
 
+def selector_trial(root):
+    apk = thermal.read(root/"m17-fixed", APK)
+    if sha(apk) != INPUTS["m17-fixed"][1]:
+        raise ValueError("unreviewed health APK")
+    result = {}
+    with ZipFile(io.BytesIO(apk)) as archive:
+        for name in NAMES:
+            raw = archive.read("assets/"+name)
+            # Positive control must parse before interpreting the cross-device result.
+            summarize(decode_asset(raw, INPUTS["m17-fixed"][0]))
+            try:
+                ET.fromstring(decode_asset(raw, INPUTS["m14-tree"][0]))
+            except (ValueError, ET.ParseError):
+                result[name] = False
+            else:
+                raise ValueError("unexpected readable policy under M14 selector")
+    return result
+
+
 def classpath(root, tree):
     system = root/tree/"system/system"
     cp = thermal.read(system, "etc/classpaths/bootclasspath.pb")
@@ -173,7 +192,7 @@ def run(root):
     differences = compare(data["m14-tree"], data["m17-fixed"])
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
     callers = health_callers.audit(root, APK, INPUTS["m14-tree"][1], checks["m14-tree"]["missing"])
-    return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
+    return dict(m17_assets_parse_with_m14_selector=selector_trial(root), policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
                 stock_callers=callers, component_review=controls, policy_sources=sources,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(

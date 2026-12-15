@@ -58,7 +58,8 @@
     "Verified DZI1 DTBO revision coverage, merged tree differences and SM5714 child registration path",
     "Compared five shared health HAL files and traced three battery attributes into stock sec-battery module strings",
     "Traced DZI1 and DZK6 BattUtils IOException fallback through BatteryService wireless parameter registration",
-    "Mapped exception coverage on six DZI1 startup paths and verified DZK6 network and usage callback split"
+    "Mapped exception coverage on six DZI1 startup paths and verified DZK6 network and usage callback split",
+    "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback"
   ],
   "pending": [
     "Input verification",
@@ -109,7 +110,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "ce09862d7df458e9227f361aed341307906f422c",
+  "last_successful_commit": "0f2e2a8c4199e20e388121a75db2260aa01b72d0",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -139,7 +140,8 @@
     "110 WSL tests passed. Two identical --check-board reports. Physical binding unverified.",
     "112 tests passed. Two of three HAL attribute names found in sec-battery. Runtime unverified.",
     "113 WSL tests passed. Two identical power traces including DEX 041 branch checks.",
-    "115 WSL tests passed. --check-health exit 2. No handler on battery stub construction path."
+    "115 WSL tests passed. --check-health exit 2. No handler on battery stub construction path.",
+    "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -188,7 +190,8 @@
     "~/recore9/board-f-1.json",
     "~/recore9/power-f.json",
     "~/recore9/power-trace.json",
-    "~/recore9/health-protection.json"
+    "~/recore9/health-protection.json",
+    "~/recore9/health-subscriptions.json"
   ],
-  "next": "Trace DZK6 health policy selection from loader to thermal sensor subscriptions and determine whether a signed target-compatible policy can be selected without modifying the APK."
+  "next": "Trace the SKIN sample producer in both pinned thermal HALs and verify how the DZK6 consumer handles absent or invalid samples. Keep the signed policy gate closed."
 }

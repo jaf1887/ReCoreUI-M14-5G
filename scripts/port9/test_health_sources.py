@@ -31,3 +31,17 @@ class Sources(unittest.TestCase):
         with TemporaryDirectory() as folder, patch("health_sources.subprocess.check_output", return_value=""):
             with self.assertRaisesRegex(ValueError, "ambiguous overlay"):
                 health_sources.overlay_target(b"mock", Path(folder)/"manifest.apk")
+
+    def test_transport(self):
+        android = """<manifest><hal format="hidl"><name>android.hardware.thermal</name>
+        <transport>hwbinder</transport><fqname>@1.0::IThermal/default</fqname>
+        <fqname>@2.0::IThermal/default</fqname></hal></manifest>"""
+        samsung = """<manifest><hal format="hidl"><name>vendor.samsung.hardware.thermal</name>
+        <transport>hwbinder</transport><version>1.0</version><interface>
+        <name>ISehThermal</name><instance>default</instance></interface></hal></manifest>"""
+        self.assertEqual(len(health_sources.transport([android, samsung])), 3)
+        for extra in (android.replace("hidl", "aidl"), samsung.replace("default", "other")):
+            with self.assertRaises(ValueError):
+                health_sources.transport([android, extra])
+        with self.assertRaises(ValueError):
+            health_sources.transport([android, samsung, android.replace("hidl", "aidl")])

@@ -350,5 +350,27 @@
     },
     "routes": 6,
     "physical_validation": false
+  },
+  "thermal_subscription": {
+    "vendor_instances": {
+      "m14-tree": [
+        "@1.0::ISehThermal/default",
+        "@1.0::IThermal/default",
+        "@2.0::IThermal/default"
+      ],
+      "m17-fixed": [
+        "@1.0::ISehThermal/default",
+        "@1.0::IThermal/default",
+        "@2.0::IThermal/default"
+      ]
+    },
+    "missing_sample_fields_abcd": -999,
+    "runtime_registration_verified": false,
+    "policy_interchangeable": false
+  },
+  "m17_assets_parse_with_m14_selector": {
+    "siop_default": false,
+    "siop_model": false,
+    "ssrm_default": false
   }
 }

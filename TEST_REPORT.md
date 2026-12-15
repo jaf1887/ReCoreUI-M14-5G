@@ -116,3 +116,8 @@ the original DZI1 and DZK6 files. No device or HAL calls were made.
 handlers. The stock-image health audit returned 2 as expected. The
 DZI1 control and DZK6 app each had zero missing descriptors on their
 own frameworks. DZI1 on DZK6 had 21. Six startup paths were reviewed.
+
+116 host tests passed. Two real --check-health runs returned 2 and
+produced identical JSON. Donor selector positive controls passed for
+all three documents. Zero parsed with the target selector. Both vendor
+thermal manifests passed the HIDL inventory check. Runtime untested.
