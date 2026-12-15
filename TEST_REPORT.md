@@ -66,3 +66,8 @@ sensor delivery remains unverified.
 76 host tests passed with bash build.sh --check-port9. The health review
 returned 2. All 21 missing descriptors were mapped. Removing stock_callers
 from the result reproduced the previous report structurally. No device test.
+
+### INS thermal control comparison
+83 WSL host tests passed with bash build.sh --check-port9. The expanded
+health review returned 2. Removing component_review reproduced the prior
+health-callers report structurally. No change was applied to a phone or image.

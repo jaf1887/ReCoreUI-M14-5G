@@ -13,6 +13,7 @@ from zipfile import ZipFile
 import thermal
 import thermal_names
 import health_callers
+import siop_controls
 
 HERE = Path(__file__).resolve().parent
 APK = "system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk"
@@ -71,7 +72,7 @@ def summarize(raw):
                 sections=[(x.tag, fingerprint(x)) for x in doc])
 
 
-def policies(root, tree):
+def policies(root, tree, documents=None):
     selector, digest = INPUTS[tree]
     feature = ET.fromstring(thermal.read(root/tree, "system/system/etc/floating_feature.xml"))
     if [x.text for x in feature.iter(SELECTOR)] != [selector]:
@@ -90,6 +91,8 @@ def policies(root, tree):
             if tree == "m17-fixed":
                 raw = decode_asset(raw, selector)
             result[name] = summarize(raw)
+            if documents is not None:
+                documents[name] = ET.fromstring(raw)
     return result
 
 
@@ -158,7 +161,10 @@ def run(root):
     baseline = json.loads((HERE/"m14-f-thermal.json").read_text())
     if thermal.audit(root/"m14-tree") != baseline:
         raise ValueError("target thermal baseline changed")
-    data = {n: policies(root, n) for n in INPUTS}
+    documents = {n: {} for n in INPUTS}
+    data = {n: policies(root, n, documents[n]) for n in INPUTS}
+    controls = siop_controls.review(documents)
+    controls_changed = siop_controls.requires_review(controls)
     maps = {"m14-tree": baseline["mercury"], "m17-fixed": thermal.mercury(root/"m17-fixed", donor=True)}
     routing = thermal_names.compare(root, APK, INPUTS, maps)
     checks = dex(root)
@@ -166,13 +172,13 @@ def run(root):
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
     callers = health_callers.audit(root, APK, INPUTS["m14-tree"][1], checks["m14-tree"]["missing"])
     return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
-                stock_callers=callers,
+                stock_callers=callers, component_review=controls,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(
                     data["m14-tree"]["siop_model"], data["m17-fixed"]),
                 retained_target_blocked=bool(checks["m14-tree"]["missing"]),
-                donor_blocked=bool(differences or checks["m17-fixed"]["missing"]),
-                review_required=bool(differences or failures), physical_validation=False)
+                donor_blocked=bool(controls_changed or differences or checks["m17-fixed"]["missing"]),
+                review_required=bool(controls_changed or differences or failures), physical_validation=False)
 
 
 if __name__ == "__main__":

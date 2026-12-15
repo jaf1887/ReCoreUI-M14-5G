@@ -45,7 +45,8 @@
     "Verified DZK6 asynchronous battery worker captures slots 1,2,3,5,6 and invokes a five-int handler",
     "Compared direct sub-battery field accesses in both services JARs and pinned DZI1 Mercury calibration in thermal baseline",
     "Resolved all eight LRP2 names from both pinned APKs and traced front/rear keys in both vendor services and Mercury regions",
-    "Mapped 21 missing health descriptors to 62 caller/operation combinations and five possible startup descriptors plus a reviewed virtual callback"
+    "Mapped 21 missing health descriptors to 62 caller/operation combinations and five possible startup descriptors plus a reviewed virtual callback",
+    "Compared INS default/model component and scenario merges, literal overheat rules and separate SSRM fallback controls"
   ],
   "pending": [
     "Input verification",
@@ -95,7 +96,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "6148d3db946b5621af41866b2924f8de2331521c",
+  "last_successful_commit": "504aa1e84cc50f8c98a49952aa06dd015a463478",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -115,7 +116,8 @@
     "66 host tests passed. SSRM reports identical across two runs. Health review exit 2. Physical validation BLOCKED, no ADB device.",
     "69 WSL host tests passed. Expanded SSRM and thermal baseline passed. Health review exit 2.",
     "73 WSL tests passed. Health gate exit 2. Static name routing consistent, runtime unavailable.",
-    "76 WSL host tests passed. Health exit 2, prior health report preserved."
+    "76 WSL host tests passed. Health exit 2, prior health report preserved.",
+    "83 WSL tests passed. Health exit 2. All 22 shared component sensor assignments differ. Donor fallback lacks 13 stock keys."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -150,7 +152,8 @@
     "~/recore9/ssrm-expanded.json",
     "~/recore9/health-expanded.json",
     "~/recore9/health-routing.json",
-    "~/recore9/health-callers.json"
+    "~/recore9/health-callers.json",
+    "~/recore9/health-controls.json"
   ],
-  "next": "Compare the effective M14 and DZK6 SIOP component limiter actions, sensor thresholds and fallback coverage. Identify missing target controls without changing signed policy."
+  "next": "Trace whether the signed DZK6 service supports an official external model policy source. Check policy loading and overlays before any integration. Keep thermal and charging changes blocked."
 }

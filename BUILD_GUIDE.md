@@ -261,3 +261,9 @@ The --check-health review uses aapt dump xmltree and a temporary full
 baksmali disassembly of the pinned DZI1 APK on case-sensitive Linux storage.
 Inspect stock_callers.sites for possible Android application startup paths
 and callback_dispatch_candidate for the separately reviewed virtual edge.
+
+For the INS declaration comparison run
+`bash build.sh --check-health "$HOME/recore9" > "$HOME/recore9/health-controls.json"`.
+Inspect component_review. The ordinary and scenarios tables resolve the
+model skin alias. Overheat compares literal formulas. The fallback is a
+separate input. Exit 2 requires review and prevents health acceptance.

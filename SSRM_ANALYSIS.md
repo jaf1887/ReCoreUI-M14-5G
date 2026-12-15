@@ -135,3 +135,39 @@ A null path in stock_callers means unknown. No general virtual dispatch,
 handler scheduling, callback invocation, reflection or control-flow proof
 is included. Retaining DZI1 would require more than a temperature API
 adapter. Do not suppress callbacks or redirect modem calls by name.
+
+### INS component and scenario comparison
+
+This static model assumes Indian sales and country settings. The active
+phone CSC remains unconfirmed. The pinned XML has regional alternatives
+for XSG and KSA. The review excludes them from the Indian selection.
+DZI1 settings/M and DZK6 settings/k set the skin selector on the last
+document. SiopExpression.j0 and m0 respectively revisit existing entries.
+DZI1 J0 and DZK6 N merge limiter maps for matching component sensors and
+replace the component otherwise. The scenario merge also updates priority
+and version. The model rejects unreviewed nested, deletion or regional
+limiter syntax. It does not execute the Android services or evaluate
+dynamic scenario conditions.
+
+| Compared to DZI1 ordinary declarations | Identical | Changed | Missing | Added |
+|---|---:|---:|---:|---:|
+| DZK6 component limiters | 0 | 22 | 0 | 2 |
+| DZK6 scenario limiters | 2 | 35 | 0 | 3 |
+| DZK6 complex overheat rules, literal formulas | 0 | 5 | 1 | 0 |
+| DZK6 fallback component limiters | 0 | 9 | 13 | 1 |
+
+All 22 shared component keys differ in their component temperature source.
+DZI1 camera uses LRP and the remaining components resolve SKIN to LRP2.
+DZK6 uses SKIN. GPUFreqMax also differs in min and Brightness in temp
+and value. The two additional CP keys are LteCCDrop and NrCCDrop.
+Charging, charging with display, and ScreenOff charging retain matching
+limiter attributes but the associated sensors differ. DZK6 also declares
+SpkHeatControl charging. Neither identical attributes nor matching keys
+prove safe behavior.
+
+The LCD, LTB, GDM, GDMLTB and SS overheat threshold strings differ.
+SS also changes its literal formula from AP*BAT*PA to AP*SKIN*PA.
+DEX is absent from the donor complex rules. This says nothing about
+DeX availability. The two fallback documents agree on ten component
+keys but do not cover normal stock controls. Keep both health candidates
+blocked. No limits or signed assets were modified.

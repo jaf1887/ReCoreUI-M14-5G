@@ -108,7 +108,39 @@
         "unresolved": 0
       }
     },
-    "physical_validation": false
+    "physical_validation": false,
+    "INS_static_counts": {
+      "ordinary": {
+        "missing": 0,
+        "added": 2,
+        "changed": 22,
+        "identical": 0
+      },
+      "scenarios": {
+        "missing": 0,
+        "added": 3,
+        "changed": 35,
+        "identical": 2
+      },
+      "overheat": {
+        "missing": 1,
+        "added": 0,
+        "changed": 5,
+        "identical": 0
+      },
+      "donor_fallback_vs_target": {
+        "missing": 13,
+        "added": 1,
+        "changed": 9,
+        "identical": 0
+      },
+      "fallback_pair": {
+        "missing": 0,
+        "added": 0,
+        "changed": 0,
+        "identical": 10
+      }
+    }
   },
   "ssrm_static": {
     "stock_parameters": 5,
