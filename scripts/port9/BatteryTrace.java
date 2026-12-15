@@ -45,11 +45,18 @@ public final class BatteryTrace extends DexBackedDexFile {
                 String type = cl.getType();
                 if (!(type.contains("BatteryStats") || type.contains("BatteryHistory"))) continue;
                 for (var method : cl.getMethods()) {
-                    if (!method.getName().equals("setTemperatureNCurrent")) continue;
+                    boolean worker = type.equals("Lcom/android/server/am/BatteryStatsService$$ExternalSyntheticLambda14;")
+                        && method.getName().equals("run");
+                    if (!method.getName().equals("setTemperatureNCurrent") && !worker) continue;
+                    if (worker && !Boolean.getBoolean("dzk6")) continue;
                     System.out.println(entry+"+"+offset+" "+method);
                     var body = method.getImplementation();
                     if (body == null) continue;
                     for (var insn : body.getInstructions()) {
+                        if (Boolean.getBoolean("dzk6") && type.equals("Lcom/android/server/am/BatteryStatsService;")
+                            && insn instanceof org.jf.dexlib2.iface.instruction.TwoRegisterInstruction pair
+                            && insn.getOpcode() == org.jf.dexlib2.Opcode.IPUT)
+                            System.out.println("  CAPTURE_SLOT " + (pair.getRegisterA()-body.getRegisterCount()+7));
                         if (insn instanceof ReferenceInstruction ref)
                             System.out.println("  "+insn.getOpcode()+" "+ref.getReference());
                     }

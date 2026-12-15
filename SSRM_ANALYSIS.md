@@ -54,3 +54,11 @@ reader. Both APKs reference /sys/class/power_supply/battery/power_avg.
 A fallback or a shell read cannot establish valid units or app access.
 Check asynchronous field forwarding and physical behavior before relying
 on these readings. No thermal or charging policy changed.
+
+DZK6 BatteryStatsService posts ExternalSyntheticLambda14. The IPUT source
+registers correspond to parameter slots 1, 2, 3, 5 and 6. The worker reads
+those five integer fields and calls setTemperatureNCurrentLocked(IIIIIJJ)V.
+The fourth input is absent from this capture despite six history fields.
+This static observation does not establish how the eventual sub-battery
+value is populated or whether the M14 needs it. No replacement value assumed.
+The extended --check-ssrm audit passed and all 66 host tests still passed.

@@ -17,6 +17,7 @@ HAL = "vendor.samsung.hardware.hyper"
 API = "Lcom/android/internal/app/IBatteryStats"
 PROXY = API + "$Stub$Proxy"
 SERVICE = "Lcom/android/server/am/BatteryStatsService"
+WORKER = SERVICE+"$$ExternalSyntheticLambda14"
 HISTORY = "Lcom/android/internal/os/BatteryStatsHistory"
 FIELDS = {
     "m14-tree": "ap_temp:B pa_temp:B skin_temp:B sub_batt_temp:B current:S",
@@ -33,9 +34,12 @@ def battery(trace, tree):
             body.append(line.strip())
             continue
         owner, method = line.split()[1].split(";->")
-        if method != signature or owner in bodies:
+        expected = "run()V" if tree == "m17-fixed" and owner == WORKER else signature
+        if method != expected or owner in bodies:
             raise ValueError("unexpected battery method")
         bodies[owner] = body = []
+    if tree == "m17-fixed":
+        check_worker(bodies.get(SERVICE, []), bodies.pop(WORKER, []))
     if set(bodies) != {API, API+"$Default", PROXY, SERVICE, HISTORY}:
         raise ValueError("missing or unexpected battery role")
     writes = [s for s in bodies[PROXY] if "Parcel;->write" in s]
@@ -51,6 +55,18 @@ def battery(trace, tree):
     return dict(signature=signature, history=fields)
 
 
+def check_worker(service, worker):
+    slots = [1, 2, 3, 5, 6]
+    captures = [s for s in service if s.startswith(("CAPTURE_SLOT ", "IPUT "))]
+    expected = [item for i in slots for item in
+                (f"CAPTURE_SLOT {i}", f"IPUT {WORKER};->f${i}:I")]
+    reads = [s for s in worker if s.startswith("IGET ")]
+    call = ("INVOKE_VIRTUAL_RANGE Lcom/android/server/power/stats/BatteryStatsImpl;"
+            "->setTemperatureNCurrentLocked(IIIIIJJ)V")
+    if captures != expected or reads != [f"IGET {WORKER};->f${i}:I" for i in slots] or call not in worker:
+        raise ValueError("DZK6 battery worker changed")
+
+
 def trace_both(root):
     with tempfile.TemporaryDirectory() as tmp:
         cp = tmp + ":/usr/share/java/dexlib2.jar:/usr/share/java/guava.jar"
@@ -58,7 +74,8 @@ def trace_both(root):
                        check=True)
         for tree in FIELDS:
             framework = root/tree/"system/system/framework"
-            trace = subprocess.check_output(["java", "-cp", cp, "BatteryTrace",
+            trace = subprocess.check_output(["java", "-Ddzk6="+str(tree == "m17-fixed").lower(),
+                                             "-cp", cp, "BatteryTrace",
                                              framework/"framework.jar", framework/"services.jar"], text=True)
             yield dict(**inspect(root, tree), battery=battery(trace, tree))
 

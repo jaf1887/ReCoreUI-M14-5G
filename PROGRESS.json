@@ -41,7 +41,8 @@
     "Rebuilt M17 system with signed M14 ModemLogging HIDL client and without donor OAT cache. All 7096 expected entries matched.",
     "Traced DZK6 SIOP loader and compared all six stock policy documents",
     "Verified eight embedded APEX payloads per device and compared health DEX contracts with both stock controls",
-    "Checked stock and DZK6 BatteryStats descriptors, JNI registrations and HyPer dependency chains on both ARM ABIs"
+    "Checked stock and DZK6 BatteryStats descriptors, JNI registrations and HyPer dependency chains on both ARM ABIs",
+    "Verified DZK6 asynchronous battery worker captures slots 1,2,3,5,6 and invokes a five-int handler"
   ],
   "pending": [
     "Input verification",
@@ -91,7 +92,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "fea9642b08797919380d912e5f82894e8148c356",
+  "last_successful_commit": "56bc7888ec5bf5a241d35c2b82cd658467953dd3",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -141,5 +142,5 @@
     "~/recore9/health-contract.json",
     "~/recore9/ssrm-contract.json"
   ],
-  "next": "Trace BatteryStatsService asynchronous parameter forwarding and compare signed M17 health policy selection against M14 sensor mappings. Collect stock power readings when available."
+  "next": "Compare DZI1 and DZK6 sub-battery history handling and map signed health sensor selection to M14 stock policy."
 }
