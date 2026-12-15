@@ -287,3 +287,16 @@ API and matching boot kernel config. Default hardware and vendor SKU
 properties are assumed. Logs remain under ~/recore9/checkvintf-*.log.
 An incompatible result returns 2. Unexpected errors stop the comparison.
 Stock findings remain failures. The core_only list helps isolate differences.
+
+### Security client and CSC evidence
+
+Use GNU readelf and c++filt on the WSL host. The first check returns 2
+on transport differences. The other two return 1 for the stock block-zero
+mismatches. These are separate diagnostic commands.
+
+```bash
+R=$HOME/recore9
+bash build.sh --check-dispatch "$R" > "$R/security-dispatch.json"
+python3 scripts/port9/csc_check.py "$R/avbtool.py" "$R/avb-raw" > "$R/avb-raw-parity.json"
+python3 scripts/port9/csc_check.py "$R/avbtool.py" "$R/csc-g" > "$R/csc-g-parity.json"
+```

@@ -27,3 +27,15 @@ The ten trial-only printed rule pairs expand to 87 concrete ordinary permission 
 Under AOSP identifier matching, both stock ODM policies and the mixed set lack matching platform and system_ext identifiers. The M17 product identifier also lacks an ODM counterpart. The fallback probe mirrors AOSP init, which skips build-time neverallow validation. The independent strict checks remain mandatory. No change to the phone, stock policies or enforcing mode was made. Samsung init behavior remains unverified.
 
 The raw mix fails. The temporary declaration and USB trial compiles in memory with zero permissive types. The trial and M17 both show 12 possible file writers for sysfs_usb. Stock M14 has 252 for sysfs_ss_writable in the same compilation mode. Of the trial domains, usbauthservice is absent from the stock M14 writer list. Review USB authorization and the 241 removed domains. These counts include conditional branches and do not demonstrate access to a particular physical node.
+
+## CSC parity evidence
+
+Both DZI1 prism and optics differ from the embedded AVB tree at 103
+bytes in offsets 0 through 151. Both binary G images differ at 102 bytes
+in the same range. For each image the first interleaved Reed-Solomon
+parity equation produced a block matching the original salted SHA-256
+leaf. The stored tree was checked against the embedded signed root.
+The ext superblock and SignerVer03 marker agree between the raw block
+and in-memory comparison. No changed block was written or exported.
+The origin and bootloader treatment of the differing bytes remain unknown.
+All four raw images still fail verification. Do not use them for rollback.

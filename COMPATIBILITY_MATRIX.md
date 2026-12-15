@@ -93,3 +93,16 @@ The four unique mixed findings are M14 HIDL Engmode 1.0, VaultKeeper 2.0,
 ICCC 1.0 and UCM 2.0. The M17 framework device matrix declares AIDL
 interfaces in these families. Matching names cannot prove compatible
 clients. No matrix entries were edited. All results remain incompatible.
+
+## Native security service dispatch
+
+DZI1 clients on ARM and ARM64 have HIDL getService jump slots for all
+four mixed-only VINTF findings. DZK6 clients instead have AIDL fromBinder
+relocations and NDK getService (Engmode and VaultKeeper) or checkService
+(ICCC and UCM). No direct HIDL fallback appeared in those donor clients.
+JNI Engmode has a system library path and dynamic loader imports on both
+ABIs. Fifteen donor export names occur as JNI literals and also appear in
+the target export set. This cannot prove signatures or runtime behavior.
+The loose system/product ELF scan found 17 candidate consumers on DZI1
+and 18 on DZK6, including the clients themselves. DZK6 sbauth adds a
+VaultKeeper dependency. No security clients or declarations were changed.

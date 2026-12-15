@@ -16,6 +16,9 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--check-dispatch" ]]; then
+    exec python3 "$(dirname "$0")/scripts/port9/service_dispatch.py" "${2:?WSL analysis root required}"
+fi
 if [[ "${1:-}" == "--check-vintf" ]]; then
     exec python3 "$(dirname "$0")/scripts/port9/check_vintf.py" "${2:?WSL analysis root required}"
 fi

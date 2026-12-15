@@ -78,3 +78,10 @@ passed. Two --check-health reports were byte-identical, both exit 2.
 The three --check-vintf invocations of checkvintf each returned 65.
 Stock M14, stock M17 and mixed Core respectively reported 7, 8 and 13
 undeclared instances. No runtime tests were performed.
+
+### Service dispatch and CSC parity
+96 WSL tests passed with bash build.sh --check-port9. bash -n build.sh
+passed. The dispatch check returned 2 on four differences across both
+ABIs. Both CSC checks returned 1. All four comparisons found the exact
+signed leaf through parity while retaining the raw verification failure.
+No runtime or recovery acceptance was attempted.

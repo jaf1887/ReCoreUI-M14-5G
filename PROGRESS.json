@@ -48,7 +48,9 @@
     "Mapped 21 missing health descriptors to 62 caller/operation combinations and five possible startup descriptors plus a reviewed virtual callback",
     "Compared INS default/model component and scenario merges, literal overheat rules and separate SSRM fallback controls",
     "Checked the DZK6 alternate document hook and 810 loose APKs including 102 overlay manifests",
-    "Ran Android CI 17174557 checkvintf with matched boot configurations and complete per-tree factory APEX inventories"
+    "Ran Android CI 17174557 checkvintf with matched boot configurations and complete per-tree factory APEX inventories",
+    "Compared 16 security client ELF transport bindings and scanned loose system/product consumers on both devices",
+    "Located raw CSC discrepancies in bytes 0 through 151 on F and G using parity against the authenticated leaf. Originals unchanged."
   ],
   "pending": [
     "Input verification",
@@ -99,7 +101,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "83e342842ab752a53adec1bb3f8a3871d8fb5921",
+  "last_successful_commit": "a82ceae32856a0d14210e329d81abd823f0d58f2",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -121,7 +123,8 @@
     "73 WSL tests passed. Health gate exit 2. Static name routing consistent, runtime unavailable.",
     "76 WSL host tests passed. Health exit 2, prior health report preserved.",
     "83 WSL tests passed. Health exit 2. All 22 shared component sensor assignments differ. Donor fallback lacks 13 stock keys.",
-    "90 WSL tests passed. Health review exit 2 reproduced. M14/M17/Core VINTF diagnostics 7/8/13."
+    "90 WSL tests passed. Health review exit 2 reproduced. M14/M17/Core VINTF diagnostics 7/8/13.",
+    "96 WSL tests passed. Dispatch exit 2. Both CSC checks exit 1. No rollback acceptance."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -159,7 +162,10 @@
     "~/recore9/health-callers.json",
     "~/recore9/health-controls.json",
     "~/recore9/health-sources.json",
-    "~/recore9/vintf-comparison.json"
+    "~/recore9/vintf-comparison.json",
+    "~/recore9/security-dispatch.json",
+    "~/recore9/avb-raw-parity.json",
+    "~/recore9/csc-g-parity.json"
   ],
-  "next": "Trace actual M17 system client dispatch for the four Core-only HIDL gaps. Determine whether signed clients support stock M14 HIDL without weakening security. Keep packaging blocked."
+  "next": "Check the M14 and M17 CSC archive provenance of the divergent first-block metadata against both CSC and HOME_CSC and verify whether the donor exhibits the same pattern. Preserve all AVB failures."
 }

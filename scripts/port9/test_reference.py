@@ -51,7 +51,7 @@ class Reference(unittest.TestCase):
         leaf = b"".join(map(sha, data)).ljust(4096, b"\0")
         d = SimpleNamespace(data_block_size=4096, hash_block_size=4096, image_size=8192,
                             tree_offset=8192, hash_algorithm="sha256", salt=salt,
-                            root_digest=sha(leaf), tree_size=4096)
+                            root_digest=sha(leaf), tree_size=4096, fec_num_roots=0)
         raw = bytearray(b"".join(data)+leaf)
         self.assertEqual(csc_check.differences(io.BytesIO(raw), d)["mismatches"], [])
         raw[0] ^= 1
