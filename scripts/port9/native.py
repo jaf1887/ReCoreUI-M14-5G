@@ -88,6 +88,8 @@ def resolve(name, abi, namespace, roots, public):
         return "runtime", runtime
     if namespace == "system":
         search = ["system", "system_ext", "art"]
+        if name == "libcom.android.tethering.connectivity_native.so" and "tethering" in roots:
+            search.append("tethering")
     else:
         search = ["odm", "vendor", "vndk"]
         if name in public:
@@ -108,7 +110,7 @@ def graph(target, framework, apex):
     roots = {"vendor": target/"vendor", "odm": target/"odm",
              "system": framework/"system/system", "system_ext": framework/"system/system/system_ext",
              "vndk": apex/"com.android.vndk.v33", "runtime": apex/"com.android.runtime",
-             "art": apex/"com.android.art"}
+             "art": apex/"com.android.art", "tethering": apex/"com.android.tethering"}
     lists = [roots["vndk"]/"etc/llndk.libraries.33.txt", roots["system"]/"etc/llndk.libraries.txt"]
     public = set.intersection(*(set(path.read_text().splitlines()) for path in lists))
     queue = []
@@ -148,7 +150,7 @@ def graph(target, framework, apex):
                 missing.append([key, name])
                 continue
             scope, library = provider
-            next_space = "system" if scope in ("system", "system_ext", "runtime", "art") else "vendor"
+            next_space = "system" if scope in ("system", "system_ext", "runtime", "art", "tethering") else "vendor"
             edges[name] = label(next_space, scope, library)
             queue.append((next_space, scope, library, abi))
         nodes[key] = dict(abi=abi, edges=edges)

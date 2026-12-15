@@ -1,0 +1,7 @@
+--- a/fsck/main.c
++++ b/fsck/main.c
+@@ -440,0 +441,4 @@
++		if (outfd >= 0 && !(map.m_flags & EROFS_MAP_MAPPED)) {
++			if (ftruncate(outfd, pos) || lseek(outfd, pos, SEEK_SET) < 0)
++				goto fail_eio;
++		}

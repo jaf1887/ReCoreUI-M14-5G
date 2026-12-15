@@ -16,3 +16,7 @@ Run python3 scripts/port9/thermal.py ~/recore9/m14-tree --baseline scripts/port9
 The S711BXXSIGZH9 selector is siop_r11s_exynos2200. Its Device Health Manager APK includes assets/siop_default and assets/siop_model. No resource called res/raw/siop_m14x_s5e8535.xml appeared in the APK directory. Asset contents have not been resolved. Changing the selector alone cannot demonstrate that this service loads the M14 policy. Exclude this donor service from the port.
 
 The stock vendor compatibility matrix requires vendor-ndk 33. The thermal service graph selects libbase, libc++, libcamera_metadata, libcutils, libhardware, libhidlbase and libutils from the VNDK 33 APEX. The power service selects libbase, libc++, libcutils and libutils there. The system device health SSRM library imports libnativehelper from ART in both ARM ABIs. Retain these as comparison points for the M17 scan. Library name matches alone do not justify transplanting an older APEX.
+
+## DZK6 donor comparison
+
+M17 selects siop_a17x_s5e8535. The corrected SamsungDeviceHealthManagerService APK passes ZIP CRC at 13,250,777 bytes and contains binary assets/siop_default and assets/siop_model. No named stock M14 XML was found in that APK. Changing the selector alone cannot establish M14 thresholds. Require policy and sensor evidence before any device test.

@@ -48,3 +48,7 @@ These entries precede SKU selection and override resolution. M17 remains unmeasu
 | android.hardware.wifi | hidl 1.6  IWifi/default | hidl 1.5  IWifi/default |
 | android.hardware.nfc | hidl 1.2  INfc/default | hidl 1.2  INfc/default |
 | android.hardware.gnss | aidl 2 IGnss/default IGnss/default | hidl 1.1 @1.1::IGnss/default IGnss/default / hidl 2.1 @2.1::IGnss/default IGnss/default |
+
+## DZK6 donor comparison
+
+Both vendors report s5e8535 and VNDK 33. M14 m14x has 79 HAL declarations and M17 a17x has 83, both target level 7. Full checkvintf remains pending. Keep M14 vendor, ODM and both DLKM images. Unmodified M17 system and product leave a 696,565,760 byte deficit, or 699,400,192 bytes with conservative alignment.

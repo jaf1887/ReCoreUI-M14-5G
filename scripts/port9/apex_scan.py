@@ -73,15 +73,17 @@ def unpack(image, dest):
         tree.replace(dest)
 
 
-def prepare(root, output, tool):
+def prepare(root, output, tool, tethering=False):
     if output.exists():
         raise FileExistsError(output)
     report = {}
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp)/"apex"
         stage.mkdir()
-        for name in NAMES:
-            names = [name, "com.google.android.art"] if name == "com.android.art" else [name]
+        for name in NAMES + (("com.android.tethering",) if tethering else ()):
+            names = [name]
+            if name in ("com.android.art", "com.android.tethering"):
+                names.append(name.replace("com.android.", "com.google.android."))
             matches = [p for base in ("system/system", "system/system/system_ext", "system_ext")
                        for n in names for suffix in (".apex", "_compressed.apex", ".capex")
                        if (p := root/base/"apex"/(n+suffix)).is_file()
@@ -103,5 +105,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     for arg in ("tree", "output", "avbtool"):
         p.add_argument(arg, type=Path)
+    p.add_argument("--tethering", action="store_true")
     a = p.parse_args()
-    prepare(a.tree, a.output, avb_audit.load(a.avbtool))
+    prepare(a.tree, a.output, avb_audit.load(a.avbtool), a.tethering)

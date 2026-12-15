@@ -296,10 +296,10 @@
     "binary": "8",
     "record": "https://doc.samsungmobile.com/SM-M176B/035791251015/eng.html",
     "source": "https://samfw.com/firmware/SM-M176B/INS",
-    "status": "Five local SHA-256 and Odin trailer checks passed, publisher unverified",
+    "status": "Odin MD5 passed. Local hashes only. Six EROFS trees extracted with hole fix. Publisher unverified.",
     "bytes": 9249280559,
     "sha256": null,
-    "extracted": false,
+    "extracted": true,
     "archives": {
       "AP_M176BXXS8DZK6_M176BXXS8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT_meta_OS17.tar.md5": {
         "sha256": "b728d37fec59e692d6c7d659faed634ac17b42facd4200cca0eecd12cfeae7da",
@@ -320,6 +320,128 @@
       "HOME_CSC_ODM_M176BODM8DZK6_MQB117798012_REV00_user_low_ship_MULTI_CERT.tar.md5": {
         "sha256": "38cc4baff4f0dfb0229c76f2f4ea8a09b1c75457f17573b4603151303166cb72",
         "bytes": 268912749
+      }
+    },
+    "logical": {
+      "device": "super",
+      "capacity": 13946060800,
+      "slots": 2,
+      "slot": 0,
+      "metadata_size": 65536,
+      "alignment": 1048576,
+      "groups": [
+        {
+          "name": "default",
+          "maximum": 0,
+          "used": 0
+        },
+        {
+          "name": "group_basic",
+          "maximum": 13941866496,
+          "used": 8966983680
+        }
+      ],
+      "partitions": {
+        "system": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 5904338944,
+          "runs": [
+            [
+              1048576,
+              5904338944
+            ]
+          ],
+          "sha256": "bde06744d7bb32a1f4643630003e86b7c6e7654b36162c9e507e6e297ee1336b",
+          "filesystem": "erofs"
+        },
+        "odm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 1400832,
+          "runs": [
+            [
+              5905580032,
+              1400832
+            ]
+          ],
+          "sha256": "b8beb9e4e5712b17ca67dd1b49e0ad62515f10dd5de98540478292ec794281b2",
+          "filesystem": "erofs"
+        },
+        "product": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 2388500480,
+          "runs": [
+            [
+              5907677184,
+              2388500480
+            ]
+          ],
+          "sha256": "a8f2a4d8f7c57fa2781bd1a7e2f452950dbab57025b27f4ef05819667124b5ea",
+          "filesystem": "erofs"
+        },
+        "system_dlkm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 348160,
+          "runs": [
+            [
+              8296333312,
+              348160
+            ]
+          ],
+          "sha256": "ba3e2d6aff82b0e79d8a0ab7c0774495970cb2d3161590c446ff253b2a09cdf1",
+          "filesystem": "erofs"
+        },
+        "vendor": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 672047104,
+          "runs": [
+            [
+              8297381888,
+              672047104
+            ]
+          ],
+          "sha256": "6d4451b7c641d57b2eff1abbad4ed7b47d762b7cf4427eb6d2103aeef9a91752",
+          "filesystem": "erofs"
+        },
+        "vendor_dlkm": {
+          "attributes": 1,
+          "group": "group_basic",
+          "bytes": 348160,
+          "runs": [
+            [
+              8969519104,
+              348160
+            ]
+          ],
+          "sha256": "341b74857aa8e9f700c7f687109002099e3d9dc4413bd04cd00ce2c772b49e27",
+          "filesystem": "erofs"
+        }
+      }
+    },
+    "fingerprint": "samsung/a17xdxx/essi:17/CP2A.260605.016/M176BXXS8DZK6:user/release-keys",
+    "sdk": 37,
+    "device": "a17x",
+    "oneui_property": 90000,
+    "apex": {
+      "com.android.runtime": {
+        "path": "system/system/apex/com.android.runtime.apex",
+        "sha256": "fb7488e248030900efb1c409e740ee224eed91a86b1ccf209d10aa64a9d82b2a"
+      },
+      "com.android.vndk.v33": {
+        "path": "system/system/system_ext/apex/com.android.vndk.v33.apex",
+        "sha256": "ff814c3f2147b79f4cb35c2046aaaaac497a3668d337efb320f68064011a98ed"
+      },
+      "com.android.art": {
+        "path": "system/system/apex/com.google.android.art_compressed.apex",
+        "sha256": "fdde10f4f69ee97a38fdcb03de570dd87d364bee826dae93987324b116ad7449"
+      },
+      "com.android.tethering": {
+        "path": "system/system/apex/com.google.android.tethering_compressed.apex",
+        "sha256": "e318e471e8441ff1b2a5280ef1fc6d676e7ff4f42b68c71c73a52479ce18a3f2"
       }
     }
   },

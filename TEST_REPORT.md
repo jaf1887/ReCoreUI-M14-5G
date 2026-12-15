@@ -24,3 +24,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## Stock native baseline
 
 22 local host tests passed. In binary F the runtime, ART and VNDK 33 APEX payloads passed embedded key and tree checks. The ELF graph reached 463 unique files from 47 hardware services and four SSRM library roots. It recorded 4,107 dependency edges and 52,149 distinct strong imports summed across files. No missing candidates remained in this model. Of these imports, 36 matched unversioned global exports in direct providers lacking version definitions. See check_symbol_version in [Android 17 Bionic](https://android.googlesource.com/platform/bionic/+/android-17.0.0_r1/linker/linker_soinfo.cpp) and [Android 15 Bionic](https://android.googlesource.com/platform/bionic/+/android-15.0.0_r1/linker/linker_soinfo.cpp). The report lists those matches separately. Runtime linkage and M17 compatibility remain unverified.
+
+## DZK6 donor comparison
+
+27 host tests passed. Four APEX payloads passed embedded AVB checks. Adding the tethering provider resolved the static libandroid_net.so import AConnectivityNative_getNetworkBlockedReason@LIBCONNECTIVITY_NATIVE. Across 47 HAL executables and SSRM roots, 461 ELF files had zero missing dependencies or unresolved strong imports under the model. Runtime namespace visibility remains untested. Physical acceptance blocked.

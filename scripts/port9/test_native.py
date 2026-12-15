@@ -9,6 +9,18 @@ import native
 
 
 class Native(unittest.TestCase):
+    def test_tethering_scope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            roots = {n: Path(tmp)/n for n in
+                     "runtime system system_ext art tethering vendor odm vndk".split()}
+            name = "libcom.android.tethering.connectivity_native.so"
+            path = roots["tethering"]/"lib64"/name
+            path.parent.mkdir(parents=True)
+            path.touch()
+            self.assertEqual(native.resolve(name, "lib64", "system", roots, set()),
+                             ("tethering", path))
+            self.assertIsNone(native.resolve(name, "lib64", "vendor", roots, set()))
+
     def test_abi(self):
         arm = b"\x7fELF\x02\x01\x01" + bytes(11) + b"\xb7\x00"
         self.assertEqual(native.architecture(arm), "lib64")

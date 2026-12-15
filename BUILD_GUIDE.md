@@ -61,3 +61,47 @@ python3 scripts/port9/native.py "$R/m14-tree" "$R/m14-tree" "$R/verified-apex-f"
 The APEX reader checks the embedded key and AVB payload before unprivileged debugfs extraction. It supports the observed Android runtime, ART and VNDK 33 packaging. It does not establish trust in the APK certificate or mount an APEX. A missing VNDK 33 package requires explicit compatibility review.
 
 The ELF tool uses readelf without executing target binaries. It scans vendor/bin/hw ELF roots and both bitness variants of the two SSRM libraries. It checks candidate providers, ARM class and strong dynamic imports. Missing names or symbols return a nonzero status. It approximates library search paths, including vendor hw directories and shared LLNDK lists. It does not model every linker namespace, load order, runtime dlopen, Java binding, ABI layout or SELinux rule. Verify actual services on hardware.
+# M17 split Odin input
+
+Use fresh Linux output paths. Compare all five SHA-256 values with the local baseline in FIRMWARE_MANIFEST.json before extracting. The files in this set have already been inspected for plain relative member names. Do not use these commands on arbitrary archives. No publisher signature is inferred.
+
+```bash
+set -eo pipefail
+R=~/recore9
+P=$PWD/scripts/port9
+cd "$R/firmware/m17"
+python3 "$P/odin.py" *.tar.md5 | tee ../checked.txt
+diff -w m17-sha256.txt ../checked.txt
+mkdir "$R/m17-parts"
+for f in *.tar.md5; do
+ d="$R/m17-parts/${f%%_M176*}"
+ mkdir "$d"
+ tar -xf "$f" -C "$d" --no-same-owner --no-same-permissions
+done
+cd "$R/m17-parts/AP"
+lz4 -dc super.img.lz4 > super.sparse
+file super.sparse
+simg2img super.sparse super.raw
+python3 "$P/logical.py" super.raw --extract "$R/m17-lp" > "$R/m17-lp.json"
+file "$R"/m17-lp/*.img
+cd "$R"
+test -f m17-lp/layout.json
+python3 "$P/core_size.py" m14-lp/layout.json m17-lp/layout.json > core-size.json || test $? = 2
+tail -6 core-size.json
+# Start with a configured, compiled 1.7.1 source directory under $R.
+cp -a erofs-utils-1.7.1 erofs-holes
+patch -d erofs-holes -p1 < "$P/erofs-1.7.1-holes.patch"
+make -C erofs-holes/fsck
+mkdir m17-fixed
+for name in system vendor product odm system_dlkm vendor_dlkm; do
+ mkdir m17-fixed/$name
+ chown nobody m17-fixed/$name
+ setpriv --reuid=nobody --regid=nogroup --clear-groups ./erofs-holes/fsck/fsck.erofs --extract=m17-fixed/$name m17-lp/$name.img
+done
+python3 "$P/intake.py" properties m17-fixed/system/system/build.prop
+python3 "$P/vintf.py" m17-fixed > m17-fixed-vintf.json
+python3 "$P/apex_scan.py" "$R/m17-fixed" "$R/verified-core" "$R/avbtool.py" --tethering
+python3 "$P/native.py" "$R/m14-tree" "$R/m17-fixed" "$R/verified-core" > elf-core-v2.json
+```
+
+The 1.7.1 patch preserves holes in chunked EROFS files. Without it the health APK lost 20,480 bytes. Use fresh extraction directories. The setpriv commands assume WSL root with relative paths accessible to nobody. Core sizing returns 2 for negative aligned headroom. Successful sizing alone cannot establish AVB, layout or runtime compatibility.
