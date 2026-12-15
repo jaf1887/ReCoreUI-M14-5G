@@ -43,7 +43,8 @@
     "Verified eight embedded APEX payloads per device and compared health DEX contracts with both stock controls",
     "Checked stock and DZK6 BatteryStats descriptors, JNI registrations and HyPer dependency chains on both ARM ABIs",
     "Verified DZK6 asynchronous battery worker captures slots 1,2,3,5,6 and invokes a five-int handler",
-    "Compared direct sub-battery field accesses in both services JARs and pinned DZI1 Mercury calibration in thermal baseline"
+    "Compared direct sub-battery field accesses in both services JARs and pinned DZI1 Mercury calibration in thermal baseline",
+    "Resolved all eight LRP2 names from both pinned APKs and traced front/rear keys in both vendor services and Mercury regions"
   ],
   "pending": [
     "Input verification",
@@ -93,7 +94,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "cbf5be6b78b8b3d2398604461322abd8a491b036",
+  "last_successful_commit": "6d5893b71fe3e28a6539a4ca2a071f5a5f911",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -111,7 +112,8 @@
     "55 WSL host tests passed. M14 ModemLogging 91 types and 496 member descriptors resolved in selected Android 17 classpath.",
     "60 host tests passed. Health contract review exit 2. Both stock DEX controls resolved.",
     "66 host tests passed. SSRM reports identical across two runs. Health review exit 2. Physical validation BLOCKED, no ADB device.",
-    "69 WSL host tests passed. Expanded SSRM and thermal baseline passed. Health review exit 2."
+    "69 WSL host tests passed. Expanded SSRM and thermal baseline passed. Health review exit 2.",
+    "73 WSL tests passed. Health gate exit 2. Static name routing consistent, runtime unavailable."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -144,7 +146,8 @@
     "~/recore9/health-contract.json",
     "~/recore9/ssrm-contract.json",
     "~/recore9/ssrm-expanded.json",
-    "~/recore9/health-expanded.json"
+    "~/recore9/health-expanded.json",
+    "~/recore9/health-routing.json"
   ],
-  "next": "Trace Samsung ISehThermal callback IDs through LRP2 selection in both health APKs and compare M14 vendor producer mappings before selecting any policy."
+  "next": "Map the 21 unresolved stock health references to actual callers and startup paths. Separate mandatory platform dependencies from conditional features without altering signed code."
 }

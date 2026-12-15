@@ -251,3 +251,8 @@ Check the original M14 calibration in WSL with
 `python3 scripts/port9/thermal.py "$HOME/recore9/m14-tree" --baseline scripts/port9/m14-f-thermal.json`.
 The baseline includes the vendor Mercury inventory and hash. Do not
 regenerate it from a mixed tree. The health audit reports both donor maps.
+
+The health review also requires baksmali with --classes support and its
+Java dependencies in ~/recore9/dex-tools/usr/share/java or /usr/share/java.
+It disassembles only the two relevant classes per pinned APK in temporary
+storage. Inspect lrp2 in the JSON even when the review returns 2.

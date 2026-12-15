@@ -55,3 +55,9 @@ closed. Physical acceptance remains BLOCKED.
 69 tests passed with bash build.sh --check-port9. The DZI1 thermal baseline
 and --check-ssrm passed. --check-health returned 2. Removing only the new
 sections reproduced both prior JSON reports structurally. No physical tests.
+
+### LRP2 name routing
+73 WSL host tests passed. Both pinned services and APKs matched the
+reviewed eight keys. The --check-health result remained exit 2. Excluding
+the new lrp2 report, the JSON matched health-expanded.json. Physical
+sensor delivery remains unverified.

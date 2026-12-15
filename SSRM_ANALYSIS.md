@@ -84,3 +84,28 @@ BatteryStatsImpl.mSub_batt_temp (DZI1) or mTempSubBattery (DZK6) is in
 the constructor. Both fields are read by setTemperatureNCurrentLocked.
 This reduces evidence for a new DZK6 regression in that history slot.
 Reflection, native writes and actual hardware readings remain untested.
+
+### LRP2 input mapping on DZI1 and DZK6
+
+Both health managers use SehTemperature.name for the initial K map and
+the O change callback. The numeric type read in O feeds a diagnostic
+string. Readings pass through Math.round(value * 10), with additional
+processing in H on updates. K skips -999. The update path distinguishes
+existing and new entries. Do not use the Java enum ordinal as a HAL ID.
+
+D reads the static A array, built by Enum.name() from four members. These
+resolve to AP2, CHG2, MEM2 and WIFI2 on both builds. Front and rear lookups
+use _F and _R. P selects between candidates and the manager conditionally
+publishes LRP2. The application can compute this name without receiving
+an explicit LRP2 reading. This does not select LRP2 as the DZK6 skin policy.
+
+The AArch64 vendor service initializes five short string prefixes at
+0x1efa4 (M14) and 0x1ea24 (M17). The reviewed 192 bytes match. Follow
+the 24-byte stride loop in aarch64-linux-gnu-objdump -d output. The
+one-byte string appends reference F at 0x7531 and R at 0x74a4. The
+extra DC2 prefix is outside the four-member aggregation. The checker
+pins these manual interpretations to the two exact service hashes.
+All four regions occur on both sides of all three Mercury maps.
+
+This resolves the static name question only. No callback delivery,
+temperature accuracy, throttling or signed policy compatibility is proven.

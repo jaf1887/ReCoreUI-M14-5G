@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import thermal
+import thermal_names
 
 HERE = Path(__file__).resolve().parent
 APK = "system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk"
@@ -158,10 +159,11 @@ def run(root):
         raise ValueError("target thermal baseline changed")
     data = {n: policies(root, n) for n in INPUTS}
     maps = {"m14-tree": baseline["mercury"], "m17-fixed": thermal.mercury(root/"m17-fixed", donor=True)}
+    routing = thermal_names.compare(root, APK, INPUTS, maps)
     checks = dex(root)
     differences = compare(data["m14-tree"], data["m17-fixed"])
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
-    return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps,
+    return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(
                     data["m14-tree"]["siop_model"], data["m17-fixed"]),
