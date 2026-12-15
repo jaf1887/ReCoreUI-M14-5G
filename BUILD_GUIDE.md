@@ -105,3 +105,16 @@ python3 "$P/native.py" "$R/m14-tree" "$R/m17-fixed" "$R/verified-core" > elf-cor
 ```
 
 The 1.7.1 patch preserves holes in chunked EROFS files. Without it the health APK lost 20,480 bytes. Use fresh extraction directories. The setpriv commands assume WSL root with relative paths accessible to nobody. Core sizing returns 2 for negative aligned headroom. Successful sizing alone cannot establish AVB, layout or runtime compatibility.
+
+## Size experiment only
+
+From ~/recore9 in WSL, use fresh output paths. Both images passed decompression checks and leave 2,025,848,832 bytes after partition alignment before AVB. The binary F kernel has CONFIG_EROFS_FS_ZIP=y. Ownership, labels, capabilities and verified boot metadata are incomplete. Never flash these images. Hashes identify this run only.
+
+```sh
+./erofs/bin/mkfs.erofs -zlz4 -T 1640995200 --quiet system-estimate.img m17-fixed/system
+./erofs/bin/mkfs.erofs -zlz4hc,9 -T 1640995200 --quiet product-estimate.img m17-fixed/product
+for image in system-estimate.img product-estimate.img; do
+  ./erofs/bin/fsck.erofs --extract "$image" || exit 1
+done
+sha256sum system-estimate.img product-estimate.img
+```

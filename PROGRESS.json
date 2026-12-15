@@ -25,7 +25,8 @@
     "M17 split package integrity and inventory",
     "M17 split extraction and six logical image hashes",
     "M17 corrected EROFS extraction, version and vendor identity",
-    "Four M17 APEX payload checks and Core native static comparison"
+    "Four M17 APEX payload checks and Core native static comparison",
+    "EROFS LZ4 size trial with CONFIG_EROFS_FS_ZIP=y, 2025848832 bytes estimated margin before AVB"
   ],
   "pending": [
     "Input verification",
@@ -70,8 +71,8 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "465ed2da27bc96baa33af0bdc4a08bc17e1458b6",
-  "build": "Development, no images",
+  "last_successful_commit": "19edd02a01955cc75a655778c9b1bed50a001aed",
+  "build": "Development, non-flashable size experiments only",
   "tests": [
     "22 WSL fixture cases passed",
     "Legacy build refused with status 2",
@@ -89,7 +90,9 @@
     "~/recore9/m17-lp/layout.json",
     "~/recore9/core-size.json",
     "~/recore9/m17-fixed-vintf.json",
-    "~/recore9/elf-core-v2.json"
+    "~/recore9/elf-core-v2.json",
+    "~/recore9/system-estimate.img",
+    "~/recore9/product-estimate.img"
   ],
-  "next": "Verify EROFS compression support, Android metadata preservation and SIOP policy compatibility"
+  "next": "Capture source UID/GID, modes, capabilities and SELinux labels from EROFS and compare rebuilt metadata before AVB and VINTF validation"
 }

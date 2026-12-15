@@ -18,5 +18,19 @@
   "display_names": {
     "Core": "ReCoreUI 9 Core — M14x Edition",
     "Ultra": "ReCoreUI 9 Ultra — M14x Edition"
+  },
+  "size_experiment": {
+    "flashable": false,
+    "aligned_remaining_before_avb": 2025848832,
+    "images": {
+      "product-estimate.img": {
+        "sha256": "eca804c6030e66a39d743fa2f43391f4961a97b2c17199622858521d972c549c",
+        "bytes": 1573675008
+      },
+      "system-estimate.img": {
+        "sha256": "4f76416b355f244e23986d049ffa664f4880ccf23f6e46dd98491ed41fbd6030",
+        "bytes": 3993993216
+      }
+    }
   }
 }
