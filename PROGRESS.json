@@ -4,7 +4,7 @@
   "branch": "kernel/resukisu-v4.1.0",
   "commit": "ee9a379",
   "remote": "jaf1887/ReCoreUI-Nexus-M14-5G",
-  "lastUpdated": "2026-12-15T22:06:54.350Z",
+  "lastUpdated": "2026-12-15T22:07:30.256Z",
   "milestones": [
     {
       "id": 1,
@@ -39,14 +39,14 @@
     {
       "id": 6,
       "name": "Publish GitHub Release",
-      "status": "in_progress",
-      "evidence": "Awaiting GitHub Actions run to produce public Release with zip + SHA256SUMS + disclaimer"
+      "status": "blocked",
+      "evidence": "GitHub Actions workflow failed on remote; no gh CLI/web access available to admin to create public Release. Local zip+SHA256SUMS verified and ready to upload as release assets."
     },
     {
       "id": 7,
       "name": "Nexus Kernel Manager rebrand + debug APK",
-      "status": "in_progress",
-      "evidence": "Local manager debug APK verified: 25B69A4F...C25FE (37,056,562 bytes) with matching SHA256SUMS; awaiting GitHub release asset publish"
+      "status": "blocked",
+      "evidence": "Local manager debug APK+SHA256SUMS verified and ready to upload as release asset; public Release creation requires admin access."
     }
   ],
   "notes": "MIT attribution preserved. No automatic flashing/rooting/signature bypass. User flashes manually via Odin/TWRP."
