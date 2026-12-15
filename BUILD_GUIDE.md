@@ -218,3 +218,18 @@ bash scripts/port9/oem_trial.sh "$R" "$R/oem-trial-new"
 The build checks both signed APKs, framework certificates, dm0 declarations, vendor app domain, source system digest and selected DEX references. It uses the stock M14 diagnostic APK at the same M17 path. The only other changes are the removal of the app-specific oat subtree and its parent link count adjustment. The APK still contains classes.dex. ART regeneration has not been tested. To revert, select the unmodified roundtrip output. Neither image is for installation.
 
 The separate client_contract analysis reads imports and exports without executing ARM code. It models four M14 security clients plus their generated bindings with the M17 runtime. The list of consumer binaries is limited. Symbol overlap cannot establish interface semantics or security service compatibility.
+
+## Offline health compatibility check
+
+Use the existing APEX tools, Ubuntu python3-cryptography, JDK 17, dexlib2 and Guava. Use fresh output directories for extraction. The SDK scan selects system framework JARs from bootclasspath.pb and specific verified ART, permission, Wi-Fi, Bluetooth, connectivity and stats JARs. This is a descriptor comparison with parent-first lookup. It cannot verify runtime class loaders or Binder semantics.
+
+```bash
+set -eo pipefail
+R=~/recore9
+for pair in m14-tree:verified-health-f m17-fixed:verified-health; do
+  python3 scripts/port9/apex_scan.py "$R/${pair%:*}" "$R/${pair#*:}" "$R/avbtool.py" --tethering --health
+done
+bash build.sh --check-health "$R" > "$R/health-contract.json"
+```
+
+Exit 2 with a complete JSON report means compatibility review failed. Missing inputs and analysis errors are separate failures. Keep this report private. No policy files or firmware are emitted. This diagnostic is independent of the isolated modem client experiment.

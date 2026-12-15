@@ -40,3 +40,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## Diagnostic client rebuild
 
 55 WSL host tests passed. The system-only ModemLogging trial passed EROFS verification and all 7,096 expected entries matched. The output differs from the donor in exactly six paths confined to the app directory, including its link count. The 3,994,390,528-byte unsigned image and checksum remain in private WSL storage. No device operations or diagnostic logging were performed. Signature continuity alone does not guarantee package installation or runtime service access.
+
+## Health service compatibility
+
+60 host tests passed. The real health review returned 2 as expected. Binary F matched 22,836 DEX members against its own selected classpath and DZK6 matched 27,278. The cross-version check found 21 missing type or member references. The original DZK6 model and default thermal documents differ from M14. No device tests or thermal changes were performed.

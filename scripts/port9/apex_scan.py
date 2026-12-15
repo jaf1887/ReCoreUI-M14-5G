@@ -68,21 +68,33 @@ def unpack(image, dest):
         for line in result.stderr.splitlines():
             if not line.startswith("debugfs ") and "Operation not permitted while changing ownership" not in line:
                 raise ValueError("debugfs: " + line)
-        if not (tree/"lib64").is_dir() or not (tree/"apex_manifest.pb").is_file():
+        jar = {"com.android.permission": "permission", "com.android.wifi": "wifi",
+               "com.android.bt": "bluetooth", "com.android.os.statsd": "statsd"}.get(dest.name)
+        required = tree/"javalib"/("framework-"+jar+".jar") if jar else tree/"lib64"
+        if (required.is_symlink() or not required.resolve().is_relative_to(tree.resolve())
+                or not (required.is_file() if jar else required.is_dir())
+                or not (tree/"apex_manifest.pb").is_file()):
             raise ValueError("incomplete APEX extraction")
         tree.replace(dest)
 
 
-def prepare(root, output, tool, tethering=False):
+def prepare(root, output, tool, tethering=False, health=False):
     if output.exists():
         raise FileExistsError(output)
     report = {}
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp)/"apex"
         stage.mkdir()
-        for name in NAMES + (("com.android.tethering",) if tethering else ()):
+        wanted = NAMES + (("com.android.tethering",) if tethering else ())
+        if health:
+            wanted += ("com.android.wifi", "com.android.os.statsd", "com.android.bt",
+                       "com.android.permission")
+        for name in wanted:
             names = [name]
-            if name in ("com.android.art", "com.android.tethering"):
+            if name == "com.android.bt":
+                names.append("com.android.btservices")
+            if name in ("com.android.art", "com.android.tethering",
+                        "com.android.os.statsd", "com.android.permission"):
                 names.append(name.replace("com.android.", "com.google.android."))
             matches = [p for base in ("system/system", "system/system/system_ext", "system_ext")
                        for n in names for suffix in (".apex", "_compressed.apex", ".capex")
@@ -106,5 +118,6 @@ if __name__ == "__main__":
     for arg in ("tree", "output", "avbtool"):
         p.add_argument(arg, type=Path)
     p.add_argument("--tethering", action="store_true")
+    p.add_argument("--health", action="store_true")
     a = p.parse_args()
-    prepare(a.tree, a.output, avb_audit.load(a.avbtool), a.tethering)
+    prepare(a.tree, a.output, avb_audit.load(a.avbtool), a.tethering, a.health)

@@ -70,5 +70,44 @@
     "entries": 7096,
     "flashable": false,
     "scope": "Offline system-only APK selection experiment. No AVB footer, policy patch or runtime acceptance."
+  },
+  "health_review": {
+    "status": "blocked",
+    "changed": [
+      "siop_default",
+      "siop_model"
+    ],
+    "matching_target_components": {
+      "siop_default": [
+        "CHG",
+        "CHG+DISPLAY"
+      ],
+      "siop_model": [],
+      "ssrm_default": []
+    },
+    "dex": {
+      "stock14": {
+        "shadowed": 2,
+        "app_classes": 2812,
+        "types": 3383,
+        "members": 22836,
+        "unresolved": 0
+      },
+      "m14-tree": {
+        "shadowed": 2,
+        "app_classes": 2812,
+        "types": 3383,
+        "members": 22836,
+        "unresolved": 21
+      },
+      "m17-fixed": {
+        "shadowed": 2,
+        "app_classes": 3355,
+        "types": 4023,
+        "members": 27278,
+        "unresolved": 0
+      }
+    },
+    "physical_validation": false
   }
 }

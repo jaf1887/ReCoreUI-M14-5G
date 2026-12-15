@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Review runtime service selection and M14 thermal policy loading",
+  "task": "Thermal policy and health framework migration",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -38,7 +38,9 @@
     "Compared USB label writers and scanned stock and Core power stack sysfs references",
     "Confirmed dm0 HIDL and AIDL client calls and verified platform APK certificate identity",
     "Compared four M14 security clients with M17 runtime and checked 32 and 64 bit ELF provider chains",
-    "Rebuilt M17 system with signed M14 ModemLogging HIDL client and without donor OAT cache. All 7096 expected entries matched."
+    "Rebuilt M17 system with signed M14 ModemLogging HIDL client and without donor OAT cache. All 7096 expected entries matched.",
+    "Traced DZK6 SIOP loader and compared all six stock policy documents",
+    "Verified eight embedded APEX payloads per device and compared health DEX contracts with both stock controls"
   ],
   "pending": [
     "Input verification",
@@ -66,9 +68,9 @@
     "No attached authorised ADB target",
     "Resolve CSC hash mismatches before relying on these images for rollback",
     "Unmodified Core exceeds M14 group by 696565760 bytes before alignment",
-    "M17 health APK uses opaque SIOP assets. M14 policy selection and enforcement unverified.",
     "HIDL/AIDL differences in OEM telephony and four Samsung security interfaces",
-    "Raw split policy fails. Trial compiles in AOSP init probe only. Strict checks, USB label review and runtime enforcement pending."
+    "Raw split policy fails. Trial compiles in AOSP init probe only. Strict checks, USB label review and runtime enforcement pending.",
+    "M17 model sensor and overheat settings differ from binary F. Stock M14 health service has 21 unresolved references on Android 17."
   ],
   "paths": {
     "target": "~/recore9/m14",
@@ -88,7 +90,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "1d1d224e042dc33edac0f40a5eefaea1935de1d2",
+  "last_successful_commit": "c616a43c08675aab65f7b2c2f79b4a1be13a9d68",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -103,7 +105,8 @@
     "41 host tests passed. Strict policy failed on both stock baselines and trial.",
     "49 host tests passed. 13551 trial ordinary conflict tuples all seen in stock17. Extended assertions excluded.",
     "Both stock inputs and isolated trial compiled in memory with version 30 and no permissive domains. Unmodified mixed input failed.",
-    "55 WSL host tests passed. M14 ModemLogging 91 types and 496 member descriptors resolved in selected Android 17 classpath."
+    "55 WSL host tests passed. M14 ModemLogging 91 types and 496 member descriptors resolved in selected Android 17 classpath.",
+    "60 host tests passed. Health contract review exit 2. Both stock DEX controls resolved."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -132,7 +135,8 @@
     "~/recore9/client-contract.json",
     "~/recore9/oem-trial-1/inputs.json",
     "~/recore9/oem-trial-1/system.img",
-    "~/recore9/oem-trial-1/SHA256SUMS"
+    "~/recore9/oem-trial-1/SHA256SUMS",
+    "~/recore9/health-contract.json"
   ],
-  "next": "Trace M17 SamsungDeviceHealthManagerService policy lookup and compare required resource contracts with the binary F thermal baseline. Keep the OEM trial isolated."
+  "next": "Trace Samsung thermal service Binder and native dependencies, evaluate a compatible signed health service with M14 policy and Android 17 APIs. Do not alter thresholds."
 }

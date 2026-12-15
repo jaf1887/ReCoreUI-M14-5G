@@ -16,6 +16,9 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--check-health" ]]; then
+    exec python3 "$(dirname "$0")/scripts/port9/health_contract.py" "${2:?WSL analysis root required}"
+fi
 if [[ "${1:-}" == "--check-port9" ]]; then
     exec python3 -m unittest discover -s "$(dirname "$0")/scripts/port9" -v
 fi
