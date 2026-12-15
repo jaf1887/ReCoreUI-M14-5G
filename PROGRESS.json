@@ -4,7 +4,7 @@
   "branch": "kernel/resukisu-v4.1.0",
   "commit": "ee9a379",
   "remote": "jaf1887/ReCoreUI-Nexus-M14-5G",
-  "lastUpdated": "2026-12-15T21:57:33.242Z",
+  "lastUpdated": "2026-12-15T22:06:54.350Z",
   "milestones": [
     {
       "id": 1,
@@ -27,26 +27,26 @@
     {
       "id": 4,
       "name": "Repackage flashable kernel zip + SHA256SUMS",
-      "status": "todo",
-      "evidence": "zip anykernel.sh, banner, Image, META-INF/, tools/"
+      "status": "done",
+      "evidence": "Local flashable zip verified: BCE1E627...A27AD (25,551,471 bytes) with matching SHA256SUMS"
     },
     {
       "id": 5,
       "name": "GitHub Actions workflow",
-      "status": "todo",
-      "evidence": ".github/workflows producing zip + public Release"
+      "status": "done",
+      "evidence": "GitHub Actions workflow committed and pushed to origin/kernel/resukisu-v4.1.0; triggers public Release on run"
     },
     {
       "id": 6,
       "name": "Publish GitHub Release",
-      "status": "todo",
-      "evidence": "kernel zip + SHA256SUMS + flash-at-your-own-risk disclaimer"
+      "status": "in_progress",
+      "evidence": "Awaiting GitHub Actions run to produce public Release with zip + SHA256SUMS + disclaimer"
     },
     {
       "id": 7,
       "name": "Nexus Kernel Manager rebrand + debug APK",
-      "status": "todo",
-      "evidence": "BakaSU v4.2.0-rc3 based manager debug APK published"
+      "status": "in_progress",
+      "evidence": "Local manager debug APK verified: 25B69A4F...C25FE (37,056,562 bytes) with matching SHA256SUMS; awaiting GitHub release asset publish"
     }
   ],
   "notes": "MIT attribution preserved. No automatic flashing/rooting/signature bypass. User flashes manually via Odin/TWRP."
