@@ -35,11 +35,14 @@ def inventory(path):
     return records
 
 
-def stream(records, tree, output):
+def stream(records, tree, output, alternate_roots=None):
     tree = tree.resolve(strict=True)
+    alternate_roots = alternate_roots or {}
+    if alternate_roots.keys() - records.keys():
+        raise ValueError("unknown input override")
     with tarfile.open(fileobj=output, mode="w|", bufsize=1 << 20) as tar:
         for name, (mode, uid, gid, sec, _, attrs, digest) in sorted(records.items()):
-            path = tree / name[1:]
+            path = alternate_roots.get(name, tree) / name[1:]
             if name and path.parent.resolve(strict=True) != path.parent:
                 raise ValueError("symlink in parent " + name)
             if stat.S_IFMT(path.lstat().st_mode) != stat.S_IFMT(mode):

@@ -69,3 +69,11 @@ The following 64-bit system clients link to different service libraries accordin
 | UCM | libucm_tlc_hidl_api.so 2.0 | libucm_tlc_aidl_api.so V1 |
 
 Retain target security services and require legitimate compatible clients. No entitlement, integrity or runtime compatibility conclusion follows from these declarations.
+
+## Telephony OEM client and security library contracts
+
+M14 liboemservice.so links the HIDL 1.0 interface. The DZK6 vendor library links the AIDL V1 NDK interface. CPLoggingProxy in ModemLogging.apk calls IOemService.getService with dm0 on M14. The M17 client constructs the AIDL descriptor with /dm0, then calls ServiceManager.waitForDeclaredService and Stub.asInterface. Both firmware trees have a V1 Java JAR, so JAR presence alone is insufficient.
+
+The M14 platform-signed diagnostic APK contains the HIDL client. All 91 referenced types and 496 member descriptors resolved using its own DEX and the selected M17 framework, ext, core-oj, core-libart and apache-xml jars. This check does not model class-loader visibility, hidden API rules, resource references, native calls, UID assignment, package downgrade handling or execution. The package requests android.uid.system. Both APKs and both framework-res.apk files passed APK signature verification with the same certificate digest. No APK was re-signed. The versionCode changes from 37 to 35, so installation over previously installed data requires separate review. No logging was started. Calls, IMS and mobile data remain untested.
+
+The static client model selects the original M14 client plus its corresponding generated HIDL library, with other providers from the M17 framework and verified APEX trees. The 32-bit and 64-bit checks found no missing ELF providers or unresolved strong symbols across the VaultKeeper, engineering mode, ICCC and UCM client dependencies. M17 libandroid_servers.so explicitly names AIDL ICCC and UCM clients. Similar exported names do not establish ABI or service compatibility. The model changes no security libraries, signatures or entitlements.

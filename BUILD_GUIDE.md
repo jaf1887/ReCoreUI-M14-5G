@@ -203,3 +203,18 @@ python3 "$P/power_paths.py" "$R" > power-paths.json
 ```
 
 The probe uses Linux memfd to discard the analysis policy after inspection. The unmodified mixed mode fails to resolve the heatmap attribute. Use the default strict check separately. Never substitute the probe for a release gate. The power comparison requires the stock elf-f.json, Core elf-core-v2.json and corresponding extracted APEX directories.
+
+## M14 diagnostic client trial
+
+Use the patched EROFS tools above, JDK 17, Ubuntu libsmali-java 2.4.0, libguava-java, and the apksigner and libapksig-java packages extracted with dpkg-deb into ~/apkcheck. The local apksigner is 31.0.2-1. Keep the verified M17 ART APEX available. Use fresh Linux output paths with room for both temporary data and the final image.
+
+```bash
+set -eo pipefail
+R=~/recore9
+python3 scripts/port9/client_contract.py "$R" > "$R/client-contract.json"
+bash scripts/port9/oem_trial.sh "$R" "$R/oem-trial-new"
+```
+
+The build checks both signed APKs, framework certificates, dm0 declarations, vendor app domain, source system digest and selected DEX references. It uses the stock M14 diagnostic APK at the same M17 path. The only other changes are the removal of the app-specific oat subtree and its parent link count adjustment. The APK still contains classes.dex. ART regeneration has not been tested. To revert, select the unmodified roundtrip output. Neither image is for installation.
+
+The separate client_contract analysis reads imports and exports without executing ARM code. It models four M14 security clients plus their generated bindings with the M17 runtime. The list of consumer binaries is limited. Symbol overlap cannot establish interface semantics or security service compatibility.

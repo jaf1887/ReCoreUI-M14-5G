@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Resolve M14 hardware client differences and thermal safety requirements",
+  "task": "Review runtime service selection and M14 thermal policy loading",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -35,7 +35,10 @@
     "Compared strict host policy diagnostics across binary F, DZK6 and a private compatibility trial",
     "Expanded ordinary SELinux conflict pairs against libsepol 3.9 ASTs and compared both baselines",
     "Checked AOSP Android 17 init fallback in memory on stock and candidate CIL inputs",
-    "Compared USB label writers and scanned stock and Core power stack sysfs references"
+    "Compared USB label writers and scanned stock and Core power stack sysfs references",
+    "Confirmed dm0 HIDL and AIDL client calls and verified platform APK certificate identity",
+    "Compared four M14 security clients with M17 runtime and checked 32 and 64 bit ELF provider chains",
+    "Rebuilt M17 system with signed M14 ModemLogging HIDL client and without donor OAT cache. All 7096 expected entries matched."
   ],
   "pending": [
     "Input verification",
@@ -85,8 +88,8 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "976dd713c07d2087a787270c0983d0a61139bc02",
-  "build": "Development. Repacked unsigned donor filesystems for validation only",
+  "last_successful_commit": "1d1d224e042dc33edac0f40a5eefaea1935de1d2",
+  "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
     "Legacy build refused with status 2",
@@ -99,7 +102,8 @@
     "37 host tests passed. EROFS checks and metadata comparisons passed on both roundtrip-2 images.",
     "41 host tests passed. Strict policy failed on both stock baselines and trial.",
     "49 host tests passed. 13551 trial ordinary conflict tuples all seen in stock17. Extended assertions excluded.",
-    "Both stock inputs and isolated trial compiled in memory with version 30 and no permissive domains. Unmodified mixed input failed."
+    "Both stock inputs and isolated trial compiled in memory with version 30 and no permissive domains. Unmodified mixed input failed.",
+    "55 WSL host tests passed. M14 ModemLogging 91 types and 496 member descriptors resolved in selected Android 17 classpath."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -124,7 +128,11 @@
     "~/recore9/stock14-init.json",
     "~/recore9/stock17-init.json",
     "~/recore9/trial-init.json",
-    "~/recore9/power-paths.json"
+    "~/recore9/power-paths.json",
+    "~/recore9/client-contract.json",
+    "~/recore9/oem-trial-1/inputs.json",
+    "~/recore9/oem-trial-1/system.img",
+    "~/recore9/oem-trial-1/SHA256SUMS"
   ],
-  "next": "Trace IOemService callers and actual client selection in DZK6 versus binary F, then evaluate the four Samsung security client differences without changing security checks."
+  "next": "Trace M17 SamsungDeviceHealthManagerService policy lookup and compare required resource contracts with the binary F thermal baseline. Keep the OEM trial isolated."
 }

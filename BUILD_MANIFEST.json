@@ -52,5 +52,23 @@
       "product": 404
     },
     "scope": "Unmodified donor file data and metadata, no AVB footers, no hardware adaptation"
+  },
+  "oem_client_trial": {
+    "inputs": {
+      "package": "com.samsung.slsi.telephony.silentlogging",
+      "target_sha256": "c60e61763ee3a993b5bbe7cbb8bfbe388ede33fdbc13164715d816ad97e5abb3",
+      "donor_sha256": "652238c12d47d65ee3b562e2954d6830626ef40c22747ca408d77b4c9d929d2f",
+      "signer_sha256": "34df0e7a9f1cf1892e45c056b4973cd81ccf148a4050d11aea4ac5a65f900a42",
+      "endpoint": "HIDL 1.0 dm0",
+      "flashable": false
+    },
+    "source": "M176BXXS8DZK6",
+    "target": "M146BXXSFDZI1",
+    "image": "system.img",
+    "bytes": 3994390528,
+    "sha256": "45e746d052112d1baffec743170f5dff52be66f72c09c5e5d32c9a1e74697ab3",
+    "entries": 7096,
+    "flashable": false,
+    "scope": "Offline system-only APK selection experiment. No AVB footer, policy patch or runtime acceptance."
   }
 }

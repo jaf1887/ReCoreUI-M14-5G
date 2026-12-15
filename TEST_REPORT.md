@@ -36,3 +36,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## Expanded policy and power checks
 
 49 WSL host tests passed. Added tests for self targets, type intersections, generated attribute differences, policy identifier pairs, graph traversal and literal extraction. The independent C writer enumeration matched SETools exactly on the original M14 ODM binary for sysfs_usb (10) and sysfs_ss_writable (244). The reconstructed policy counts differ from this precompiled binary. See SECURITY.md. Strict policy failures and physical acceptance remain open.
+
+## Diagnostic client rebuild
+
+55 WSL host tests passed. The system-only ModemLogging trial passed EROFS verification and all 7,096 expected entries matched. The output differs from the donor in exactly six paths confined to the app directory, including its link count. The 3,994,390,528-byte unsigned image and checksum remain in private WSL storage. No device operations or diagnostic logging were performed. Signature continuity alone does not guarantee package installation or runtime service access.
