@@ -44,3 +44,9 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## Health service compatibility
 
 60 host tests passed. The real health review returned 2 as expected. Binary F matched 22,836 DEX members against its own selected classpath and DZK6 matched 27,278. The cross-version check found 21 missing type or member references. The original DZK6 model and default thermal documents differ from M14. No device tests or thermal changes were performed.
+
+### SSRM interface checkpoint
+66 tests passed with bash build.sh --check-port9. Two --check-ssrm reports
+matched byte for byte. --check-health returned 2 with both candidates blocked.
+Windows and WSL adb get-state found no devices. Stock power probe failed
+closed. Physical acceptance remains BLOCKED.

@@ -233,3 +233,16 @@ bash build.sh --check-health "$R" > "$R/health-contract.json"
 ```
 
 Exit 2 with a complete JSON report means compatibility review failed. Missing inputs and analysis errors are separate failures. Keep this report private. No policy files or firmware are emitted. This diagnostic is independent of the isolated modem client experiment.
+
+### SSRM static comparison
+
+After health analysis dependencies are installed, run
+`bash build.sh --check-ssrm "$HOME/recore9" > "$HOME/recore9/ssrm-contract.json"`
+in WSL with JDK 17, dexlib2, Guava, baksmali and GNU readelf.
+Exit zero confirms the checked static contracts only. Keep the separate
+health review mandatory.
+
+Optional stock baseline with one authorised USB phone and adb on PATH
+uses `python3 scripts/port9/stock_power.py`. Restricted to enforcing
+M146BXXSFDZI1 with matching bootloader. Compare unplugged and normal
+charging samples locally. A failed read can indicate shell access limits.

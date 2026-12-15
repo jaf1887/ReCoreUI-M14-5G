@@ -1,0 +1,73 @@
+import java.nio.*;
+import java.security.MessageDigest;
+import java.util.*;
+import java.util.zip.*;
+import org.jf.dexlib2.Opcodes;
+import org.jf.dexlib2.dexbacked.DexBackedDexFile;
+import org.jf.dexlib2.iface.instruction.ReferenceInstruction;
+
+// Read-only DEX container views for the Samsung services and framework JARs.
+public final class BatteryTrace extends DexBackedDexFile {
+    private BatteryTrace(byte[] view) {
+        super(Opcodes.forApi(28), view, 0, false);
+    }
+
+    static int validate(byte[] bytes, int offset) throws Exception {
+        ByteBuffer b = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN);
+        String magic = new String(bytes, offset, 8, java.nio.charset.StandardCharsets.US_ASCII);
+        boolean container = magic.equals("dex\n041\0");
+        if (!container && !magic.equals("dex\n039\0")) throw new IllegalArgumentException("DEX version");
+        int size = b.getInt(offset+32);
+        int header = container ? 120 : 112;
+        if (size < header || size > bytes.length-offset || b.getInt(offset+36) != header ||
+            b.getInt(offset+40) != 0x12345678 ||
+            (container ? (b.getInt(offset+112) != bytes.length || b.getInt(offset+116) != offset)
+                       : (offset != 0 || size != bytes.length)))
+            throw new IllegalArgumentException("DEX geometry");
+        Adler32 sum = new Adler32();
+        sum.update(bytes, offset+12, size-12);
+        MessageDigest sha = MessageDigest.getInstance("SHA-1");
+        sha.update(bytes, offset+32, size-32);
+        if ((int)sum.getValue() != b.getInt(offset+8) ||
+            !Arrays.equals(sha.digest(), Arrays.copyOfRange(bytes, offset+12, offset+32)))
+            throw new IllegalArgumentException("DEX digest");
+        return size;
+    }
+
+    static void scan(byte[] bytes, String entry) throws Exception {
+        for (int offset=0; offset<bytes.length;) {
+            int size = validate(bytes, offset);
+            // 041 uses absolute offsets, including references to a shared string table.
+            byte[] view = bytes.clone();
+            if (offset != 0) System.arraycopy(bytes, offset, view, 0, 120);
+            var dex = new BatteryTrace(view);
+            for (var cl : dex.getClasses()) {
+                String type = cl.getType();
+                if (!(type.contains("BatteryStats") || type.contains("BatteryHistory"))) continue;
+                for (var method : cl.getMethods()) {
+                    if (!method.getName().equals("setTemperatureNCurrent")) continue;
+                    System.out.println(entry+"+"+offset+" "+method);
+                    var body = method.getImplementation();
+                    if (body == null) continue;
+                    for (var insn : body.getInstructions()) {
+                        if (insn instanceof ReferenceInstruction ref)
+                            System.out.println("  "+insn.getOpcode()+" "+ref.getReference());
+                    }
+                }
+            }
+            offset += size;
+        }
+    }
+
+    public static void main(String[] args) throws Exception {
+        for (String arg : args) try (var z = new ZipFile(arg)) {
+            for (var e : Collections.list(z.entries())) {
+                if (!e.getName().matches("classes[0-9]*\\.dex")) continue;
+                if (e.getSize() <= 0 || e.getSize() > 128L<<20) throw new IllegalArgumentException("DEX size");
+                try (var in = z.getInputStream(e)) {
+                    scan(in.readAllBytes(), e.getName());
+                }
+            }
+        }
+    }
+}

@@ -40,7 +40,8 @@
     "Compared four M14 security clients with M17 runtime and checked 32 and 64 bit ELF provider chains",
     "Rebuilt M17 system with signed M14 ModemLogging HIDL client and without donor OAT cache. All 7096 expected entries matched.",
     "Traced DZK6 SIOP loader and compared all six stock policy documents",
-    "Verified eight embedded APEX payloads per device and compared health DEX contracts with both stock controls"
+    "Verified eight embedded APEX payloads per device and compared health DEX contracts with both stock controls",
+    "Checked stock and DZK6 BatteryStats descriptors, JNI registrations and HyPer dependency chains on both ARM ABIs"
   ],
   "pending": [
     "Input verification",
@@ -90,7 +91,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "c616a43c08675aab65f7b2c2f79b4a1be13a9d68",
+  "last_successful_commit": "fea9642b08797919380d912e5f82894e8148c356",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -106,7 +107,8 @@
     "49 host tests passed. 13551 trial ordinary conflict tuples all seen in stock17. Extended assertions excluded.",
     "Both stock inputs and isolated trial compiled in memory with version 30 and no permissive domains. Unmodified mixed input failed.",
     "55 WSL host tests passed. M14 ModemLogging 91 types and 496 member descriptors resolved in selected Android 17 classpath.",
-    "60 host tests passed. Health contract review exit 2. Both stock DEX controls resolved."
+    "60 host tests passed. Health contract review exit 2. Both stock DEX controls resolved.",
+    "66 host tests passed. SSRM reports identical across two runs. Health review exit 2. Physical validation BLOCKED, no ADB device."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -136,7 +138,8 @@
     "~/recore9/oem-trial-1/inputs.json",
     "~/recore9/oem-trial-1/system.img",
     "~/recore9/oem-trial-1/SHA256SUMS",
-    "~/recore9/health-contract.json"
+    "~/recore9/health-contract.json",
+    "~/recore9/ssrm-contract.json"
   ],
-  "next": "Trace Samsung thermal service Binder and native dependencies, evaluate a compatible signed health service with M14 policy and Android 17 APIs. Do not alter thresholds."
+  "next": "Trace BatteryStatsService asynchronous parameter forwarding and compare signed M17 health policy selection against M14 sensor mappings. Collect stock power readings when available."
 }

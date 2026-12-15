@@ -109,5 +109,13 @@
       }
     },
     "physical_validation": false
+  },
+  "ssrm_static": {
+    "stock_parameters": 5,
+    "donor_parameters": 6,
+    "hyper_version": 2,
+    "matched_native_pairs": true,
+    "interchangeable": false,
+    "physical_validation": false
   }
 }

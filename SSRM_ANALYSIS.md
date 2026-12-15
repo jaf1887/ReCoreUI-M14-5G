@@ -34,3 +34,23 @@ This supersedes the earlier opaque asset finding. The signed DZK6 health APK rea
 The fallback document is identical across devices. The default documents have matching component and model settings sections but differ in scenarios and overheat settings. The M14 model contains seven components and 22 scenarios. The M17 model has five component entries including separate CP entries for two regions and ten scenarios. Skin and LTB sensor choices change from LRP2 and LIGHT to SKIN and PALM. The M14 CHG and CHG+DISPLAY components match the M17 default components by normalized XML. No M14 model component matches the M17 model exactly. These are document comparisons. Neither actual sensor calibration nor dynamic precedence or charging safety is established.
 
 In a parent-first DEX model, both stock app and framework pairs have zero unresolved references. Pairing the binary F health APK with DZK6 introduces 21 unresolved descriptors, including IBatteryStats and a camera frame-rate interface. The M14 app invokes the five-integer setTemperatureNCurrent method. The M17 app invokes a six-integer variant. Defaulting an extra measurement or suppressing missing callbacks would be unsafe. Keep both substitutions blocked pending compatible service and policy evidence. No hardware behavior is inferred.
+
+## DZI1 and DZK6 service boundary
+
+Both stock pairs match their own ssrm.jar native declarations in ARM and
+ARM64. LoadDetectMonitor changes from nativeStartLoadMonitor()V to
+nativeProcessLoadMonitor()V. Keep jar and JNI implementations together.
+All nine CustomFrequencyManagerService bindings agree. Both libcfms.ssrm.samsung.so
+builds depend on libhyperintf.so and in turn vendor.samsung.hardware.hyper-V2-cpp.so.
+System C++ and vendor NDK libraries contain the same AIDL hash literal
+a441ea0d6fcf9a8d771c17914859ac86346259a5. This cannot establish runtime
+registration, supported resource IDs or frequency limits.
+
+The setTemperatureNCurrent proxy writes five integers on DZI1 and six on
+DZK6. Both services call the permission helper. History changes four byte
+temperatures to shorts and adds iSysAvg after iNow. DZK6 health app code
+in j5/y, j5/q and u3/e links the additional input to a conditional power_avg
+reader. Both APKs reference /sys/class/power_supply/battery/power_avg.
+A fallback or a shell read cannot establish valid units or app access.
+Check asynchronous field forwarding and physical behavior before relying
+on these readings. No thermal or charging policy changed.
