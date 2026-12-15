@@ -273,5 +273,41 @@
     },
     "physical_load_verified": false,
     "kernel_export_crc_verified": true
+  },
+  "board_f": {
+    "dtbo_sha256": "f04861880ec6556da692476a3891e9b4af2f4f107ada7c07e089ff1c48b18857",
+    "merged": [
+      {
+        "revisions": [
+          0,
+          0
+        ],
+        "nodes": 2469,
+        "sha256": "d2871a7e2de450088c788649f6427c61097d4aa4f8f0380e39d6ddf1101668c1"
+      },
+      {
+        "revisions": [
+          1,
+          2
+        ],
+        "nodes": 2469,
+        "sha256": "3793e8115c51e2e2ee5e75aaa7c0b62428a5fa2ec01bedcb106b851a4ef84741"
+      },
+      {
+        "revisions": [
+          3,
+          32
+        ],
+        "nodes": 2469,
+        "sha256": "3793e8115c51e2e2ee5e75aaa7c0b62428a5fa2ec01bedcb106b851a4ef84741"
+      }
+    ],
+    "probe_children": [
+      "sm5714-muic",
+      "sm5714-fuelgauge",
+      "sm5714-charger",
+      "sm5714-fled"
+    ],
+    "physical_binding_verified": false
   }
 }

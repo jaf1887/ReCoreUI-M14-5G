@@ -99,3 +99,7 @@ hash check against pinned DZI1 vbmeta. No phone test or flash occurred.
 Two --check-modules runs produced identical JSON and returned 2 for
 six unresolved soft dependency names. All 585 hard provider edges had
 matching versioned imports. No kernel code was loaded on host or device.
+
+DZI1 board audit passed twice with byte-identical JSON. Bash syntax
+passed and 110 host tests passed including five board parser tests.
+Physical revision, charger binding and thermal behavior remain unverified.

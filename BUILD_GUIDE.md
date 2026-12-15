@@ -317,3 +317,8 @@ DLKM fragment in temporary storage. It never inserts modules. The kernel
 export offsets apply only to the SHA-256 pinned DZI1 arm64 image.
 Exit 2 indicates outstanding dependency review. Invalid geometry, missing
 hard providers or CRC mismatches abort before a report is accepted.
+
+Run `bash build.sh --check-board ~/recore9` in WSL with the module
+checker dependencies and device-tree-compiler (tested with 1.6.1).
+Use original DZI1 boot-f/{vendor_boot,dtbo}.img. Temporary overlay
+merges are discarded. The JSON describes static evidence only.

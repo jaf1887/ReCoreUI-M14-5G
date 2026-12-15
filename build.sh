@@ -16,6 +16,9 @@
 #
 
 set -o pipefail
+if [[ "${1:-}" == "--check-board" ]]; then
+    exec python3 "$(dirname "$0")/scripts/port9/board_trees.py" "${2:?WSL analysis root required}"
+fi
 if [[ "${1:-}" == "--check-modules" ]]; then
     exec python3 "$(dirname "$0")/scripts/port9/module_graph.py" "${2:?WSL analysis root required}"
 fi

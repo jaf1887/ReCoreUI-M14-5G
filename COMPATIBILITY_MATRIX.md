@@ -134,3 +134,25 @@ s2dos05-regulator, exynos_thermal and exynos-migov. The stock configuration
 disables EXYNOS_THERMAL and builds EXYNOS_THERMAL_V2 as a module.
 AOSP libmodprobe uses non-strict soft lookups. Samsung behavior remains
 unverified. Do not substitute modules based on similar names.
+
+### M146BXXSFDZI1 board selection and charging
+
+Retain the original vendor_boot and DTBO pair. One base covers 0–255.
+The three overlay ranges cover 0, 1–2 and 3–32. Each yields 2,469 nodes.
+The latter two merged trees match byte for byte. Revision 0 changes FM,
+sensor hub, battery ID GPIO and fuel-gauge calibration. Neither INS nor
+the M14X_EUR_OPEN compatible string identifies the handset revision.
+
+The stock load list and OF aliases cover TMU v2, MIGOV via the main
+profiler, Mali, SEC battery and the SM5714 MFD. This leaves soft-name
+resolution and runtime binding open. Both battery nodes have okay status.
+Only the SM5714 charger path among the reviewed power nodes has an
+unavailable status in its ancestry, on the node itself (disable).
+
+The stock MFD can register children separately. In mfd_sm5714.ko,
+AArch64 probe offsets 0x1010–0x1030 in .text pass .data+0x2a0 and count
+4 to mfd_add_devices after IRQ setup. ABS64 relocations spaced 0x90
+apart resolve to MUIC, fuel gauge, charger and flash LED. Verify with
+`readelf -Wr mfd_sm5714.ko` and `aarch64-linux-gnu-objdump -dr mfd_sm5714.ko`.
+No proof of successful probe or active charging path yet. Preserve both
+driver families and validate supply names and readings on stock hardware.
