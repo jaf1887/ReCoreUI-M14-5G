@@ -31,7 +31,8 @@
     "Verified M17 vbmeta and vbmeta_system logical descriptor consistency, six signed footers and six data hashtrees",
     "M14 boot configuration vs extracted M17 level 7 kernel matrix",
     "HAL declaration comparison",
-    "Corrected wide offset in mkfs.erofs 1.7.1 and matched all 7504 source entries after LZ4 rebuild"
+    "Corrected wide offset in mkfs.erofs 1.7.1 and matched all 7504 source entries after LZ4 rebuild",
+    "Compared strict host policy diagnostics across binary F, DZK6 and a private compatibility trial"
   ],
   "pending": [
     "Input verification",
@@ -50,7 +51,8 @@
     "Stock CSC prism and optics AVB data mismatch at block zero",
     "Independent binary G comparison also failed prism and optics at data block zero",
     "Discarded first compact-index tar rebuild from consideration after invalid logical cluster at libincident.so",
-    "Legacy compression repeated libincident.so failure. Fixed 32-bit truncation in compression fallback and verified fresh output."
+    "Legacy compression repeated libincident.so failure. Fixed 32-bit truncation in compression fallback and verified fresh output.",
+    "Mixed CIL missing public attributes and conflicting USB labels. Trial resolves parsing only. 211 strict assertions remain."
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
@@ -59,7 +61,8 @@
     "Resolve CSC hash mismatches before relying on these images for rollback",
     "Unmodified Core exceeds M14 group by 696565760 bytes before alignment",
     "M17 health APK uses opaque SIOP assets. M14 policy selection and enforcement unverified.",
-    "HIDL/AIDL differences in OEM telephony and four Samsung security interfaces"
+    "HIDL/AIDL differences in OEM telephony and four Samsung security interfaces",
+    "Combined SELinux policy unresolved including ten new textual assertion pairs"
   ],
   "paths": {
     "target": "~/recore9/m14",
@@ -79,7 +82,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "f8c6ecdf66960ec6a702c70abeb17b798312ba23",
+  "last_successful_commit": "b70021836c318e5cbfeb594abbbf3af6e00ce5d3",
   "build": "Development. Repacked unsigned donor filesystems for validation only",
   "tests": [
     "22 WSL fixture cases passed",
@@ -90,7 +93,8 @@
     "27 WSL tests passed",
     "47 M14 services and SSRM roots, 461 ELF files, no missing providers or unresolved strong imports in model",
     "32 WSL host tests passed including five metadata cases",
-    "37 host tests passed. EROFS checks and metadata comparisons passed on both roundtrip-2 images."
+    "37 host tests passed. EROFS checks and metadata comparisons passed on both roundtrip-2 images.",
+    "41 host tests passed. Strict policy failed on both stock baselines and trial."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -109,7 +113,8 @@
     "~/recore9/m17-logical-verify.log",
     "~/recore9/roundtrip-2/SHA256SUMS",
     "~/recore9/matrix-kernel.json",
-    "~/recore9/hal-delta.json"
+    "~/recore9/hal-delta.json",
+    "~/recore9/policy-delta.json"
   ],
-  "next": "Evaluate combined CIL compiler diagnostics against stock and review M14 HAL consumers"
+  "next": "Trace expanded type sets for the ten trial-only assertion pairs and verify stock Android policy build semantics, then review HIDL/AIDL client compatibility"
 }

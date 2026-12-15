@@ -155,3 +155,30 @@ python3 "$P/hal_delta.py" "$R/m14-tree" "$R/m17-fixed"
 ```
 
 The offset patch checks the full lseek return value when compression falls back to uncompressed storage. Truncating it to int broke libincident.so beyond 2 GiB with both index formats. The roundtrip checks source partition hashes and compares file or symlink hashes, paths, modes, owners, timestamps, link counts and extended attributes after rebuilding. It rejects unsupported hard links, special files and unexpected attributes. SHA256SUMS appears only after both filesystems pass. Images are unsigned donor validation outputs. Do not flash.
+
+## Strict SELinux diagnostics
+
+Ubuntu Jammy secilc 3.3 cannot parse the M17 nlmsg permissions. Use the signed Ubuntu Resolute source indexes for libsepol 3.9-2 and secilc 3.9-1. Build locally without installing system libraries. The source build needs GCC, make, flex and bison. From the repository root in WSL run
+
+```bash
+set -eo pipefail
+P=$PWD/scripts/port9
+R=~/recore9
+mkdir -p "$R/policy-tools"
+cd "$R/policy-tools"
+echo 'deb-src http://archive.ubuntu.com/ubuntu resolute main universe' > resolute.list
+opts=(-o Dir::Etc::sourcelist="$PWD/resolute.list" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0)
+apt-get "${opts[@]}" update
+apt-get "${opts[@]}" source libsepol=3.9-2 secilc=3.9-1
+make -C libsepol-3.9/src -j4 libsepol.a
+gcc -O2 -D_GNU_SOURCE -D_FILE_OFFSET_BITS=64 -Ilibsepol-3.9/include secilc-3.9/secilc.c libsepol-3.9/src/libsepol.a -o secilc39
+cd "$R"
+for n in stock14 stock17 mixed trial; do
+  if ! bash "$P/policy_check.sh" "$R" "$n" > "$n-check.log" 2>&1; then
+    echo "Policy check failed for $n" >&2
+  fi
+done
+python3 "$P/policy_delta.py" stock14-check.log stock17-check.log trial-check.log > policy-delta.json
+```
+
+This is a diagnostic comparison with policy version 30 and neverallow checks enabled. A successful report means the logs could be compared. It cannot certify a policy, establish runtime enforcement or replace the device-specific Android policy build. The trial uses a temporary copy only. It adds three public attribute declarations and selects the platform USB label for analysis. No compiled policy is saved.

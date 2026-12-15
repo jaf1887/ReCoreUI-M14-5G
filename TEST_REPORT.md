@@ -28,3 +28,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## DZK6 donor comparison
 
 27 host tests passed. Four APEX payloads passed embedded AVB checks. Adding the tethering provider resolved the static libandroid_net.so import AConnectivityNative_getNetworkBlockedReason@LIBCONNECTIVITY_NATIVE. Across 47 HAL executables and SSRM roots, 461 ELF files had zero missing dependencies or unresolved strong imports under the model. Runtime namespace visibility remains untested. Physical acceptance blocked.
+
+## DZK6 metadata and policy checkpoint
+
+41 WSL tests passed. All six DZK6 logical partition hash trees and signed descriptor comparisons passed with embedded keys. Both compressed validation images passed filesystem checks and matched 7,504 original entries. Before AVB, 1,927,282,688 aligned bytes remain with M14 hardware partitions. No flashable build exists. Strict combined SELinux compilation failed, as detailed in SECURITY.md. No physical tests ran.
