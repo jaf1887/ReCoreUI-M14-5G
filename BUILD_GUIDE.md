@@ -267,3 +267,23 @@ For the INS declaration comparison run
 Inspect component_review. The ordinary and scenarios tables resolve the
 model skin alias. Overheat compares literal formulas. The fallback is a
 separate input. Exit 2 requires review and prevents health acceptance.
+
+### Android CI VINTF comparison
+
+Place [otatools.zip from Android CI 17174557](https://ci.android.com/builds/submitted/17174557/aosp_cf_x86_64_only_phone-userdebug/latest/view/otatools.zip)
+under ~/recore9/ota17174557. The script requires SHA-256
+94a1d7e36851598f730ddba6521d1631928ba3190fa1a089336113ddfbb82ecd.
+Use WSL Linux storage with lz4, Python 3.10+, boot-f/boot.img,
+m17-parts/AP/boot.img.lz4 and both corrected trees. Run from the repo.
+
+```bash
+R=$HOME/recore9
+bash build.sh --check-vintf "$R" > "$R/vintf-comparison.json"
+```
+
+The check extracts pinned tools and stages factory APEXes in temporary
+directories. It checks all three configurations using their vendor launch
+API and matching boot kernel config. Default hardware and vendor SKU
+properties are assumed. Logs remain under ~/recore9/checkvintf-*.log.
+An incompatible result returns 2. Unexpected errors stop the comparison.
+Stock findings remain failures. The core_only list helps isolate differences.

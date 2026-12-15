@@ -46,7 +46,9 @@
     "Compared direct sub-battery field accesses in both services JARs and pinned DZI1 Mercury calibration in thermal baseline",
     "Resolved all eight LRP2 names from both pinned APKs and traced front/rear keys in both vendor services and Mercury regions",
     "Mapped 21 missing health descriptors to 62 caller/operation combinations and five possible startup descriptors plus a reviewed virtual callback",
-    "Compared INS default/model component and scenario merges, literal overheat rules and separate SSRM fallback controls"
+    "Compared INS default/model component and scenario merges, literal overheat rules and separate SSRM fallback controls",
+    "Checked the DZK6 alternate document hook and 810 loose APKs including 102 overlay manifests",
+    "Ran Android CI 17174557 checkvintf with matched boot configurations and complete per-tree factory APEX inventories"
   ],
   "pending": [
     "Input verification",
@@ -66,7 +68,8 @@
     "Independent binary G comparison also failed prism and optics at data block zero",
     "Discarded first compact-index tar rebuild from consideration after invalid logical cluster at libincident.so",
     "Legacy compression repeated libincident.so failure. Fixed 32-bit truncation in compression fallback and verified fresh output.",
-    "Mixed CIL missing public attributes and conflicting USB labels. Trial resolves parsing only. 211 strict assertions remain."
+    "Mixed CIL missing public attributes and conflicting USB labels. Trial resolves parsing only. 211 strict assertions remain.",
+    "checkvintf exit 65 on both stocks and Core. Four additional HIDL instances only on Core."
   ],
   "blockers": [
     "Indian binary F reported, verify exact build and board",
@@ -96,7 +99,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "504aa1e84cc50f8c98a49952aa06dd015a463478",
+  "last_successful_commit": "83e342842ab752a53adec1bb3f8a3871d8fb5921",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -117,7 +120,8 @@
     "69 WSL host tests passed. Expanded SSRM and thermal baseline passed. Health review exit 2.",
     "73 WSL tests passed. Health gate exit 2. Static name routing consistent, runtime unavailable.",
     "76 WSL host tests passed. Health exit 2, prior health report preserved.",
-    "83 WSL tests passed. Health exit 2. All 22 shared component sensor assignments differ. Donor fallback lacks 13 stock keys."
+    "83 WSL tests passed. Health exit 2. All 22 shared component sensor assignments differ. Donor fallback lacks 13 stock keys.",
+    "90 WSL tests passed. Health review exit 2 reproduced. M14/M17/Core VINTF diagnostics 7/8/13."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -153,7 +157,9 @@
     "~/recore9/health-expanded.json",
     "~/recore9/health-routing.json",
     "~/recore9/health-callers.json",
-    "~/recore9/health-controls.json"
+    "~/recore9/health-controls.json",
+    "~/recore9/health-sources.json",
+    "~/recore9/vintf-comparison.json"
   ],
-  "next": "Trace whether the signed DZK6 service supports an official external model policy source. Check policy loading and overlays before any integration. Keep thermal and charging changes blocked."
+  "next": "Trace actual M17 system client dispatch for the four Core-only HIDL gaps. Determine whether signed clients support stock M14 HIDL without weakening security. Keep packaging blocked."
 }

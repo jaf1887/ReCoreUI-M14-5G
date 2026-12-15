@@ -71,3 +71,10 @@ from the result reproduced the previous report structurally. No device test.
 83 WSL host tests passed with bash build.sh --check-port9. The expanded
 health review returned 2. Removing component_review reproduced the prior
 health-callers report structurally. No change was applied to a phone or image.
+
+### Android CI VINTF and policy sources
+90 host tests passed with bash build.sh --check-port9 and bash -n build.sh
+passed. Two --check-health reports were byte-identical, both exit 2.
+The three --check-vintf invocations of checkvintf each returned 65.
+Stock M14, stock M17 and mixed Core respectively reported 7, 8 and 13
+undeclared instances. No runtime tests were performed.

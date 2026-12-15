@@ -171,3 +171,19 @@ DEX is absent from the donor complex rules. This says nothing about
 DeX availability. The two fallback documents agree on ten component
 keys but do not cover normal stock controls. Keep both health candidates
 blocked. No limits or signed assets were modified.
+
+### DZK6 policy source review
+
+MainApplication calls settings/k.n. The alternate model Document method
+k.e returns null. k.f reads through k.j, which opens AssetManager streams
+on both branches. The fallback k.h also calls k.f. The separate direct
+file XML parser caller in n5/w0 reads platform.xml for data usage UIDs.
+No supported external M14 model policy path was established.
+
+The health audit checks all 397 DZI1 and 413 DZK6 loose APK ZIP inventories
+for siop_ and ssrm_default entries. Only each health APK matched. It
+decodes the binary manifest of each APK under overlay directories in
+isolation so legacy aapt does not parse unrelated resource tables.
+None of the 45 target or 57 donor overlays targets com.sec.android.sdhms.
+These checks do not cover runtime downloads or prove that a resource
+overlay can replace assets. Keep the original signed packages unchanged.

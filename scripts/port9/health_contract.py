@@ -13,6 +13,7 @@ from zipfile import ZipFile
 import thermal
 import thermal_names
 import health_callers
+import health_sources
 import siop_controls
 
 HERE = Path(__file__).resolve().parent
@@ -165,6 +166,7 @@ def run(root):
     data = {n: policies(root, n, documents[n]) for n in INPUTS}
     controls = siop_controls.review(documents)
     controls_changed = siop_controls.requires_review(controls)
+    sources = health_sources.audit(root, APK, INPUTS["m17-fixed"][1])
     maps = {"m14-tree": baseline["mercury"], "m17-fixed": thermal.mercury(root/"m17-fixed", donor=True)}
     routing = thermal_names.compare(root, APK, INPUTS, maps)
     checks = dex(root)
@@ -172,7 +174,7 @@ def run(root):
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
     callers = health_callers.audit(root, APK, INPUTS["m14-tree"][1], checks["m14-tree"]["missing"])
     return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps, lrp2=routing,
-                stock_callers=callers, component_review=controls,
+                stock_callers=callers, component_review=controls, policy_sources=sources,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(
                     data["m14-tree"]["siop_model"], data["m17-fixed"]),

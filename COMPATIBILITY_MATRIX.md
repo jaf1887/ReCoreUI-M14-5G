@@ -51,7 +51,7 @@ These entries precede SKU selection and override resolution. M17 remains unmeasu
 
 ## DZK6 donor comparison
 
-Both vendors report s5e8535 and VNDK 33. M14 m14x has 79 HAL declarations and M17 a17x has 83, both target level 7. Full checkvintf remains pending. Keep M14 vendor, ODM and both DLKM images. Unmodified M17 system and product leave a 696,565,760 byte deficit, or 699,400,192 bytes with conservative alignment.
+Both vendors report s5e8535 and VNDK 33. M14 m14x has 79 HAL declarations and M17 a17x has 83, both target level 7. Android CI checkvintf failed on both stock trees and the Core mix. See the comparison below. Keep M14 vendor, ODM and both DLKM images. Unmodified M17 system and product leave a 696,565,760 byte deficit, or 699,400,192 bytes with conservative alignment.
 
 ## M14 binary F against DZK6
 
@@ -77,3 +77,19 @@ M14 liboemservice.so links the HIDL 1.0 interface. The DZK6 vendor library links
 The M14 platform-signed diagnostic APK contains the HIDL client. All 91 referenced types and 496 member descriptors resolved using its own DEX and the selected M17 framework, ext, core-oj, core-libart and apache-xml jars. This check does not model class-loader visibility, hidden API rules, resource references, native calls, UID assignment, package downgrade handling or execution. The package requests android.uid.system. Both APKs and both framework-res.apk files passed APK signature verification with the same certificate digest. No APK was re-signed. The versionCode changes from 37 to 35, so installation over previously installed data requires separate review. No logging was started. Calls, IMS and mobile data remain untested.
 
 The static client model selects the original M14 client plus its corresponding generated HIDL library, with other providers from the M17 framework and verified APEX trees. The 32-bit and 64-bit checks found no missing ELF providers or unresolved strong symbols across the VaultKeeper, engineering mode, ICCC and UCM client dependencies. M17 libandroid_servers.so explicitly names AIDL ICCC and UCM clients. Similar exported names do not establish ABI or service compatibility. The model changes no security libraries, signatures or entitlements.
+
+## Android CI 17174557 checkvintf
+
+| System and product | Vendor and boot | Launch API | APEXes | Undeclared instances |
+|---|---|---:|---:|---:|
+| DZI1 | DZI1 | 33 | 40 | 7 |
+| DZK6 | DZK6 | 35 | 53 | 8 |
+| DZK6 | DZI1 | 33 | 50 | 13 |
+
+All runs used the corresponding boot image's 5.15.197 configuration,
+vendor and ODM together, and system_ext from system. Default SKU is
+assumed. Nine mixed findings also occur on one or both stock controls.
+The four unique mixed findings are M14 HIDL Engmode 1.0, VaultKeeper 2.0,
+ICCC 1.0 and UCM 2.0. The M17 framework device matrix declares AIDL
+interfaces in these families. Matching names cannot prove compatible
+clients. No matrix entries were edited. All results remain incompatible.

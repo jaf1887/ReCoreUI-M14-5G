@@ -149,5 +149,73 @@
     "matched_native_pairs": true,
     "interchangeable": false,
     "physical_validation": false
+  },
+  "checkvintf": {
+    "build": 17174557,
+    "archive_sha256": "94a1d7e36851598f730ddba6521d1631928ba3190fa1a089336113ddfbb82ecd",
+    "configurations": {
+      "stock14": {
+        "kernel": "5.15.197",
+        "boot_sha256": "c273ebc54038e9eb6cec23fd7d8c155dcd2579659fe6fa5ab5c5435a503ea865",
+        "first_api": 33,
+        "apex_count": 40,
+        "exit_code": 65,
+        "undeclared": [
+          "vendor.samsung.hardware.audio@1.0::ISehDevicesFactory/default",
+          "vendor.samsung.hardware.gnss.ISehGnss/default (@3)",
+          "vendor.samsung.hardware.security.skpm.ISehSkpm/default (@1)",
+          "vendor.samsung.hardware.snap.ISehSnap/default (@1)",
+          "vendor.samsung.hardware.snap.ISehSnap/secsnap (@1)",
+          "vendor.samsung.hardware.sysinput@1.3::ISehSysInputDev/default",
+          "vendor.samsung.hardware.wifi@2.3::ISehWifi/default"
+        ]
+      },
+      "stock17": {
+        "kernel": "5.15.197",
+        "boot_sha256": "62e8463ca1b8afbda6fb59db8e3fad653a8d737031d76ac5cf20db39821faf90",
+        "first_api": 35,
+        "apex_count": 53,
+        "exit_code": 65,
+        "undeclared": [
+          "vendor.samsung.hardware.audio@1.0::ISehDevicesFactory/default",
+          "vendor.samsung.hardware.bluetooth.audio.ISehBluetoothAudioProviderFactory/default (@1)",
+          "vendor.samsung.hardware.gnss.ISehGnss/default (@3)",
+          "vendor.samsung.hardware.security.skpm.ISehSkpm/default (@1)",
+          "vendor.samsung.hardware.snap.ISehSnap/default (@1)",
+          "vendor.samsung.hardware.sysinput@1.3::ISehSysInputDev/default",
+          "vendor.samsung.hardware.thermal@1.0::ISehThermal/default",
+          "vendor.samsung.hardware.wifi@2.3::ISehWifi/default"
+        ]
+      },
+      "core": {
+        "kernel": "5.15.197",
+        "boot_sha256": "c273ebc54038e9eb6cec23fd7d8c155dcd2579659fe6fa5ab5c5435a503ea865",
+        "first_api": 33,
+        "apex_count": 50,
+        "exit_code": 65,
+        "undeclared": [
+          "vendor.samsung.hardware.audio@1.0::ISehDevicesFactory/default",
+          "vendor.samsung.hardware.bluetooth.audio.ISehBluetoothAudioProviderFactory/default (@1)",
+          "vendor.samsung.hardware.gnss.ISehGnss/default (@3)",
+          "vendor.samsung.hardware.security.engmode@1.0::ISehEngmode/default",
+          "vendor.samsung.hardware.security.skpm.ISehSkpm/default (@1)",
+          "vendor.samsung.hardware.security.vaultkeeper@2.0::ISehVaultKeeper/default",
+          "vendor.samsung.hardware.snap.ISehSnap/default (@1)",
+          "vendor.samsung.hardware.snap.ISehSnap/secsnap (@1)",
+          "vendor.samsung.hardware.sysinput@1.3::ISehSysInputDev/default",
+          "vendor.samsung.hardware.thermal@1.0::ISehThermal/default",
+          "vendor.samsung.hardware.tlc.iccc@1.0::ISehIccc/default",
+          "vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm/default",
+          "vendor.samsung.hardware.wifi@2.3::ISehWifi/default"
+        ]
+      }
+    },
+    "core_only": [
+      "vendor.samsung.hardware.security.engmode@1.0::ISehEngmode/default",
+      "vendor.samsung.hardware.security.vaultkeeper@2.0::ISehVaultKeeper/default",
+      "vendor.samsung.hardware.tlc.iccc@1.0::ISehIccc/default",
+      "vendor.samsung.hardware.tlc.ucm@2.0::ISehUcm/default"
+    ],
+    "hardware_verified": false
   }
 }
