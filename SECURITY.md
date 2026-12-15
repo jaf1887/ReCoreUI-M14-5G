@@ -39,3 +39,30 @@ The ext superblock and SignerVer03 marker agree between the raw block
 and in-memory comparison. No changed block was written or exported.
 The origin and bootloader treatment of the differing bytes remain unknown.
 All four raw images still fail verification. Do not use them for rollback.
+
+## CSC archive provenance
+
+SHA-256 comparisons of all eight compressed prism and optics members
+from DZI1 and DZK6 CSC and HOME_CSC matched their local extractions and
+each other within each device/build. DZI1 LZ4 output matched the archived
+sparse inputs. Independently expanding DZK6 with lz4 and simg2img reproduced
+the same block-zero-only failure, 103 changed bytes in offsets 0 through
+151 for each image, and successful in-memory parity comparison.
+The first little-endian word of both partitions was 15 for F, 16 for G
+and 8 for DZK6. This correlation with binary revisions does not establish
+the format, authenticity or acceptability of that region. Neither CSC
+variant resolves the mismatch. No image is approved for recovery.
+
+## DZI1 CSC mount requirements
+
+The binary F vendor_boot v4 platform fragment contains two fstab.s5e8535
+files. Both agree with vendor/etc/fstab.s5e8535 on the two physical
+read-only ext4 partitions, with nofail, avb and first_stage_mount flags.
+Recovery v2 lists both as recoveryonly. Root vbmeta chains prism at
+rollback location 2 and optics at 3. The embedded chain keys agree.
+The nofail flag does not provide integrity evidence.
+
+Both system scs.rc files import /prism/etc/init/init.rc. The DZI1 and
+DZK6 imported files read via debugfs differ only in OMC version and
+build ID. They include the OMR mount. Retain the M14 CSC and do not
+substitute donor images. Neither raw CSC image passes its hash tree.

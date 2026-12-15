@@ -85,3 +85,11 @@ passed. The dispatch check returned 2 on four differences across both
 ABIs. Both CSC checks returned 1. All four comparisons found the exact
 signed leaf through parity while retaining the raw verification failure.
 No runtime or recovery acceptance was attempted.
+
+### First-stage and recovery CSC mounts
+
+99 WSL host tests passed with bash build.sh --check-port9.
+python3 scripts/port9/csc_mounts.py "$HOME/recore9" returned 2.
+The JSON chain entries reproduced avb-raw-parity.json with the expected
+rollback locations. vendor_boot and recovery each passed the signed
+hash check against pinned DZI1 vbmeta. No phone test or flash occurred.

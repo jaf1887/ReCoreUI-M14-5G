@@ -300,3 +300,9 @@ bash build.sh --check-dispatch "$R" > "$R/security-dispatch.json"
 python3 scripts/port9/csc_check.py "$R/avbtool.py" "$R/avb-raw" > "$R/avb-raw-parity.json"
 python3 scripts/port9/csc_check.py "$R/avbtool.py" "$R/csc-g" > "$R/csc-g-parity.json"
 ```
+
+Use GNU cpio and lz4 for the DZI1 ramdisk review. Run
+`python3 scripts/port9/csc_mounts.py "$HOME/recore9" > "$HOME/recore9/csc-mounts.json"`
+with the stock avb-raw directory, pinned avbtool.py and both extracted
+trees. The checker reads vendor_boot v4 and recovery v2 with separate
+header layouts. A CSC mismatch returns 2. Keep the original images.
