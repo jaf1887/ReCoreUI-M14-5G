@@ -61,6 +61,7 @@ def paths(graph, root):
 
 
 def summarize(files, missing):
+    files = list(files)
     sites, graph, parents = index(files, missing)
     routes = paths(graph, ENTRY)
     result = {}
@@ -79,7 +80,7 @@ def summarize(files, missing):
             or register not in graph[factory] or "Lq/q;->"+hook not in graph[register]
             or "LK/f;->"+hook not in graph):
         raise ValueError("unexpected battery callback registration")
-    return dict(sites=result, callback_dispatch_candidate=routes[factory]+[register, "LK/f;->"+hook],
+    return dict(sites=result, protection=protection(files, result), callback_dispatch_candidate=routes[factory]+[register, "LK/f;->"+hook],
                 scope="Exact method descriptors from Application.onCreate, flow insensitive. "
                       "No general virtual dispatch, reflection or asynchronous edges. Null means unknown.",
                 runtime_verified=False)
@@ -119,4 +120,83 @@ def audit(root, apk, digest, missing):
         if not files:
             raise ValueError("empty health disassembly")
         check_receiver((Path(tmp)/"p/b.smali").read_text())
-        return summarize((p.read_text() for p in files), missing)
+        return dict(summarize((p.read_text() for p in files), missing), callbacks=callbacks(Path(tmp), False))
+
+
+def protected_sites(body, target, operation=None):
+    """Match half-open baksmali try regions, including catch-all cleanup."""
+    lines = [line.strip() for line in body.splitlines()]
+    labels = {line: i for i, line in enumerate(lines) if line.startswith(":")}
+    regions = []
+    for line in lines:
+        if not line.startswith(".catch"):
+            continue
+        match = re.fullmatch(r"\.catch(?:all| (L[^;]+;)) \{(:\w+) \.\. (:\w+)\} (:\w+)", line)
+        if not match:
+            raise ValueError("unrecognized catch directive")
+        kind, start, end, handler = match.groups()
+        if handler not in labels or labels[start] >= labels[end]:
+            raise ValueError("invalid protected range")
+        regions.append((labels[start], labels[end], kind or "catchall", handler))
+    sites = []
+    for i, line in enumerate(lines):
+        op = line.partition(" ")[0]
+        if operation is None:
+            if not op.startswith("invoke-"):
+                continue
+        elif op != operation:
+            continue
+        if not (line.split()[-1] == target if "->" in target else target in line):
+            continue
+        handlers = [dict(type=t, label=h) for a, b, t, h in regions if a <= i < b]
+        sites.append(dict(line=i+1, operation=op, handlers=handlers))
+    if not sites:
+        raise ValueError("missing startup edge "+target)
+    return sites
+
+
+def protection(files, sites):
+    needed = {method for entries in sites.values() for entry in entries
+              for method in entry["startup_path"] or []}
+    methods = {}
+    for source in files:
+        owner = source.splitlines()[0].split()[-1]
+        if not any(m.startswith(owner+"->") for m in needed):
+            continue
+        for body in re.findall(r"^\.method .*?^\.end method", source, re.M | re.S):
+            key = owner+"->"+body.splitlines()[0].split()[-1]
+            if key in needed:
+                methods[key] = body
+    result = []
+    for target, entries in sorted(sites.items()):
+        for entry in entries:
+            route = entry["startup_path"]
+            if not route:
+                continue
+            hops = []
+            for i, method in enumerate(route):
+                final = i == len(route)-1
+                dest = target if final else route[i+1]
+                matches = protected_sites(methods[method], dest, entry["operation"] if final else None)
+                hops.append(dict(method=method, sites=matches))
+            result.append(dict(target=target, hops=hops))
+    return result
+
+
+def callbacks(folder, donor):
+    prefix = "Lcom/android/internal/app/IBatteryStats"
+    pairs = [("u0/d", "u0/f", "Network", "registerBatteryStatsCallback", ")V"),
+             ("p3/d", "p3/e", "Usage", "requestSemBatteryUsageStats", "J)V")] if donor else [
+             ("K/e", "K/f", "", "registerBatteryStatsCallback", ")Z")]
+    found = {}
+    for stub, caller, kind, name, suffix in pairs:
+        interface = prefix+kind+"Callback"
+        superclass = interface+"$Stub;"
+        method = prefix+";->"+name+"("+interface+";"+suffix
+        lines = (folder/(caller+".smali")).read_text().splitlines()
+        if (".super "+superclass not in (folder/(stub+".smali")).read_text().splitlines()
+                or not any(s.strip().startswith("invoke-interface ") and s.endswith("}, "+method)
+                           for s in lines)):
+            raise ValueError("battery callback contract changed")
+        found[superclass] = method
+    return found

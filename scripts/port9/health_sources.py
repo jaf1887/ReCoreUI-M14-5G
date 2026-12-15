@@ -55,6 +55,7 @@ def inventory(root, temp):
 
 
 def audit(root, apk, digest):
+    from health_callers import callbacks
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
         raw = thermal.read(root/"m17-fixed", apk)
@@ -65,11 +66,11 @@ def audit(root, apk, digest):
         cp = str(root/"dex-tools/usr/share/java/*")+":/usr/share/java/*"
         name = "com/sec/android/sdhms/settings/k"
         subprocess.run(["java", "-cp", cp, "org.jf.baksmali.Main", "d", "--classes",
-                        "L"+name+";", "-o", tmp, source], check=True)
+                        "L"+name+";,Lu0/d;,Lu0/f;,Lp3/d;,Lp3/e;", "-o", tmp, source], check=True)
         loader((base/(name+".smali")).read_text())
         scans = {tree: inventory(root/tree, base/"manifest.apk") for tree in ("m14-tree", "m17-fixed")}
         for tree, scan in scans.items():
             if ((scan["apks"], scan["overlays"]) != {"m14-tree": (397, 45), "m17-fixed": (413, 57)}[tree]
                     or scan["targeted"] or scan["policy_archives"] != [apk]):
                 raise ValueError("policy sources changed in "+tree)
-        return dict(inventory=scans, alternate_document="returns null", runtime_verified=False)
+        return dict(callbacks=callbacks(base, True), inventory=scans, alternate_document="returns null", runtime_verified=False)

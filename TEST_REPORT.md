@@ -111,3 +111,8 @@ presence cannot verify sysfs registration, access or actual readings.
 113 WSL tests passed including wireless branch inversion and wrong-target
 rejection. Two power_supply.py runs produced identical reports against
 the original DZI1 and DZK6 files. No device or HAL calls were made.
+
+115 WSL tests passed, including half-open try ranges and caller-level
+handlers. The stock-image health audit returned 2 as expected. The
+DZI1 control and DZK6 app each had zero missing descriptors on their
+own frameworks. DZI1 on DZK6 had 21. Six startup paths were reviewed.

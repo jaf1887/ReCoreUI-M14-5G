@@ -339,5 +339,16 @@
         "io_exception_handler_pc": 67
       }
     }
+  },
+  "health_startup": {
+    "target": {
+      "Lcom/android/internal/app/IBatteryStatsCallback$Stub;": "Lcom/android/internal/app/IBatteryStats;->registerBatteryStatsCallback(Lcom/android/internal/app/IBatteryStatsCallback;)Z"
+    },
+    "primary": {
+      "Lcom/android/internal/app/IBatteryStatsNetworkCallback$Stub;": "Lcom/android/internal/app/IBatteryStats;->registerBatteryStatsCallback(Lcom/android/internal/app/IBatteryStatsNetworkCallback;)V",
+      "Lcom/android/internal/app/IBatteryStatsUsageCallback$Stub;": "Lcom/android/internal/app/IBatteryStats;->requestSemBatteryUsageStats(Lcom/android/internal/app/IBatteryStatsUsageCallback;J)V"
+    },
+    "routes": 6,
+    "physical_validation": false
   }
 }

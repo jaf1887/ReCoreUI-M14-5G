@@ -187,3 +187,26 @@ isolation so legacy aapt does not parse unrelated resource tables.
 None of the 45 target or 57 donor overlays targets com.sec.android.sdhms.
 These checks do not cover runtime downloads or prove that a resource
 overlay can replace assets. Keep the original signed packages unchanged.
+
+### DZI1 startup handlers against DZK6
+
+The health check records method-relative smali lines and handlers for
+six candidate paths covering five missing descriptors. K/f allocates K/e
+before callback registration. The synthetic constructor delegates to
+the private constructor whose superclass is the missing
+IBatteryStatsCallback$Stub. Neither descriptor has a handler on the
+nine-method path. Registration returns boolean on DZI1. DZK6 uses a
+network callback with void registration and a separate usage callback
+for requestSemBatteryUsageStats. A name substitution cannot implement
+both contracts.
+
+Manual review of the pinned APK found that both RIL catch-all blocks
+close streams then rethrow (O1/r0 goto_137 and R1/w goto_d4).
+The restriction manager path releases monitors and rethrows in n1/E
+and n1/F. Exception handlers on the FPS and RIL routes cannot catch
+LinkageError. Field references alone do not prove eager resolution.
+The report follows one shortest descriptor path per site. It does
+not establish branch execution or a device crash.
+
+Keep both candidates blocked. The signed DZK6 app resolves the checked
+framework descriptors but still needs a supported target thermal policy.
