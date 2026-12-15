@@ -246,3 +246,8 @@ Optional stock baseline with one authorised USB phone and adb on PATH
 uses `python3 scripts/port9/stock_power.py`. Restricted to enforcing
 M146BXXSFDZI1 with matching bootloader. Compare unplugged and normal
 charging samples locally. A failed read can indicate shell access limits.
+
+Check the original M14 calibration in WSL with
+`python3 scripts/port9/thermal.py "$HOME/recore9/m14-tree" --baseline scripts/port9/m14-f-thermal.json`.
+The baseline includes the vendor Mercury inventory and hash. Do not
+regenerate it from a mixed tree. The health audit reports both donor maps.

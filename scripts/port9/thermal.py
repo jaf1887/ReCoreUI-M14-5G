@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from zipfile import ZipFile
@@ -22,6 +23,53 @@ def components(raw):
                                           "WIFI", "CHG+DISPLAY"} <= mapping.keys():
         raise ValueError("ambiguous or incomplete M14 thermal components")
     return mapping
+
+
+def calibration(raw):
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate calibration key")
+        return result
+
+    def numeric(value):
+        return type(value) in (int, float) and math.isfinite(value)
+
+    grid = json.loads(raw, object_pairs_hook=unique)["heatmap"]
+    w, h = grid["width"], grid["height"]
+    if any(type(x) != int or x <= 0 for x in (w, h)):
+        raise ValueError("thermal dimensions")
+    result = dict(width=w, height=h, sha256=hashlib.sha256(raw).hexdigest())
+    for side in ("front", "rear"):
+        plane = grid[side]
+        regions = plane["heatsource"]
+        if not regions or "intercept" not in plane:
+            raise ValueError("incomplete thermal plane")
+        for box in regions.values():
+            if (not isinstance(box, list) or len(box) != 4 or any(type(x) != int for x in box)
+                    or not (0 <= box[0] <= box[2] < h and 0 <= box[1] <= box[3] < w)):
+                raise ValueError("thermal region outside grid")
+        inputs = set(plane) - {"heatsource", "intercept"}
+        if not {"BAT", "CHG"} <= inputs:
+            raise ValueError("missing battery or charging calibration")
+        for name in inputs | {"intercept"}:
+            row = plane[name]
+            if (not isinstance(row["coef"], list) or len(row["coef"]) != w*h
+                    or not all(map(numeric, row["coef"])) or not numeric(row["mean"])
+                    or not numeric(row["scale"]) or row["scale"] <= 0):
+                raise ValueError("invalid calibration vector " + name)
+        result[side] = dict(inputs=sorted(inputs), regions=sorted(regions))
+    return result
+
+
+def mercury(root, donor=False):
+    folder = root/"vendor/etc"
+    names = {"mercury.json"}
+    if donor:
+        names.add("mercury_hv.json")
+    if {p.name for p in folder.glob("mercury*.json")} != names:
+        raise ValueError("unexpected Mercury calibration inventory")
+    return {name: calibration(read(root, "vendor/etc/"+name)) for name in sorted(names)}
 
 
 def audit(root):
@@ -50,7 +98,7 @@ def audit(root):
              "vendor/bin/hw/vendor.samsung.hardware.thermal@1.0-service"]
     hashes = {path: hashlib.sha256(read(root, path)).hexdigest() for path in files}
     return {"policy": resource, "sha256": hashlib.sha256(raw).hexdigest(),
-            "components": components(raw), "vendor_sha256": hashes}
+            "components": components(raw), "vendor_sha256": hashes, "mercury": mercury(root)}
 
 
 if __name__ == "__main__":

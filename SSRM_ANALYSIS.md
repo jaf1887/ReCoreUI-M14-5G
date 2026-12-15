@@ -62,3 +62,25 @@ The fourth input is absent from this capture despite six history fields.
 This static observation does not establish how the eventual sub-battery
 value is populated or whether the M14 needs it. No replacement value assumed.
 The extended --check-ssrm audit passed and all 66 host tests still passed.
+
+## Binary F vendor calibration
+
+The stock thermal service references /vendor/etc/mercury.json. Its front
+and rear grids each contain 364 cells (13 by 28), eight heat-source regions
+and seven inputs (BAT, CF, CHG, DNSPK, VAP, VPA, VWIFI). DZK6 has two
+calibrations including mercury_hv.json. Each has 351 cells per side,
+four regions and five inputs (AP, BAT, CHG, LRPTHM, WIFI). Preserve the
+M14 file alongside the matching service. The stock baseline now compares
+its exact digest and inventory. Grid checks validate structure only.
+
+The signed health APK Temperature enum constructs LRP2 at ordinal 26
+on DZI1 and 27 on DZK6. Both sensor managers (Q/o and a1/m respectively)
+have an LRP2 map insertion after a two-input selection in method P.
+Do not transfer enum ordinals. The presence of the label cannot prove
+HAL input availability or effective model selection.
+
+Across all DEX units of each services.jar, the only direct write to
+BatteryStatsImpl.mSub_batt_temp (DZI1) or mTempSubBattery (DZK6) is in
+the constructor. Both fields are read by setTemperatureNCurrentLocked.
+This reduces evidence for a new DZK6 regression in that history slot.
+Reflection, native writes and actual hardware readings remain untested.

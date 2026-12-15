@@ -43,8 +43,20 @@ public final class BatteryTrace extends DexBackedDexFile {
             var dex = new BatteryTrace(view);
             for (var cl : dex.getClasses()) {
                 String type = cl.getType();
-                if (!(type.contains("BatteryStats") || type.contains("BatteryHistory"))) continue;
                 for (var method : cl.getMethods()) {
+                    if (Boolean.getBoolean("subBattery")) {
+                        var code = method.getImplementation();
+                        if (code != null) for (var insn : code.getInstructions()) {
+                            if (insn instanceof ReferenceInstruction ref
+                                && ref.getReference() instanceof org.jf.dexlib2.iface.reference.FieldReference field
+                                && field.getDefiningClass().equals("Lcom/android/server/power/stats/BatteryStatsImpl;")
+                                && (field.getName().equals("mSub_batt_temp") || field.getName().equals("mTempSubBattery")))
+                                System.out.println(method.getDefiningClass()+"->"+method.getName()+" "
+                                    +insn.getOpcode()+" "+field.getName()+":"+field.getType());
+                        }
+                        continue;
+                    }
+                    if (!(type.contains("BatteryStats") || type.contains("BatteryHistory"))) continue;
                     boolean worker = type.equals("Lcom/android/server/am/BatteryStatsService$$ExternalSyntheticLambda14;")
                         && method.getName().equals("run");
                     if (!method.getName().equals("setTemperatureNCurrent") && !worker) continue;

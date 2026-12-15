@@ -67,6 +67,15 @@ def check_worker(service, worker):
         raise ValueError("DZK6 battery worker changed")
 
 
+def sub_battery(output, tree):
+    owner = "Lcom/android/server/power/stats/BatteryStatsImpl;->"
+    field = "mSub_batt_temp:I" if tree == "m14-tree" else "mTempSubBattery:I"
+    expected = [owner+"<init> IPUT "+field, owner+"setTemperatureNCurrentLocked IGET "+field]
+    if sorted(output.splitlines()) != sorted(expected):
+        raise ValueError("unexpected direct sub-battery field references")
+    return dict(field=field, direct_writers_in_services=["<init>"], readers=["setTemperatureNCurrentLocked"])
+
+
 def trace_both(root):
     with tempfile.TemporaryDirectory() as tmp:
         cp = tmp + ":/usr/share/java/dexlib2.jar:/usr/share/java/guava.jar"
@@ -77,7 +86,10 @@ def trace_both(root):
             trace = subprocess.check_output(["java", "-Ddzk6="+str(tree == "m17-fixed").lower(),
                                              "-cp", cp, "BatteryTrace",
                                              framework/"framework.jar", framework/"services.jar"], text=True)
-            yield dict(**inspect(root, tree), battery=battery(trace, tree))
+            accesses = subprocess.check_output(["java", "-DsubBattery=true", "-cp", cp,
+                                                "BatteryTrace", framework/"services.jar"], text=True)
+            yield dict(**inspect(root, tree), battery=battery(trace, tree),
+                       sub_battery=sub_battery(accesses, tree))
 
 
 def sections(path):

@@ -50,3 +50,8 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 matched byte for byte. --check-health returned 2 with both candidates blocked.
 Windows and WSL adb get-state found no devices. Stock power probe failed
 closed. Physical acceptance remains BLOCKED.
+
+### Mercury calibration checkpoint
+69 tests passed with bash build.sh --check-port9. The DZI1 thermal baseline
+and --check-ssrm passed. --check-health returned 2. Removing only the new
+sections reproduced both prior JSON reports structurally. No physical tests.

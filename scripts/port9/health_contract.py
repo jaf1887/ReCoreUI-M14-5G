@@ -157,10 +157,11 @@ def run(root):
     if thermal.audit(root/"m14-tree") != baseline:
         raise ValueError("target thermal baseline changed")
     data = {n: policies(root, n) for n in INPUTS}
+    maps = {"m14-tree": baseline["mercury"], "m17-fixed": thermal.mercury(root/"m17-fixed", donor=True)}
     checks = dex(root)
     differences = compare(data["m14-tree"], data["m17-fixed"])
     failures = {n: checks[n]["missing"] for n in checks if checks[n]["missing"]}
-    return dict(policies=data, dex=checks, changed_documents=differences,
+    return dict(policies=data, dex=checks, changed_documents=differences, mercury=maps,
                 new_missing=sorted(set(checks["m14-tree"]["missing"]) - set(checks["stock14"]["missing"])),
                 matching_target_components=matching_components(
                     data["m14-tree"]["siop_model"], data["m17-fixed"]),

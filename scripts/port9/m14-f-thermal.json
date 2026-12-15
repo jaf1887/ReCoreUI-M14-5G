@@ -8,6 +8,55 @@
     "DISPLAY": "SKIN",
     "WIFI": "SKIN"
   },
+  "mercury": {
+    "mercury.json": {
+      "front": {
+        "inputs": [
+          "BAT",
+          "CF",
+          "CHG",
+          "DNSPK",
+          "VAP",
+          "VPA",
+          "VWIFI"
+        ],
+        "regions": [
+          "AP",
+          "CHG",
+          "FCAM",
+          "MEM",
+          "PA",
+          "RCAM",
+          "SPK",
+          "WIFI"
+        ]
+      },
+      "height": 28,
+      "rear": {
+        "inputs": [
+          "BAT",
+          "CF",
+          "CHG",
+          "DNSPK",
+          "VAP",
+          "VPA",
+          "VWIFI"
+        ],
+        "regions": [
+          "AP",
+          "CHG",
+          "FCAM",
+          "MEM",
+          "PA",
+          "RCAM",
+          "SPK",
+          "WIFI"
+        ]
+      },
+      "sha256": "a1cd38c325402d73a465840a44a7ab330cbaed3dfd0839bf83496d72dc37fcd9",
+      "width": 13
+    }
+  },
   "policy": "res/raw/siop_m14x_s5e8535.xml",
   "sha256": "597e550157644f0a15cef77419bed8506c5ca9471485e85e2538e493cdf72030",
   "vendor_sha256": {
