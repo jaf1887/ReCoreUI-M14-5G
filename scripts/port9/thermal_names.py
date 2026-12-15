@@ -29,7 +29,7 @@ def producer(data, tree):
 
 
 def method(text, name):
-    found = re.findall(r"^\.method [^\n]* "+re.escape(name)+r"\([^\n]*\n(.*?)^\.end method", text, re.M | re.S)
+    found = re.findall(r"^\.method (?:[^\n]* )?"+re.escape(name)+r"\([^\n]*\n(.*?)^\.end method", text, re.M | re.S)
     if len(found) != 1:
         raise ValueError("ambiguous sensor method "+name)
     return found[0]
@@ -94,7 +94,8 @@ def audit(root, tree, apk, expected_hash):
 
 def compare(root, apk, inputs, maps):
     names = {tree: audit(root, tree, apk, inputs[tree][1]) for tree in REVIEW}
-    producers = {tree: producer(thermal.read(root/tree, SERVICE), tree) for tree in REVIEW}
+    services = {tree: thermal.read(root/tree, SERVICE) for tree in REVIEW}
+    producers = {tree: producer(data, tree) for tree, data in services.items()}
     required = set(names["m17-fixed"])
     if names["m14-tree"] != names["m17-fixed"] or any(required-set(v) for v in producers.values()):
         raise ValueError("LRP2 name mismatch")
@@ -103,5 +104,47 @@ def compare(root, apk, inputs, maps):
             for side in ("front", "rear"):
                 if {s[:-3] for s in required} - set(grid[side]["regions"]):
                     raise ValueError("missing Mercury region")
-    return dict(consumer_keys=names, vendor_prefix_suffix_combinations=producers,
+    thresholds = {tree: skin_thresholds(data, tree) for tree, data in services.items()}
+    return dict(skin_thresholds=thresholds, consumer_keys=names, vendor_prefix_suffix_combinations=producers,
                 runtime_delivery_verified=False, calibration_interchangeable=False)
+
+
+def threshold_vectors(data):
+    """Decode reviewed AArch64 unsigned-immediate SIMD loads from the 0x7000 page."""
+    import struct
+    values = []
+    for pc, base, width in ((0x1899c, 0x3dc00100, 16), (0x189a4, 0x3dc00101, 16),
+                            (0x189b4, 0x3dc00100, 16), (0x189c0, 0xfd400101, 8)):
+        word, = struct.unpack_from("<I", data, pc)
+        if word & ~(0xfff << 10) != base:
+            raise ValueError("unexpected threshold load")
+        offset = 0x7000 + ((word >> 10) & 0xfff) * width
+        if offset + width > 0x8000:
+            raise ValueError("threshold outside reviewed page")
+        values.extend(struct.unpack_from("<"+str(width//4)+"f", data, offset))
+    return dict(hot=values[:7], cold=values[7:])
+
+
+def skin_thresholds(data, tree):
+    if hashlib.sha256(data).hexdigest() != REVIEW[tree][2] or data[0x788b:0x7890] != b"SKIN\0":
+        raise ValueError("unreviewed SKIN table")
+    return threshold_vectors(data)
+
+
+def skin_consumer(enum):
+    init = method(enum, "<clinit>")
+    ordered(init, '"SKIN"', "invoke-direct {v14, v0, v15}", "sput-object v14, L"+ENUM+";->q:",
+            "filled-new-array/range {v1 .. v16}", "->h0:")
+    interval = init.split("sput-object v14, L"+ENUM+";->q:")[1].split("filled-new-array/range {v1 .. v16}")[0]
+    if re.search(r"^\s*\S+ v14,", interval, re.M):
+        raise ValueError("SKIN register reassigned")
+    ordered(method(enum, "c"), "->h0:", "return-object v0")
+    ordered(method(enum, "m"), "->d()I", "move-result v0", "->a()I", "move-result v1",
+            "->c()I", "move-result v2", "{p0, v0, v1, v2, p1}", "->l(IIIZ)V")
+    store = method(enum, "l")
+    ordered(store, "->prev:I", "iput p1, p0, L"+ENUM+";->raw:I",
+            "iput p2, p0, L"+ENUM+";->pst:I", "iput p3, p0, L"+ENUM+";->skin:I")
+    if re.search(r"^\s*(if-|goto|invoke-|.*switch)", store, re.M):
+        raise ValueError("SKIN update flow changed")
+    return dict(missing_key_raw=-999, missing_key_pst=-999, missing_key_skin=-999,
+                downstream_throttling_verified=False)

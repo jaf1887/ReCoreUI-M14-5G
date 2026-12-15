@@ -59,7 +59,8 @@
     "Compared five shared health HAL files and traced three battery attributes into stock sec-battery module strings",
     "Traced DZI1 and DZK6 BattUtils IOException fallback through BatteryService wireless parameter registration",
     "Mapped exception coverage on six DZI1 startup paths and verified DZK6 network and usage callback split",
-    "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback"
+    "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback",
+    "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats."
   ],
   "pending": [
     "Input verification",
@@ -110,7 +111,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "0f2e2a8c4199e20e388121a75db2260aa01b72d0",
+  "last_successful_commit": "f5ddedca7bff793259f67eaf0328d655a61923e2",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -141,7 +142,8 @@
     "112 tests passed. Two of three HAL attribute names found in sec-battery. Runtime unverified.",
     "113 WSL tests passed. Two identical power traces including DEX 041 branch checks.",
     "115 WSL tests passed. --check-health exit 2. No handler on battery stub construction path.",
-    "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector."
+    "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector.",
+    "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -191,7 +193,8 @@
     "~/recore9/power-f.json",
     "~/recore9/power-trace.json",
     "~/recore9/health-protection.json",
-    "~/recore9/health-subscriptions.json"
+    "~/recore9/health-subscriptions.json",
+    "~/recore9/health-skin.json"
   ],
-  "next": "Trace the SKIN sample producer in both pinned thermal HALs and verify how the DZK6 consumer handles absent or invalid samples. Keep the signed policy gate closed."
+  "next": "Trace SKIN in the DZK6 SIOP limit decision path separately from BatteryStats. Verify callback key availability on M14 before any thermal integration."
 }

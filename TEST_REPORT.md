@@ -121,3 +121,8 @@ own frameworks. DZI1 on DZK6 had 21. Six startup paths were reviewed.
 produced identical JSON. Donor selector positive controls passed for
 all three documents. Zero parsed with the target selector. Both vendor
 thermal manifests passed the HIDL inventory check. Runtime untested.
+
+The DZK6 health audit returned 2 with both candidates blocked. DZI1
+and DZK6 threshold arrays differed in five hot and five cold slots.
+119 WSL tests passed including SIMD vector splitting, changed opcodes,
+unknown service hashes and package-private method parsing.

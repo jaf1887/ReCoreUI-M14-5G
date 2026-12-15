@@ -231,3 +231,28 @@ returns a shared sample with four fields initialized to -999. Neither
 SKIN presence nor a valid calibrated reading follows from HAL registration.
 Retain target thermal control. Require valid readings and a reviewed
 target-compatible signed policy before a Core trial.
+
+### Type 3 threshold evidence and invalid readings
+
+In both hash-pinned thermal services the AArch64 initializer at 0x18978
+sets type 3 and the SKIN label, then loads 14 floats. The hot array
+begins at structure offset 24. The code at 0x11ed0 compares an indexed
+entry with a sample. The name assignment at 0x12334 uses the current
+type 3 entry's name. The initial label alone cannot prove that a Samsung
+callback delivers a key literally named SKIN.
+
+| Service | Hot array | Cold array |
+| --- | --- | --- |
+| M14 DZI1 | 36 38 40 42 46 55 85 | 34 36 38 40 44 50 60 |
+| M17 DZK6 | 38 40 42 45 47 55 85 | 36 38 40 43 45 50 60 |
+
+These are initialization values. No live trip points were measured or
+changed. Preserve the M14 thermal HAL and calibration.
+
+DZK6 Temperature.c includes SKIN in its first event array. On a missing
+map key, the default sample supplies -999 to raw, pst and skin through
+Temperature.m and l. The j5/u event reporter reads raw and passes it
+as the second integer to j5/y.l. That method maps -999 and -888 to
+32768 for the third integer sent to IBatteryStats.setTemperatureNCurrent.
+This is a reporting path. Throttling and charging decisions need separate
+evidence. Do not interpret these sentinel values as temperatures.

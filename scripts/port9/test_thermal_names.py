@@ -42,3 +42,27 @@ class ThermalNames(unittest.TestCase):
              patch.object(n.thermal, "read", return_value=b""):
             with self.assertRaisesRegex(ValueError, "missing Mercury region"):
                 n.compare(Path("."), "", inputs, maps)
+
+
+class Thresholds(unittest.TestCase):
+    def test_split_across_loads(self):
+        import struct
+        data = bytearray(0x19000)
+        for pc, op, displacement in ((0x1899c, 0x3dc00100, 0), (0x189a4, 0x3dc00101, 1),
+                                     (0x189b4, 0x3dc00100, 2), (0x189c0, 0xfd400101, 6)):
+            struct.pack_into("<I", data, pc, op | displacement << 10)
+        struct.pack_into("<14f", data, 0x7000, *range(14))
+        self.assertEqual(n.threshold_vectors(data), dict(hot=list(range(7)), cold=list(range(7, 14))))
+        data[0x1899c] ^= 1
+        with self.assertRaises(ValueError):
+            n.threshold_vectors(data)
+
+    def test_unreviewed_service(self):
+        with self.assertRaises(ValueError):
+            n.skin_thresholds(b"SKIN", "m14-tree")
+
+    def test_package_private_reporter(self):
+        text = ".method l(IIIIIII)V\nreturn-void\n.end method"
+        self.assertEqual(n.method(text, "l").strip(), "return-void")
+        with self.assertRaises(ValueError):
+            n.method(text+"\n"+text, "l")

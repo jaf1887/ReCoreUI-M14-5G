@@ -352,6 +352,16 @@
     "physical_validation": false
   },
   "thermal_subscription": {
+    "battery_stats_skin_invalid": {
+      "-999": 32768,
+      "-888": 32768
+    },
+    "skin_update": {
+      "missing_key_raw": -999,
+      "missing_key_pst": -999,
+      "missing_key_skin": -999,
+      "downstream_throttling_verified": false
+    },
     "vendor_instances": {
       "m14-tree": [
         "@1.0::ISehThermal/default",
@@ -366,7 +376,49 @@
     },
     "missing_sample_fields_abcd": -999,
     "runtime_registration_verified": false,
-    "policy_interchangeable": false
+    "policy_interchangeable": false,
+    "thresholds": {
+      "m14-tree": {
+        "hot": [
+          36.0,
+          38.0,
+          40.0,
+          42.0,
+          46.0,
+          55.0,
+          85.0
+        ],
+        "cold": [
+          34.0,
+          36.0,
+          38.0,
+          40.0,
+          44.0,
+          50.0,
+          60.0
+        ]
+      },
+      "m17-fixed": {
+        "hot": [
+          38.0,
+          40.0,
+          42.0,
+          45.0,
+          47.0,
+          55.0,
+          85.0
+        ],
+        "cold": [
+          36.0,
+          38.0,
+          40.0,
+          43.0,
+          45.0,
+          50.0,
+          60.0
+        ]
+      }
+    }
   },
   "m17_assets_parse_with_m14_selector": {
     "siop_default": false,
