@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Inspect combined policy and HAL compatibility",
+  "task": "Resolve M14 hardware client differences and thermal safety requirements",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -32,7 +32,10 @@
     "M14 boot configuration vs extracted M17 level 7 kernel matrix",
     "HAL declaration comparison",
     "Corrected wide offset in mkfs.erofs 1.7.1 and matched all 7504 source entries after LZ4 rebuild",
-    "Compared strict host policy diagnostics across binary F, DZK6 and a private compatibility trial"
+    "Compared strict host policy diagnostics across binary F, DZK6 and a private compatibility trial",
+    "Expanded ordinary SELinux conflict pairs against libsepol 3.9 ASTs and compared both baselines",
+    "Checked AOSP Android 17 init fallback in memory on stock and candidate CIL inputs",
+    "Compared USB label writers and scanned stock and Core power stack sysfs references"
   ],
   "pending": [
     "Input verification",
@@ -62,7 +65,7 @@
     "Unmodified Core exceeds M14 group by 696565760 bytes before alignment",
     "M17 health APK uses opaque SIOP assets. M14 policy selection and enforcement unverified.",
     "HIDL/AIDL differences in OEM telephony and four Samsung security interfaces",
-    "Combined SELinux policy unresolved including ten new textual assertion pairs"
+    "Raw split policy fails. Trial compiles in AOSP init probe only. Strict checks, USB label review and runtime enforcement pending."
   ],
   "paths": {
     "target": "~/recore9/m14",
@@ -82,7 +85,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "b70021836c318e5cbfeb594abbbf3af6e00ce5d3",
+  "last_successful_commit": "976dd713c07d2087a787270c0983d0a61139bc02",
   "build": "Development. Repacked unsigned donor filesystems for validation only",
   "tests": [
     "22 WSL fixture cases passed",
@@ -94,7 +97,9 @@
     "47 M14 services and SSRM roots, 461 ELF files, no missing providers or unresolved strong imports in model",
     "32 WSL host tests passed including five metadata cases",
     "37 host tests passed. EROFS checks and metadata comparisons passed on both roundtrip-2 images.",
-    "41 host tests passed. Strict policy failed on both stock baselines and trial."
+    "41 host tests passed. Strict policy failed on both stock baselines and trial.",
+    "49 host tests passed. 13551 trial ordinary conflict tuples all seen in stock17. Extended assertions excluded.",
+    "Both stock inputs and isolated trial compiled in memory with version 30 and no permissive domains. Unmodified mixed input failed."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -114,7 +119,12 @@
     "~/recore9/roundtrip-2/SHA256SUMS",
     "~/recore9/matrix-kernel.json",
     "~/recore9/hal-delta.json",
-    "~/recore9/policy-delta.json"
+    "~/recore9/policy-delta.json",
+    "~/recore9/policy-members.json",
+    "~/recore9/stock14-init.json",
+    "~/recore9/stock17-init.json",
+    "~/recore9/trial-init.json",
+    "~/recore9/power-paths.json"
   ],
-  "next": "Trace expanded type sets for the ten trial-only assertion pairs and verify stock Android policy build semantics, then review HIDL/AIDL client compatibility"
+  "next": "Trace IOemService callers and actual client selection in DZK6 versus binary F, then evaluate the four Samsung security client differences without changing security checks."
 }

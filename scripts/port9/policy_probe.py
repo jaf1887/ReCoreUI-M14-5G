@@ -1,0 +1,57 @@
+"""Inspect a transient AOSP init compilation in memory, never install or save it."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+def inspect(path, fd):
+    import setools
+    policy = setools.SELinuxPolicy(path)
+    labels = [str(g.context.type_) for g in policy.genfscons()
+              if g.fs == "sysfs" and g.path == "/bus/usb/devices"]
+    if len(labels) != 1 or policy.version != 30 or policy.permissives_count:
+        raise ValueError("unexpected USB context, policy version or permissive types")
+    label = labels[0]
+    writers = sorted(subprocess.check_output(["./policy-tools/policy_writers", path, label],
+                                             pass_fds=(fd,), text=True).splitlines())
+    return dict(version=policy.version, permissive=policy.permissives_count,
+                usb_label=label, usb_possible_file_writers=writers)
+
+
+def precompiled(framework, hardware):
+    candidates = [hardware/p/"etc/selinux/precompiled_sepolicy" for p in ("odm", "vendor")]
+    binary = next(p for p in candidates if p.is_file())
+    ids = {}
+    for key, folder in [("plat", "system/system"), ("system_ext", "system/system/system_ext"),
+                        ("product", "product")]:
+        suffix = key + "_sepolicy_and_mapping.sha256"
+        actual = framework/folder/"etc/selinux"/suffix
+        expected = binary.with_name(binary.name + "." + suffix)
+        if not actual.exists() and not expected.exists():
+            ids[key] = "both absent"
+        elif not actual.is_file() or not expected.is_file():
+            ids[key] = "missing counterpart"
+        else:
+            a, b = (p.read_bytes().splitlines()[0] for p in (actual, expected))
+            ids[key] = "match" if a and a == b else "different"
+    return dict(location=str(binary.relative_to(hardware)), identifiers=ids,
+                eligible=all(v in ("match", "both absent") for v in ids.values()))
+
+
+def probe(framework, hardware, files):
+    # Mirror OpenSplitPolicy only for offline analysis. Strict compilation is independent.
+    fd = os.memfd_create("init-policy-probe")
+    try:
+        path = "/proc/self/fd/" + str(fd)
+        subprocess.run(["./policy-tools/secilc39", "-m", "-M", "true", "-G", "-N",
+                        "-c", "30", "-o", path, "-f", "/dev/null", *files],
+                       pass_fds=(fd,), check=True)
+        return dict(precompiled=precompiled(framework, hardware),
+                    init_probe=inspect(path, fd))
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    print(json.dumps(probe(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]), indent=2))

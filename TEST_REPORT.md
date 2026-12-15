@@ -32,3 +32,7 @@ The existing M146BODMGDZK3 binary G CSC archive had SHA-256 d13b420810c790053c49
 ## DZK6 metadata and policy checkpoint
 
 41 WSL tests passed. All six DZK6 logical partition hash trees and signed descriptor comparisons passed with embedded keys. Both compressed validation images passed filesystem checks and matched 7,504 original entries. Before AVB, 1,927,282,688 aligned bytes remain with M14 hardware partitions. No flashable build exists. Strict combined SELinux compilation failed, as detailed in SECURITY.md. No physical tests ran.
+
+## Expanded policy and power checks
+
+49 WSL host tests passed. Added tests for self targets, type intersections, generated attribute differences, policy identifier pairs, graph traversal and literal extraction. The independent C writer enumeration matched SETools exactly on the original M14 ODM binary for sysfs_usb (10) and sysfs_ss_writable (244). The reconstructed policy counts differ from this precompiled binary. See SECURITY.md. Strict policy failures and physical acceptance remain open.

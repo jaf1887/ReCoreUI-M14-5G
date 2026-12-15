@@ -20,3 +20,9 @@ The stock vendor compatibility matrix requires vendor-ndk 33. The thermal servic
 ## DZK6 donor comparison
 
 M17 selects siop_a17x_s5e8535. The corrected SamsungDeviceHealthManagerService APK passes ZIP CRC at 13,250,777 bytes and contains binary assets/siop_default and assets/siop_model. No named stock M14 XML was found in that APK. Changing the selector alone cannot establish M14 thresholds. Require policy and sensor evidence before any device test.
+
+## Expanded policy and power checks
+
+The four M14 power, thermal, health and USB services and four SSRM roots reach 75 stock and 73 Core native graph nodes. None includes the literal /sys/bus/usb/devices. The USB HAL references typec, moisture detection and usb_notify paths. The thermal HAL references battery usb_temp and siop_level. The two DZK6 libdevicehealth SSRM variants retain a formatted CPU frequency path and GPU clock and utilization paths. Fixed cpu4 and cpu7 frequency strings only appeared in the target variants.
+
+Check resolved symlinks, dynamic paths, HAL denials, temperature telemetry and charging behavior on hardware. The temporary USB policy changes potential writers including charging, power and thermal domains. Literal strings cannot certify safety.

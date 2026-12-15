@@ -182,3 +182,24 @@ python3 "$P/policy_delta.py" stock14-check.log stock17-check.log trial-check.log
 ```
 
 This is a diagnostic comparison with policy version 30 and neverallow checks enabled. A successful report means the logs could be compared. It cannot certify a policy, establish runtime enforcement or replace the device-specific Android policy build. The trial uses a temporary copy only. It adds three public attribute declarations and selects the platform USB label for analysis. No compiled policy is saved.
+
+## Expanded policy and power checks
+
+Use the libsepol 3.9 source tree from the strict checks and Ubuntu python3-setools. Run the strict checks first to create the three complete logs. Use WSL from the repository root.
+
+```bash
+set -eo pipefail
+P=$PWD/scripts/port9
+R=~/recore9
+cd "$R/policy-tools/libsepol-3.9"
+gcc -Wall -O2 -Iinclude -Icil/include -Icil/src "$P/cil_members.c" src/libsepol.a -o ../cil_members
+gcc -Wall -O2 -Iinclude "$P/policy_writers.c" src/libsepol.a -o ../policy_writers
+cd "$R"
+python3 "$P/policy_members.py" "$R" stock14-check.log stock17-check.log trial-check.log > policy-members.json
+for n in stock14 stock17 trial; do
+  bash "$P/policy_check.sh" "$R" "$n" init-probe > "$n-init.json"
+done
+python3 "$P/power_paths.py" "$R" > power-paths.json
+```
+
+The probe uses Linux memfd to discard the analysis policy after inspection. The unmodified mixed mode fails to resolve the heatmap attribute. Use the default strict check separately. Never substitute the probe for a release gate. The power comparison requires the stock elf-f.json, Core elf-core-v2.json and corresponding extracted APEX directories.

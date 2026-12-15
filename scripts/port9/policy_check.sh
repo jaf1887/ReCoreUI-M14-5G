@@ -39,5 +39,14 @@ PY
     policy=$tmp/vendor.cil
     files+=("$P/m14-dzk6-compat.cil")
 fi
-./policy-tools/secilc39 -m -M true -G -c 30 -o /dev/null -f /dev/null \
-    "${files[@]}" "$v/plat_pub_versioned.cil" "$policy"
+files+=("$v/plat_pub_versioned.cil" "$policy")
+case "${3:-strict}" in
+    strict) ./policy-tools/secilc39 -m -M true -G -c 30 -o /dev/null -f /dev/null "${files[@]}" ;;
+    members) ./policy-tools/cil_members "${files[@]}" ;;
+    init-probe)
+        # AOSP android-17.0.0_r1 init/selinux.cpp, OpenSplitPolicy.
+        # Separate from the strict build gate. Discard the policy immediately.
+        python3 "$P/policy_probe.py" "$n" "$vendor" "${files[@]}"
+        ;;
+    *) exit 2 ;;
+esac
