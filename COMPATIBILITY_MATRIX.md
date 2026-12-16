@@ -193,3 +193,8 @@ DZI1 starts the HIDL executable at late-fs. DZK6 retains the declaration
 without its executable and supplies an early_hal AIDL service. Core
 pairs DZK6 clients with DZI1 HIDL. Runtime registration, access and
 charging safety remain unverified. Keep target drivers and authentication.
+
+DZK6 lists both drivers in modules.load and declares both compatible
+nodes as okay in the 0–32 overlay. DZI1 lists neither driver and has
+neither compatible node in revisions 0, 1–2 or 3–32. Block direct
+migration of this interface. A load list cannot prove driver binding.

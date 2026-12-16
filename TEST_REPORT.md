@@ -149,3 +149,5 @@ was sbauth with HIDL VaultKeeper on both. Physical operation unverified.
 reports compared byte-identically with cmp. The newc parser distinguishes
 module contents from filenames and rejects truncated records. Duplicate
 start declarations do not prove repeated execution. Hardware tests blocked.
+
+134 host tests passed, including rejection of an empty modules.load. Two extended startup reports matched.

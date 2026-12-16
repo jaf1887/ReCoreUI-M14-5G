@@ -41,3 +41,10 @@ on post-fs
         for invalid in (data[:-6], b"invalid", data[:113]):
             with self.assertRaises(ValueError):
                 modules(invalid)
+
+    def test_missing_load_list(self):
+        from authon import declarations
+        from unittest.mock import patch
+        with patch("authon.subprocess.check_output", return_value=b""):
+            with self.assertRaisesRegex(ValueError, "missing module"):
+                declarations(b"", b"")

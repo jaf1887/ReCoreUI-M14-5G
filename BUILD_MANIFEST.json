@@ -490,6 +490,48 @@
           "lib/modules/sec-auth-sle956681.ko"
         ]
       },
+      "target_declarations": {
+        "load": [],
+        "overlays": [
+          {
+            "low": 0,
+            "high": 0,
+            "nodes": {}
+          },
+          {
+            "low": 1,
+            "high": 2,
+            "nodes": {}
+          },
+          {
+            "low": 3,
+            "high": 32,
+            "nodes": {}
+          }
+        ]
+      },
+      "donor_declarations": {
+        "load": [
+          "sec-auth-ds28e30",
+          "sec-auth-sle956681"
+        ],
+        "overlays": [
+          {
+            "low": 0,
+            "high": 32,
+            "nodes": {
+              "/fragment@smd/__overlay__/samsung_mobile_device/sec-auth-ds28e30": {
+                "compatible": "samsung,sec_auth_ds28e30",
+                "status": "okay"
+              },
+              "/fragment@smd/__overlay__/samsung_mobile_device/sec-auth-sle956681": {
+                "compatible": "samsung,sec_auth_sle956681",
+                "status": "okay"
+              }
+            }
+          }
+        ]
+      },
       "dzi1_boot_literal": false,
       "dzi1_booster_literal": false,
       "device_node_verified": false

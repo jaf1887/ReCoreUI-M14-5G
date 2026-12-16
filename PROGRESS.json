@@ -65,7 +65,8 @@
     "Traced the first DZK6 controller input use and added a read-only current type 3 DZI1 probe.",
     "Compared M17 consumer closures with exact-name M14 security client providers without editing images.",
     "Queried stock service labels and unconditional HAL lookup permissions for system_server, scs and sbauth.",
-    "Compared stock and Core init declarations, VaultKeeper operands and AuthOn module references."
+    "Compared stock and Core init declarations, VaultKeeper operands and AuthOn module references.",
+    "Checked AuthOn driver load lists and all four DT overlays."
   ],
   "pending": [
     "Input verification",
@@ -116,7 +117,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "1c9ce109bf244b9480bbdd056146bac4f0917318",
+  "last_successful_commit": "a7c28d57d7aebfa654a5251fc938357074da860c",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -153,7 +154,8 @@
     "125 host tests passed. Health exit 2. Windows and WSL ADB report no authorized device.",
     "128 host tests passed. Dispatch exit 2. Four direct closures resolve statically. Two dynamic routes and six filename differences remain.",
     "130 WSL tests passed. Both stock policies lack an unconditional sbauth HIDL VaultKeeper lookup.",
-    "133 WSL tests passed. Two identical startup reports. No physical acceptance."
+    "133 WSL tests passed. Two identical startup reports. No physical acceptance.",
+    "134 host tests passed. Both DZK6 driver declarations absent on all DZI1 overlay revisions."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -211,5 +213,5 @@
     "~/recore9/service-policy.json",
     "~/recore9/service-startup.json"
   ],
-  "next": "Compare donor authentication module load declarations with DZI1 and DZK6 hardware descriptions. Preserve target battery protections."
+  "next": "Compare stock battery health reporting and vk_key_status availability before Core integration."
 }

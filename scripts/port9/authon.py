@@ -3,6 +3,7 @@ import hashlib
 import struct
 import subprocess
 
+from board_trees import DTBO, nodes, table
 from module_graph import ramdisk, BOOST
 
 
@@ -30,6 +31,26 @@ def modules(data):
         offset = (body+size+3) & ~3
 
 
+def declarations(archive, dtbo):
+    load = subprocess.check_output(
+        ["cpio", "-i", "--quiet", "--to-stdout", "lib/modules/modules.load"], input=archive)
+    if not load.strip():
+        raise ValueError("missing module load list")
+    names = ("sec-auth-ds28e30", "sec-auth-sle956681")
+    targets = {"samsung,"+name.replace("-", "_") for name in names}
+    overlays = []
+    for low, high, blob in table(dtbo):
+        matches = {}
+        for path, props in nodes(blob).items():
+            for raw in props.get("compatible", b"").split(b"\0"):
+                if raw.decode("ascii", "replace") in targets:
+                    matches[path] = dict(compatible=raw.decode(),
+                                         status=props.get("status", b"").rstrip(b"\0").decode())
+        overlays.append(dict(low=low, high=high, nodes=matches))
+    return dict(load=[name for name in names if name+".ko" in load.decode().split()],
+                overlays=overlays)
+
+
 def scan(root):
     image = subprocess.check_output(["lz4", "-dc", root/"m17-parts/AP/vendor_boot.img.lz4"])
     if hashlib.sha256(image).hexdigest() != "b9d63abbe19e7f311092ed2487c046543c0a43f3c22230acecfef3c8674797e2":
@@ -46,7 +67,15 @@ def scan(root):
     if hashlib.sha256(boot).hexdigest() != "c273ebc54038e9eb6cec23fd7d8c155dcd2579659fe6fa5ab5c5435a503ea865":
         raise ValueError("unexpected DZI1 boot")
     late = (root/"m14-tree/vendor_dlkm/lib/modules"/BOOST).read_bytes()
-    return dict(dzi1=modules(ramdisk(root)), dzk6=modules(donor),
+    target = ramdisk(root)
+    a = (root/"boot-f/dtbo.img").read_bytes()
+    b = subprocess.check_output(["lz4", "-dc", root/"m17-parts/AP/dtbo.img.lz4"])
+    if (hashlib.sha256(a).hexdigest() != DTBO or
+            hashlib.sha256(b).hexdigest() != "0319495a2d3d79fe329dd1354ef8742bbe4bfccb153267258e7c1640c0aae0a9"):
+        raise ValueError("unexpected stock overlay")
+    return dict(dzi1=modules(target), dzk6=modules(donor),
+                target_declarations=declarations(target, a),
+                donor_declarations=declarations(donor, b),
                 dzi1_boot_literal=b"authon" in boot.lower(),
                 dzi1_booster_literal=b"authon" in late.lower(),
                 device_node_verified=False)
