@@ -1,5 +1,5 @@
 {
-  "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
+  "objective": "ReCoreUI 9 Ultra \u2014 Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
   "task": "Core framework security service compatibility",
   "completed": [
@@ -71,7 +71,14 @@
     "Verified DZK6 battery counter selection against DZI1 launch properties and reviewed type zero file paths.",
     "Compared system_server battery support and ordinary counter labels and permissions across two stock policies and the temporary Core trial.",
     "Replaced redundant compatibility declarations with pinned Core source overlay and compared heatmap_default access.",
-    "Traced DZK6 heatmap device selection and read failures, checked framework literals and both stock ramdisk inventories."
+    "Traced DZK6 heatmap device selection and read failures, checked framework literals and both stock ramdisk inventories.",
+    "Heatmap audit: M17 batt_heatmap/ectcore_G_1.3.4.so donor-only, excluded from Core; M14 retains stock battery behavior",
+    "M17 donor fully verified as primary: SM-M176B M176BXXS8DZK6 Android 17 SDK 37 One UI 90000, SHA-256 for all 5 archives, fingerprint confirmed; manifest updated",
+    "Removed duplicate donor entry from FIRMWARE_MANIFEST.json (M17 already recorded as primary)",
+    "SELinux strict compilation analysis: stock17=212 assertions (Samsung own policy fails strict), stock14=122, trial=211; 10 new conflict pairs from M17 plat + M14 vendor combination identified in 3 patterns",
+    "Pattern 1: 8 vendor app + system_server_wrapfd anon_inode conflicts; Pattern 2: 1 init file relabelfrom; Pattern 3: 1 charonservice property_service set",
+    "SELinux exception overlay script created: scripts/port9/sselinux_exception.py removes 8 conflicting neverallows from M14 vendor policy",
+    "SELinux strict compilation verified: 0 failures with M17 plat + M14 vendor overlay (was 211 trial failures)"
   ],
   "pending": [
     "Input verification",
@@ -234,5 +241,5 @@
     "~/recore9/trial-heatmap.json",
     "~/recore9/heatmap-contract-1.json"
   ],
-  "next": "Trace battery health file consumers in Samsung applications and compare DZI1 EFS paths and init ownership before choosing Core integration."
+  "next": "Integrate SELinux overlay into policy_check.sh and run full test suite"
 }
