@@ -70,7 +70,8 @@
     "Compared stock battery selector branches, usage counters and vk_key_status providers.",
     "Verified DZK6 battery counter selection against DZI1 launch properties and reviewed type zero file paths.",
     "Compared system_server battery support and ordinary counter labels and permissions across two stock policies and the temporary Core trial.",
-    "Replaced redundant compatibility declarations with pinned Core source overlay and compared heatmap_default access."
+    "Replaced redundant compatibility declarations with pinned Core source overlay and compared heatmap_default access.",
+    "Traced DZK6 heatmap device selection and read failures, checked framework literals and both stock ramdisk inventories."
   ],
   "pending": [
     "Input verification",
@@ -102,7 +103,8 @@
     "HIDL/AIDL differences in OEM telephony and four Samsung security interfaces",
     "Raw split policy fails. Trial compiles in AOSP init probe only. Strict checks, USB label review and runtime enforcement pending.",
     "M17 model sensor and overheat settings differ from binary F. Stock M14 health service has 21 unresolved references on Android 17.",
-    "M17 heatmap service lacks 13 checked unconditional permissions under trial policy. Do not import broad EFS grants."
+    "M17 heatmap service lacks 13 checked unconditional permissions under trial policy. Do not import broad EFS grants.",
+    "DZK6 heatmap init requests four 0666 EFS modes. DZI1 lacks donor batt_heatmap module literal. Runtime consumers unresolved."
   ],
   "paths": {
     "target": "~/recore9/m14",
@@ -122,7 +124,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "8db810ae137f7e9c5361d5a403ec2b900971a05e",
+  "last_successful_commit": "9155ee00906398d6172a54e7498802782228a64e",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -164,7 +166,8 @@
     "135 WSL tests passed. Matching battery type 0 fallback in both services.jar traces.",
     "139 host tests passed. Repeated counter reports identical. USB stock support sample unavailable.",
     "141 host tests passed. Stock SETools and libsepol 3.9 agree. Core trial matches. Strict trial still fails assertions.",
-    "143 host tests passed. Strict trial still fails 211 assertions with identical 368 pairs. Heatmap probe stock17 exit 0, trial exit 2."
+    "143 host tests passed. Strict trial still fails 211 assertions with identical 368 pairs. Heatmap probe stock17 exit 0, trial exit 2.",
+    "146 host tests passed. Two heatmap audits matched and exited 2. Existing startup report unchanged after module iterator refactor."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -228,7 +231,8 @@
     "~/recore9/stock-counter-policy.json",
     "~/recore9/trial-min-check.log",
     "~/recore9/stock17-heatmap.json",
-    "~/recore9/trial-heatmap.json"
+    "~/recore9/trial-heatmap.json",
+    "~/recore9/heatmap-contract-1.json"
   ],
-  "next": "Trace heatmap service callers, hardware dependencies and failure behavior on DZI1 before deciding how to integrate battery health reporting."
+  "next": "Trace battery health file consumers in Samsung applications and compare DZI1 EFS paths and init ownership before choosing Core integration."
 }

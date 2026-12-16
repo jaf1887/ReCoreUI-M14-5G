@@ -66,3 +66,9 @@ Both system scs.rc files import /prism/etc/init/init.rc. The DZI1 and
 DZK6 imported files read via debugfs differ only in OMC version and
 build ID. They include the OMR mount. Retain the M14 CSC and do not
 substitute donor images. Neither raw CSC image passes its hash tree.
+
+The DZK6 heatmap boot action requests mode 0666 on four files under
+/efs/FactoryApp/batt_ECT. The mode alone cannot establish effective
+access under SELinux or parent-directory restrictions. Hold this
+integration for ownership and consumer review. Preserve stock M14
+charging and thermal protections. No device EFS changes were made.

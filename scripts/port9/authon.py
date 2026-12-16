@@ -9,11 +9,8 @@ from board_trees import DTBO, nodes, table
 from module_graph import ramdisk, BOOST
 
 
-def modules(data):
+def module_entries(data):
     offset = 0
-    hits = []
-    status = []
-    count = 0
     while True:
         header = data[offset:offset+110]
         if len(header) != 110 or header[:6] != b"070701":
@@ -26,14 +23,22 @@ def modules(data):
         if not name.endswith(b"\0") or body+size > len(data):
             raise ValueError("truncated newc entry")
         if name == b"TRAILER!!!\0":
-            return dict(count=count, authon_modules=sorted(hits), status_modules=sorted(status))
+            return
         if name.endswith(b".ko\0"):
-            count += 1
-            if b"vk_key_status" in data[body:body+size]:
-                status.append(name[:-1].decode())
-            if b"authon" in data[body:body+size].lower():
-                hits.append(name[:-1].decode())
+            yield name[:-1].decode(), data[body:body+size]
         offset = (body+size+3) & ~3
+
+
+def modules(data):
+    hits, status = [], []
+    count = 0
+    for name, payload in module_entries(data):
+        count += 1
+        if b"vk_key_status" in payload:
+            status.append(name)
+        if b"authon" in payload.lower():
+            hits.append(name)
+    return dict(count=count, authon_modules=sorted(hits), status_modules=sorted(status))
 
 
 def declarations(archive, dtbo):
@@ -70,7 +75,7 @@ def framework_paths(jar):
     return {path.decode() for path in paths}
 
 
-def scan(root):
+def donor_ramdisk(root):
     image = subprocess.check_output(["lz4", "-dc", root/"m17-parts/AP/vendor_boot.img.lz4"])
     if hashlib.sha256(image).hexdigest() != "b9d63abbe19e7f311092ed2487c046543c0a43f3c22230acecfef3c8674797e2":
         raise ValueError("unexpected DZK6 vendor boot")
@@ -81,7 +86,11 @@ def scan(root):
     size, start, kind = struct.unpack_from("<III", image, table+108)
     if kind != 3 or start+size != total:
         raise ValueError("unexpected DZK6 fragment")
-    donor = subprocess.check_output(["lz4", "-dc"], input=image[4096+start:4096+total])
+    return subprocess.check_output(["lz4", "-dc"], input=image[4096+start:4096+total])
+
+
+def scan(root):
+    donor = donor_ramdisk(root)
     boot = (root/"boot-f/boot.img").read_bytes()
     if hashlib.sha256(boot).hexdigest() != "c273ebc54038e9eb6cec23fd7d8c155dcd2579659fe6fa5ab5c5435a503ea865":
         raise ValueError("unexpected DZI1 boot")

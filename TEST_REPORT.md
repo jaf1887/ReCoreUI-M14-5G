@@ -175,3 +175,8 @@ same USB and battery counter probe reports. Strict compilation exited
 1 with 211 assertions and the same 368 distinct diagnostic pairs.
 Both heatmap probes repeated identically. DZK6 exited 0 and Core
 trial exited 2. No runtime denial or physical charging test observed.
+
+146 WSL tests passed. Two --check-heatmap reports matched and returned
+2 on donor-only batt_heatmap and four EFS mode requests. The prior
+service_startup report remained byte-identical after sharing the newc
+iterator. Model branch cases include m14x and a17x. No hardware tests.

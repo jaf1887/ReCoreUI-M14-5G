@@ -248,3 +248,24 @@ for heatmap_default across sysfs_battery and app_efs_file. The equivalent
 DZK6 probe lacks none. The system_server result does not cover this
 separate domain. Do not assume the service can run or import broad
 donor EFS access. No service or battery protection was disabled.
+
+### Heatmap device selection and fallback
+
+DZK6 reads ro.product.device. For literal inputs m14x and a17x the
+comparison at 0xcd28–0xcedc takes 0xd0c8 and clears the byte at
+0x1928a. With that byte clear, 0xe060 skips the fuel-gauge batch
+path. Twelve algorithm library names absent from system/lib64 are
+conditional references. Do not infer mandatory dependencies or
+copy model-specific libraries based on these strings.
+
+The alternate path calls the reader at 0x123b4. An open failure
+returns -1 at 0x1258c. Branches at 0xe498 and 0xe4d0 skip updating
+level and temperature respectively. Logging at 0xe544 can therefore
+use stale fields. This does not establish any effect on throttling.
+No heatmap literal appeared in 103 DEX entries in system and system_ext
+framework JARs. Native, application and indirect clients remain open.
+
+Both stock ramdisks contain batt_battery_id in sec-battery.ko.
+Only DZK6 contains batt_heatmap in its two authentication modules.
+Neither ramdisk yielded exact hmap_logging_control, hmap_logging_data
+or ect_output names. Runtime sysfs availability is unknown.

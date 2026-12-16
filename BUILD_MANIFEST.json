@@ -635,5 +635,62 @@
       "strict_policy_verified": false,
       "runtime_verified": false
     }
+  },
+  "heatmap_contract": {
+    "efs_other_write_requests": [
+      "/efs/FactoryApp/batt_ECT/battery_id",
+      "/efs/FactoryApp/batt_ECT/ect_output.json",
+      "/efs/FactoryApp/batt_ECT/mr_count",
+      "/efs/FactoryApp/batt_ECT/reset"
+    ],
+    "failed_open_skips_level_temperature_update": true,
+    "first_model_branch": {
+      "m14x": "0xd0c8",
+      "a17x": "0xd0c8"
+    },
+    "framework": {
+      "dex_entries": 103,
+      "literal_hits": []
+    },
+    "target_module_literals": {
+      "batt_battery_id": [
+        "lib/modules/sec-battery.ko"
+      ],
+      "batt_heatmap": [],
+      "hmap_logging_control": [],
+      "hmap_logging_data": [],
+      "ect_output": []
+    },
+    "donor_module_literals": {
+      "batt_battery_id": [
+        "lib/modules/sec-battery.ko"
+      ],
+      "batt_heatmap": [
+        "lib/modules/sec-auth-ds28e30.ko",
+        "lib/modules/sec-auth-sle956681.ko"
+      ],
+      "hmap_logging_control": [],
+      "hmap_logging_data": [],
+      "ect_output": []
+    },
+    "absent_from_system_lib64": [
+      "ATL_A27_G_1.3.so",
+      "ATL_M1_G_1.3.so",
+      "ATL_M3_G_1.3.so",
+      "ATL_M47_G_1.3.so",
+      "ATL_MP_G_1.3.so",
+      "ATL_S25P_G_1.3.1.so",
+      "SDI_A27_G_1.3.so",
+      "SDI_M1_G_1.3.so",
+      "SDI_M3_G_1.3.so",
+      "SDI_MP_G_1.3.so",
+      "SDI_S25P_G_1.3.1.so",
+      "ectcore_G_1.3.4.so"
+    ],
+    "donor_only_names": [
+      "batt_heatmap"
+    ],
+    "conditional_library_loading": true,
+    "runtime_verified": false
   }
 }

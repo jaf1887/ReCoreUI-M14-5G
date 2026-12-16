@@ -395,3 +395,8 @@ RECORE_HEATMAP_PROBE=1 bash scripts/port9/policy_check.sh ~/recore9 trial init-p
 
 Exit 2 indicates missing unconditional permissions. Keep the strict
 compiler gate independent. Discard the overlay to revert the source trial.
+
+Run `bash build.sh --check-heatmap ~/recore9` with llvm-objdump-23,
+lz4 and the pinned stock trees. Exit 2 flags a donor-only module name
+or an EFS mode request granting write to others. This is a standalone
+diagnostic. It does not start the service, load modules or access EFS.

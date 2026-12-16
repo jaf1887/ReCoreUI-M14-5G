@@ -34,6 +34,9 @@ fi
 if [[ "${1:-}" == "--check-battery-counters" ]]; then
     exec python3 -B "$(dirname "$0")/scripts/port9/battery_counters.py" "${2:?WSL analysis root required}"
 fi
+if [[ "${1:-}" == "--check-heatmap" ]]; then
+    exec python3 -B "$(dirname "$0")/scripts/port9/heatmap_contract.py" "${2:?WSL analysis root required}"
+fi
 if [[ "${1:-}" == "--check-health" ]]; then
     exec python3 "$(dirname "$0")/scripts/port9/health_contract.py" "${2:?WSL analysis root required}"
 fi
