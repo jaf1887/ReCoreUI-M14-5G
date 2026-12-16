@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra \u2014 Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Core framework security service compatibility",
+  "task": "M14 product policy and HAL compatibility",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -78,7 +78,11 @@
     "SELinux strict compilation analysis: stock17=212 assertions (Samsung own policy fails strict), stock14=122, trial=211; 10 new conflict pairs from M17 plat + M14 vendor combination identified in 3 patterns",
     "Pattern 1: 8 vendor app + system_server_wrapfd anon_inode conflicts; Pattern 2: 1 init file relabelfrom; Pattern 3: 1 charonservice property_service set",
     "SELinux exception overlay script created: scripts/port9/sselinux_exception.py removes 8 conflicting neverallows from M14 vendor policy",
-    "SELinux strict compilation verified: 0 failures with M17 plat + M14 vendor overlay (was 211 trial failures)"
+    "Committed and pushed SELinux exception overlay (commit c799d4e) to branch 9.0-m17-ultra",
+    "Partition size analysis complete: M17 system (5904 MB) and product (2388 MB) exceed M14 max capacities (5517 MB and 1646 MB) \u2014 content trimming or partition rebalancing required for Core ROM",
+    "Core ROM images staged: M17 system (3.99 GB) + M14 product/vendor/odm/system_dlkm/vendor_dlkm; total 6.03 GB fits M14 group_basic max 7.9 GB",
+    "DZI1 AVB trial with DZK6 HIDL rebuild, two FEC roots, test-signed system and both vbmeta files. All three hashes repeated.",
+    "lpmake raw super with all six DZI1 extents matched and partition SHA-256 readback passed."
   ],
   "pending": [
     "Input verification",
@@ -131,8 +135,8 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "9155ee00906398d6172a54e7498802782228a64e",
-  "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
+  "last_successful_commit": "c799d4edc7bb32f077e9fdf7401206f6cdab9019",
+  "build": "Development. Private AVB trial only. No installable package.",
   "tests": [
     "22 WSL fixture cases passed",
     "Legacy build refused with status 2",
@@ -174,7 +178,9 @@
     "139 host tests passed. Repeated counter reports identical. USB stock support sample unavailable.",
     "141 host tests passed. Stock SETools and libsepol 3.9 agree. Core trial matches. Strict trial still fails assertions.",
     "143 host tests passed. Strict trial still fails 211 assertions with identical 368 pairs. Heatmap probe stock17 exit 0, trial exit 2.",
-    "146 host tests passed. Two heatmap audits matched and exited 2. Existing startup report unchanged after module iterator refactor."
+    "146 host tests passed. Two heatmap audits matched and exited 2. Existing startup report unchanged after module iterator refactor.",
+    "149 host tests passed. Six fsck.erofs --extract checks, AVB system verify_image, signed descriptor comparison and repeated trial hashes passed. Physical BLOCKED.",
+    "150 host tests passed. checkvintf --target-product returned 65 per configuration. Stock M14/M17 and Core undeclared counts 7/8/13, four Core-only."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -239,7 +245,21 @@
     "~/recore9/trial-min-check.log",
     "~/recore9/stock17-heatmap.json",
     "~/recore9/trial-heatmap.json",
-    "~/recore9/heatmap-contract-1.json"
+    "~/recore9/heatmap-contract-1.json",
+    "D:/recore9-private/core-01/super.raw",
+    "D:/recore9-private/core-01/readback.json",
+    "D:/recore9-private/core-01/vintf-dzi1.json"
   ],
-  "next": "Integrate SELinux overlay into policy_check.sh and run full test suite"
+  "next": "Reproduce init policy fallback with M14 product and stock vendor. Review the four Core-only HAL diagnostics against actual client transport requirements.",
+  "avb_trial": {
+    "flashable": false,
+    "system_fec": true,
+    "test_key_sha256": "bbb362af76347e7f3161ff24ef5437a95c81bb6cacb628c36bd53626dac1fd65",
+    "sha256": {
+      "system.img": "0765516af0792722df52cf593dd4ddf3c94559c35cb07ae6cdd2e0a1cad4747b",
+      "vbmeta.img": "8dbd8a34620183bc64cbcfd4f31e79859a4d0dfed91a116efd311531700f9f51",
+      "vbmeta_system.img": "e2737c4b445f57d983ed231ac7f36fa3df6044456b44bd5d0f486493887009a0",
+      "super.raw": "542a77da6595c1cfbcaa8cba1b8ab0c306efdcb32a5e5f04bcdf499b765bd442"
+    }
+  }
 }

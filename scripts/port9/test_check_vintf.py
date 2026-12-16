@@ -30,6 +30,11 @@ class Vintf(unittest.TestCase):
         for name in ("vendor", "odm"):
             self.assertTrue(parts[name].is_relative_to("/data/m14-tree"))
 
+    def test_target_product(self):
+        parts = partitions(Path("/data"), "m17-fixed", "m14-tree", "m14-tree")
+        self.assertEqual(parts["product"], Path("/data/m14-tree/product"))
+        self.assertEqual(parts["system"], Path("/data/m17-fixed/system/system"))
+
     def test_untrusted_archive(self):
         with TemporaryDirectory() as tmp:
             archive = Path(tmp)/"ota.zip"

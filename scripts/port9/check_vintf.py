@@ -47,14 +47,14 @@ def parse(code, log):
     return sorted(set(rows))
 
 
-def partitions(root, system, device):
+def partitions(root, system, device, product=None):
     base = root/system/"system/system"
-    return dict(system=base, system_ext=base/"system_ext", product=root/system/"product",
+    return dict(system=base, system_ext=base/"system_ext", product=root/(product or system)/"product",
                 vendor=root/device/"vendor", odm=root/device/"odm")
 
 
-def run(root, tools, label, system, device):
-    parts = partitions(root, system, device)
+def run(root, tools, label, system, device, product=None):
+    parts = partitions(root, system, device, product)
     api = re.findall(r"^ro.product.first_api_level=(\d+)$", (parts["vendor"]/"build.prop").read_text(), re.M)
     if api != (["33"] if device == "m14-tree" else ["35"]):
         raise ValueError("unexpected vendor launch API")
@@ -63,7 +63,7 @@ def run(root, tools, label, system, device):
     if hashlib.sha256(image).hexdigest() != BOOTS[device]:
         raise ValueError("unexpected boot image")
     version, config = kernel_check.extract(image)
-    with tempfile.TemporaryDirectory(dir=root) as tmp:
+    with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         cfg = folder/"config"
         cfg.write_text(config)
@@ -89,22 +89,28 @@ def run(root, tools, label, system, device):
                     exit_code=proc.returncode, undeclared=parse(proc.returncode, proc.stdout))
 
 
-def main(root):
-    with tempfile.TemporaryDirectory(dir=root) as tmp:
+def main(root, target_product=False):
+    with tempfile.TemporaryDirectory() as tmp:
         tools = Path(tmp)
         prepare(root/"ota17174557/otatools.zip", tools)
         target, donor = BOOTS
         results = {}
         for label, system, device in (("stock14", target, target), ("stock17", donor, donor),
                                       ("core", donor, target)):
-            results[label] = run(root, tools, label, system, device)
+            results[label] = run(root, tools, label, system, device,
+                                 target if label == "core" and target_product else system)
             print(label, results[label]["exit_code"], file=sys.stderr, flush=True)
     extra = set(results["core"]["undeclared"]).difference(
         results["stock14"]["undeclared"], results["stock17"]["undeclared"])
-    print(json.dumps(dict(build=17174557, archive_sha256=ARCHIVE, configurations=results,
+    print(json.dumps(dict(core_product=target if target_product else donor, build=17174557, archive_sha256=ARCHIVE, configurations=results,
                           core_only=sorted(extra), hardware_verified=False), indent=2))
     return 2 if any(v["exit_code"] for v in results.values()) else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main(Path(sys.argv[1]).resolve(strict=True)))
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("--target-product", action="store_true")
+    args = parser.parse_args()
+    sys.exit(main(args.root.resolve(strict=True), args.target_product))
