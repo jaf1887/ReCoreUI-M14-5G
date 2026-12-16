@@ -144,3 +144,8 @@ two dynamic paths are unverified and six paths use different names.
 130 WSL tests passed. Stock SELinux service lookup audit found 11 of
 12 unconditional lookup combinations on each build. The missing pair
 was sbauth with HIDL VaultKeeper on both. Physical operation unverified.
+
+133 host tests passed with `bash build.sh --check-port9`. Two startup
+reports compared byte-identically with cmp. The newc parser distinguishes
+module contents from filenames and rejects truncated records. Duplicate
+start declarations do not prove repeated execution. Hardware tests blocked.

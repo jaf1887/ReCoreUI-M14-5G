@@ -476,5 +476,26 @@
         "sbauth/security.vaultkeeper/hidl"
       ]
     }
+  },
+  "service_startup": {
+    "authon": {
+      "dzi1": {
+        "count": 296,
+        "authon_modules": []
+      },
+      "dzk6": {
+        "count": 293,
+        "authon_modules": [
+          "lib/modules/sec-auth-ds28e30.ko",
+          "lib/modules/sec-auth-sle956681.ko"
+        ]
+      },
+      "dzi1_boot_literal": false,
+      "dzi1_booster_literal": false,
+      "device_node_verified": false
+    },
+    "daemon_property_operand": "vendor.security.vaultkeeper.native=1",
+    "runtime_registration_verified": false,
+    "scope": "Selected system, system_ext and vendor etc/init RC files only"
   }
 }

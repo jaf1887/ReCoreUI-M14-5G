@@ -179,3 +179,17 @@ init via sbauth_exec to sbauth. The same-name library trial therefore
 remains blocked despite symbol resolution. No allow rules were added.
 These are stock policy queries. They do not prove effective mixed
 policy behavior, registration or successful Binder transactions.
+
+### Battery authentication and VaultKeeper
+
+The shared stock vaultkeeperd has property setter operands matching
+both DZK6 sbauth start directives. The oneshot service references
+/dev/AuthOn. DZI1 lacks this service. Both vendor policies label that
+path. Only DZK6 contains AuthOn strings in sec-auth-ds28e30.ko and
+sec-auth-sle956681.ko. No matches in DZI1 boot, 296 ramdisk modules
+or input booster. This cannot establish physical chip or node presence.
+
+DZI1 starts the HIDL executable at late-fs. DZK6 retains the declaration
+without its executable and supplies an early_hal AIDL service. Core
+pairs DZK6 clients with DZI1 HIDL. Runtime registration, access and
+charging safety remain unverified. Keep target drivers and authentication.

@@ -335,3 +335,7 @@ with Ubuntu python3-setools. The read-only checker uses the DZI1 and
 DZK6 ODM precompiled policies and vendor service contexts. Exit 2
 means an unconditional lookup rule was absent. Review the affected
 domain before considering any provider change.
+
+Run `python3 -B scripts/port9/service_startup.py ~/recore9` with lz4
+and both stock image sets. Compare selected init declarations, pinned
+daemon strings and module contents offline. No services are executed.
