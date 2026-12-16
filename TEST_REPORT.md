@@ -126,3 +126,7 @@ The DZK6 health audit returned 2 with both candidates blocked. DZI1
 and DZK6 threshold arrays differed in five hot and five cold slots.
 119 WSL tests passed including SIMD vector splitting, changed opcodes,
 unknown service hashes and package-private method parsing.
+
+122 WSL tests passed including early sentinel return, absent versus
+empty tempType and value precedence. Two --check-health runs produced
+identical reports, exit 2. Both health candidates remain blocked.

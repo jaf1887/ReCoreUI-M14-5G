@@ -256,3 +256,24 @@ as the second integer to j5/y.l. That method maps -999 and -888 to
 32768 for the third integer sent to IBatteryStats.setTemperatureNCurrent.
 This is a reporting path. Throttling and charging decisions need separate
 evidence. Do not interpret these sentinel values as temperatures.
+
+### Early control and multistage CPU/GPU limiters
+
+The pinned DZK6 callback k5/z0 reads SKIN through a1/t.p and takes
+the processed sample. k5/a1.a returns on -888 or -999 before the
+HighModeDefault or early thermal scenario calls. This does not clear a
+previous state. Actual scenario registration remains unverified.
+
+SiopExpression.d0 gives value attributes priority over multistage.
+For multistage entries e0 reads tempType, defaulting to SKIN when
+absent. k0 replaces SKIN with the model setting loaded by m0.
+With the DZK6 parser applied separately to each model document, each
+has one multistage CPUFreqMax and one multistage GPUFreqMax entry.
+They select LRP2 for DZI1 and SKIN for DZK6. The respective value-rule
+counts are 9 CPU and 7 GPU versus 5 CPU and 5 GPU. This comparison
+does not assume the DZI1 policy can be loaded by the signed DZK6 APK.
+
+The enabled j5/d4.n path reads Temperature.p (processed value plus
+shift) and passes a potentially adjusted input to n5/r0.b. The
+early-control sentinel return cannot establish safe behavior for this
+separate controller. No limits, sensor mappings or shifts were changed.

@@ -424,5 +424,28 @@
     "siop_default": false,
     "siop_model": false,
     "ssrm_default": false
+  },
+  "thermal_limit_paths": {
+    "early_control_returns_for": [
+      -888,
+      -999
+    ],
+    "multistage_input": "pst + shift",
+    "invalid_sample_safety_verified": false,
+    "runtime_verified": false
+  },
+  "model_limits_under_dzk6_parser": {
+    "m14-tree": {
+      "CPUFreqMax/multistage/LRP2": 1,
+      "CPUFreqMax/value": 9,
+      "GPUFreqMax/multistage/LRP2": 1,
+      "GPUFreqMax/value": 7
+    },
+    "m17-fixed": {
+      "CPUFreqMax/multistage/SKIN": 1,
+      "CPUFreqMax/value": 5,
+      "GPUFreqMax/multistage/SKIN": 1,
+      "GPUFreqMax/value": 5
+    }
   }
 }

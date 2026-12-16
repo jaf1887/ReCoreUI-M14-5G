@@ -60,7 +60,8 @@
     "Traced DZI1 and DZK6 BattUtils IOException fallback through BatteryService wireless parameter registration",
     "Mapped exception coverage on six DZI1 startup paths and verified DZK6 network and usage callback split",
     "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback",
-    "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats."
+    "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats.",
+    "Traced DZK6 early control sentinel branches and multistage CPU and GPU sensor selection."
   ],
   "pending": [
     "Input verification",
@@ -111,7 +112,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "f5ddedca7bff793259f67eaf0328d655a61923e2",
+  "last_successful_commit": "37475cb9a764a75ffd3b768ddb806e43661b6ed2",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -143,7 +144,8 @@
     "113 WSL tests passed. Two identical power traces including DEX 041 branch checks.",
     "115 WSL tests passed. --check-health exit 2. No handler on battery stub construction path.",
     "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector.",
-    "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots."
+    "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots.",
+    "122 WSL tests passed. Two identical health limit reports exit 2."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -194,7 +196,8 @@
     "~/recore9/power-trace.json",
     "~/recore9/health-protection.json",
     "~/recore9/health-subscriptions.json",
-    "~/recore9/health-skin.json"
+    "~/recore9/health-skin.json",
+    "~/recore9/health-limits.json"
   ],
-  "next": "Trace SKIN in the DZK6 SIOP limit decision path separately from BatteryStats. Verify callback key availability on M14 before any thermal integration."
+  "next": "Check n5/r0.b invalid input behavior and actual M14 sample availability. Retain stock hardware policies."
 }

@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import thermal
+import thermal_limits
 import thermal_names
 import health_callers
 import health_sources
@@ -187,6 +188,10 @@ def run(root):
     controls_changed = siop_controls.requires_review(controls)
     sources = health_sources.audit(root, APK, INPUTS["m17-fixed"][1])
     maps = {"m14-tree": baseline["mercury"], "m17-fixed": thermal.mercury(root/"m17-fixed", donor=True)}
+    # Per-document counts only. Runtime merge and scenario activation remain unknown.
+    sources["model_limits_under_dzk6_parser"] = {
+        tree: thermal_limits.classify(documents[tree]["siop_model"], data[tree]["siop_model"]["skin"])
+        for tree in INPUTS}
     routing = thermal_names.compare(root, APK, INPUTS, maps)
     checks = dex(root)
     differences = compare(data["m14-tree"], data["m17-fixed"])
