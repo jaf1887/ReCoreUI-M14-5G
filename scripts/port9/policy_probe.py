@@ -47,6 +47,14 @@ def probe(framework, hardware, files):
         subprocess.run(["./policy-tools/secilc39", "-m", "-M", "true", "-G", "-N",
                         "-c", "30", "-o", path, "-f", "/dev/null", *files],
                        pass_fds=(fd,), check=True)
+        if os.environ.get("RECORE_COUNTER_PROBE") == "1":
+            import setools
+            from counter_policy import inspect_counter
+            policy = setools.SELinuxPolicy(path)
+            if policy.version != 30 or policy.permissives_count:
+                raise ValueError("unexpected policy version or permissive types")
+            return dict(counter_probe=inspect_counter(policy, framework, hardware, path, fd),
+                        strict_policy_verified=False)
         return dict(precompiled=precompiled(framework, hardware),
                     init_probe=inspect(path, fd))
     finally:

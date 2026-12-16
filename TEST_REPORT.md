@@ -162,3 +162,10 @@ reports matched byte for byte, including the build.sh entry point.
 Tests cover conflicting launch properties, prefix and API boundaries,
 redirected paths, and stock sample scope. No USB device appeared in
 WSL adb devices. Physical battery counter acceptance remains blocked.
+
+141 host tests passed. The strict Core trial still reported neverallow
+conflicts. Python SETools could not iterate extended permission type 3
+in the in-memory trial. The libsepol 3.9 reader queried ordinary
+unconditional grants and agreed with SETools on both pinned stock
+binaries. The trial matched both. A negative control reported execute
+missing on DZI1 app_efs_file. No SELinux policy or EFS data was changed.

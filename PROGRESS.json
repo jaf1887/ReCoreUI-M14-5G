@@ -68,7 +68,8 @@
     "Compared stock and Core init declarations, VaultKeeper operands and AuthOn module references.",
     "Checked AuthOn driver load lists and all four DT overlays.",
     "Compared stock battery selector branches, usage counters and vk_key_status providers.",
-    "Verified DZK6 battery counter selection against DZI1 launch properties and reviewed type zero file paths."
+    "Verified DZK6 battery counter selection against DZI1 launch properties and reviewed type zero file paths.",
+    "Compared system_server battery support and ordinary counter labels and permissions across two stock policies and the temporary Core trial."
   ],
   "pending": [
     "Input verification",
@@ -119,7 +120,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "29f0bf3492a130a856fca646a3422749af053be7",
+  "last_successful_commit": "beef7887eb478577ef78de4781a03c55cd3e9204",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -159,7 +160,8 @@
     "133 WSL tests passed. Two identical startup reports. No physical acceptance.",
     "134 host tests passed. Both DZK6 driver declarations absent on all DZI1 overlay revisions.",
     "135 WSL tests passed. Matching battery type 0 fallback in both services.jar traces.",
-    "139 host tests passed. Repeated counter reports identical. USB stock support sample unavailable."
+    "139 host tests passed. Repeated counter reports identical. USB stock support sample unavailable.",
+    "141 host tests passed. Stock SETools and libsepol 3.9 agree. Core trial matches. Strict trial still fails assertions."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -218,7 +220,9 @@
     "~/recore9/service-startup.json",
     "~/recore9/m14-tree-selector.txt",
     "~/recore9/m17-fixed-selector.txt",
-    "~/recore9/battery-counters.json"
+    "~/recore9/battery-counters.json",
+    "~/recore9/core-counter-policy.json",
+    "~/recore9/stock-counter-policy.json"
   ],
-  "next": "Check Core SELinux labels and access for ordinary battery counter storage and support_functions. Keep EFS untouched."
+  "next": "Resolve mixed SELinux assertion differences by comparing Android 17 platform attributes with DZI1 vendor mappings. Preserve neverallow checks."
 }

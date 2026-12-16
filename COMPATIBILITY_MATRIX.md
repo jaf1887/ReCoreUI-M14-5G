@@ -223,3 +223,13 @@ When enabled for type zero, the DZK6 branch at 2072 adds only the
 ordinary EFS path shared with DZI1. initializeIfNotExist checks existence
 before attempting to write 1. Successful access under mixed policy
 remains unverified. The host checks never mount or write device EFS.
+
+### Battery counter SELinux access
+
+DZI1, DZK6 and the temporary mixed trial agree on sysfs_battery for
+the support_functions class path and the Samsung battery device
+genfs prefix. Both FactoryApp mount spellings resolve to app_efs_file.
+Unconditional system_server rules cover battery file open/read/getattr,
+counter file open/read/getattr/write/create/setattr and parent directory
+search/write/add_name. No new grant indicated. Actual symlink resolution,
+parent traversal, DAC, live labels and successful writes remain unverified.

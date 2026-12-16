@@ -362,3 +362,21 @@ Changed traces require review. On an authorized stock DZI1 USB phone,
 `python3 -B scripts/port9/stock_counters.py` checks the support_functions
 response for BFSU. It reads no QR codes, EFS files or device identifiers.
 A failed read leaves support unknown.
+
+### Offline battery policy comparison
+
+Use the existing libsepol 3.9 build, matchpathcon from policycoreutils
+and python3-setools. From the repository root run
+
+```bash
+set -eo pipefail
+R=~/recore9
+P=$PWD/scripts/port9
+L=$R/policy-tools/libsepol-3.9
+gcc -Wall -Wextra -Werror -O2 -I"$L/include" "$P/counter_access.c" "$L/src/libsepol.a" -o "$R/policy-tools/counter_access"
+RECORE_COUNTER_PROBE=1 bash "$P/policy_check.sh" "$R" trial init-probe > "$R/core-counter-policy.json"
+/usr/bin/python3 -B "$P/counter_policy.py" "$R" "$R/core-counter-policy.json" > "$R/stock-counter-policy.json"
+```
+
+The temporary init probe tests access in memory. Strict compilation
+remains a separate mandatory gate. No device filesystem is read.

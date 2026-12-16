@@ -581,5 +581,20 @@
     ],
     "runtime_properties_verified": false,
     "support_functions_verified": false
+  },
+  "counter_policy": {
+    "counter_probe": {
+      "class_label": "sysfs_battery",
+      "device_label": "sysfs_battery",
+      "counter_label": "app_efs_file",
+      "directory_label": "app_efs_file",
+      "missing_unconditional": {
+        "sysfs_battery:file": [],
+        "app_efs_file:file": [],
+        "app_efs_file:dir": []
+      },
+      "runtime_verified": false
+    },
+    "strict_policy_verified": false
   }
 }
