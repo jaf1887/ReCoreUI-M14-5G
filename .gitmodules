@@ -1,0 +1,3 @@
+[submodule "recoreui"]
+    path = recoreui
+    url = https://github.com/KrrishJaat/ReCoreUI.git
