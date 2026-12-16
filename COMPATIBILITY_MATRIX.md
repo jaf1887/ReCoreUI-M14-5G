@@ -207,3 +207,19 @@ The four additional high/low full-status paths in DZK6 services.jar
 are strings only. Their runtime use remains unverified. The separate
 sbauth reference to vk_key_status matches DZK6 sec-battery.ko only
 among the two ramdisk inventories.
+
+### Full battery usage counters
+
+DZK6 Build.VERSION reads ro.product.first_api_level, independent of
+the running Android version. BattFeatures requires full cycle support
+plus either a matching m1q–m3q or m1s–m3s prefix or launch API 37+.
+Neither m14x/33 nor a17x/35 qualifies. Under these stock properties
+BattInfoManager.init branches from 2153 to 2371, skipping both added
+temperature counters. Preserve launch properties and the stock logic.
+
+For m14x, the ordinary counter depends on BFSU in support_functions.
+The DZI1 module contains that string. Its live response remains unknown.
+When enabled for type zero, the DZK6 branch at 2072 adds only the
+ordinary EFS path shared with DZI1. initializeIfNotExist checks existence
+before attempting to write 1. Successful access under mixed policy
+remains unverified. The host checks never mount or write device EFS.

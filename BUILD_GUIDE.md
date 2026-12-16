@@ -353,3 +353,12 @@ for t in m14-tree m17-fixed; do
 done
 sha256sum "$R"/*-selector.txt
 ```
+
+Run `bash build.sh --check-battery-counters ~/recore9` with the same
+JDK and dexlib2 as BatteryTrace. This compiles into temporary storage,
+checks both services archives and DZK6 framework.jar, then inspects
+build.prop files across Core system, product, vendor and ODM.
+Changed traces require review. On an authorized stock DZI1 USB phone,
+`python3 -B scripts/port9/stock_counters.py` checks the support_functions
+response for BFSU. It reads no QR codes, EFS files or device identifiers.
+A failed read leaves support unknown.

@@ -156,3 +156,9 @@ start declarations do not prove repeated execution. Hardware tests blocked.
 rejected DEX 041. BatteryTrace validated the original container and
 decoded both selectors without changing firmware. Trace hashes are
 in BUILD_MANIFEST.json. Branch comparison was manual.
+
+139 host tests passed. bash -n build.sh succeeded. Repeated counter
+reports matched byte for byte, including the build.sh entry point.
+Tests cover conflicting launch properties, prefix and API boundaries,
+redirected paths, and stock sample scope. No USB device appeared in
+WSL adb devices. Physical battery counter acceptance remains blocked.

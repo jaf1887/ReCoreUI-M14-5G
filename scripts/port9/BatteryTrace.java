@@ -44,20 +44,32 @@ public final class BatteryTrace extends DexBackedDexFile {
             for (var cl : dex.getClasses()) {
                 String type = cl.getType();
                 for (var method : cl.getMethods()) {
-                    if (Boolean.getBoolean("batterySelector")) {
+                    boolean counters = Boolean.getBoolean("batteryCounters");
+                    if (counters || Boolean.getBoolean("batterySelector")) {
+                        if (counters && !(type.equals("Landroid/os/Build$VERSION;") && method.getName().equals("<clinit>"))
+                            && !type.startsWith("Lcom/android/server/battery/")
+                            && !type.equals("Lcom/android/server/BatteryService;")) continue;
                         var body = method.getImplementation();
                         if (body == null) continue;
                         boolean found = false;
                         for (var op : body.getInstructions())
                             if (op instanceof ReferenceInstruction ref &&
                                 ref.getReference().toString().endsWith("/sec_auth/qr_code")) found = true;
-                        if (!found) continue;
+                        if (!found && !counters) continue;
                         System.out.println(method);
                         int pc = 0;
                         for (var op : body.getInstructions()) {
                             var line = new StringBuilder().append(pc).append(" ").append(op.getOpcode());
                             if (op instanceof org.jf.dexlib2.iface.instruction.OneRegisterInstruction reg)
                                 line.append(" v").append(reg.getRegisterA());
+                            if (counters && op instanceof org.jf.dexlib2.iface.instruction.FiveRegisterInstruction call) {
+                                int[] registers = {call.getRegisterC(), call.getRegisterD(), call.getRegisterE(),
+                                                   call.getRegisterF(), call.getRegisterG()};
+                                for (int i = 0; i < call.getRegisterCount(); i++)
+                                    line.append(" v").append(registers[i]);
+                            }
+                            if (counters && op instanceof org.jf.dexlib2.iface.instruction.TwoRegisterInstruction pair)
+                                line.append(" v").append(pair.getRegisterB());
                             if (op instanceof org.jf.dexlib2.iface.instruction.NarrowLiteralInstruction val)
                                 line.append(" literal=").append(val.getNarrowLiteral());
                             if (op instanceof ReferenceInstruction ref)

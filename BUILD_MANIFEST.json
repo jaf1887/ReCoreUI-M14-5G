@@ -555,5 +555,31 @@
   "battery_selector_trace_sha256": {
     "m14-tree-selector.txt": "eec8fb56cd20a81972bfefc41804bb5957c85364c8b83a0a9bfc9fa03a020996",
     "m17-fixed-selector.txt": "9867390128ae2086f875fd3d17e640a97242fa1b06b83d3b7fb4c3f86964a57d"
+  },
+  "battery_counters": {
+    "stock_vendor_inputs": {
+      "m14-tree": {
+        "device": "m14x",
+        "launch_api": 33,
+        "temperature_possible": false
+      },
+      "m17-fixed": {
+        "device": "a17x",
+        "launch_api": 35,
+        "temperature_possible": false
+      }
+    },
+    "trace_sha256": {
+      "target": "46810360e05627d013a09428129f33239fd9be31b190338815b2f3f322e9f01a",
+      "primary": "197af03cff1eb2e14bf360f474a556d7b1f10e49dcea1387336b4bc905d3a393",
+      "version": "2369f63cafd56a98ae154c07af12dc50d75e4d2d46ea27689894e59af16d0470"
+    },
+    "type_zero_paths_if_enabled": [
+      "/efs/FactoryApp/batt_full_status_usage",
+      "/efs/FactoryApp/high_batt_full_status_usage",
+      "/efs/FactoryApp/low_batt_full_status_usage"
+    ],
+    "runtime_properties_verified": false,
+    "support_functions_verified": false
   }
 }
