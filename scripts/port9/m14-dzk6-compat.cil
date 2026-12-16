@@ -1,5 +1,0 @@
-; Compile-test only. DZK6 mapping/33.0 references these public attributes.
-; The M14 F vendor public policy does not declare them. No access rules.
-(typeattribute heatmap_default_33_0)
-(typeattribute heatmap_default_exec_33_0)
-(typeattribute telephony_prop_33_0)

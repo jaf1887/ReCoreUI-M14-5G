@@ -181,7 +181,7 @@ done
 python3 "$P/policy_delta.py" stock14-check.log stock17-check.log trial-check.log > policy-delta.json
 ```
 
-This is a diagnostic comparison with policy version 30 and neverallow checks enabled. A successful report means the logs could be compared. It cannot certify a policy, establish runtime enforcement or replace the device-specific Android policy build. The trial uses a temporary copy only. It adds three public attribute declarations and selects the platform USB label for analysis. No compiled policy is saved.
+This is a diagnostic comparison with policy version 30 and neverallow checks enabled. A successful report means the logs could be compared. It cannot certify a policy, establish runtime enforcement or replace the device-specific Android policy build. The trial uses a temporary copy only. It adds two missing heatmap attribute declarations and selects the platform USB label for analysis. No compiled policy is saved.
 
 ## Expanded policy and power checks
 
@@ -380,3 +380,18 @@ RECORE_COUNTER_PROBE=1 bash "$P/policy_check.sh" "$R" trial init-probe > "$R/cor
 
 The temporary init probe tests access in memory. Strict compilation
 remains a separate mandatory gate. No device filesystem is read.
+
+### Core mapping and battery heatmap
+
+The trial now stages two source files into a fresh directory using
+`python3 scripts/port9/core_policy.py ~/recore9 NEW_DIRECTORY`.
+The wrapper manages this directory automatically. The output is
+diagnostic only. Rebuild counter_access as above before running
+
+```bash
+RECORE_HEATMAP_PROBE=1 bash scripts/port9/policy_check.sh ~/recore9 stock17 init-probe
+RECORE_HEATMAP_PROBE=1 bash scripts/port9/policy_check.sh ~/recore9 trial init-probe
+```
+
+Exit 2 indicates missing unconditional permissions. Keep the strict
+compiler gate independent. Discard the overlay to revert the source trial.

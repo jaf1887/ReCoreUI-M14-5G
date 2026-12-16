@@ -14,31 +14,20 @@ e=$n/system/system/system_ext/etc/selinux
 p=$n/product/etc/selinux
 v=$vendor/vendor/etc/selinux
 test "$(cat "$v/plat_sepolicy_vers.txt")" = 33.0
+mapping=$e/mapping/33.0.cil
+policy=$v/vendor_sepolicy.cil
+if test "$2" = trial; then
+    tmp=$(mktemp -d)
+    trap 'rm -rf -- "$tmp"' EXIT
+    python3 -B "$P/core_policy.py" "$PWD" "$tmp/overlay"
+    mapping="$tmp/overlay/system/system/system_ext/etc/selinux/mapping/33.0.cil"
+    policy="$tmp/overlay/vendor/etc/selinux/vendor_sepolicy.cil"
+fi
 files=("$s/plat_sepolicy.cil" "$s/mapping/33.0.cil" "$s/mapping/33.0.compat.cil"
-       "$e/system_ext_sepolicy.cil" "$e/mapping/33.0.cil" "$e/mapping/33.0.compat.cil")
+       "$e/system_ext_sepolicy.cil" "$mapping" "$e/mapping/33.0.compat.cil")
 for x in "$p/product_sepolicy.cil" "$p/mapping/33.0.cil"; do
     if test -f "$x"; then files+=("$x"); fi
 done
-policy=$v/vendor_sepolicy.cil
-if test "$2" = trial; then
-    # Evaluate the narrower platform USB label on a private temporary copy.
-    tmp=$(mktemp -d)
-    trap 'rm -f -- "$tmp/vendor.cil"; rmdir "$tmp"' EXIT
-    python3 - "$policy" "$s/plat_sepolicy.cil" "$tmp/vendor.cil" <<'PY'
-from pathlib import Path
-import sys
-vendor, platform, out = map(Path, sys.argv[1:])
-line = '(genfscon sysfs "/bus/usb/devices" (u object_r sysfs_ss_writable ((s0) (s0))))'
-new = line.replace('sysfs_ss_writable', 'sysfs_usb')
-lines = vendor.read_text().splitlines()
-if lines.count(line) != 1 or platform.read_text().splitlines().count(new) != 1:
-    raise ValueError("unexpected USB contexts")
-lines.remove(line)
-out.write_text("\n".join(lines) + "\n")
-PY
-    policy=$tmp/vendor.cil
-    files+=("$P/m14-dzk6-compat.cil")
-fi
 files+=("$v/plat_pub_versioned.cil" "$policy")
 case "${3:-strict}" in
     strict) ./policy-tools/secilc39 -m -M true -G -c 30 -o /dev/null -f /dev/null "${files[@]}" ;;

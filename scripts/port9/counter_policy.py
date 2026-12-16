@@ -87,6 +87,18 @@ def compare(stock, trial):
         raise ValueError("unexpected battery policy")
 
 
+def heatmap_access(helper, binary, fd=None):
+    result = {}
+    for label, kind, needed in [("sysfs_battery", "file", "open read getattr write"),
+                                ("sysfs_battery", "dir", "search"),
+                                ("app_efs_file", "file", "open read write create getattr"),
+                                ("app_efs_file", "dir", "search write add_name")]:
+        absent = subprocess.check_output([helper, binary, "--heatmap", label, kind, *needed.split()],
+                                         text=True, pass_fds=() if fd is None else (fd,))
+        result[label+":"+kind] = sorted(absent.splitlines())
+    return result
+
+
 if __name__ == "__main__":
     import hashlib
     import setools

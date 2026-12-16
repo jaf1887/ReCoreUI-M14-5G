@@ -169,3 +169,9 @@ in the in-memory trial. The libsepol 3.9 reader queried ordinary
 unconditional grants and agreed with SETools on both pinned stock
 binaries. The trial matched both. A negative control reported execute
 missing on DZI1 app_efs_file. No SELinux policy or EFS data was changed.
+
+143 host tests passed. The reduced declaration overlay produced the
+same USB and battery counter probe reports. Strict compilation exited
+1 with 211 assertions and the same 368 distinct diagnostic pairs.
+Both heatmap probes repeated identically. DZK6 exited 0 and Core
+trial exited 2. No runtime denial or physical charging test observed.

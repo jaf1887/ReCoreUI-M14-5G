@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// Ordinary unconditional system_server permissions only. Never modify policy.
+// Ordinary unconditional domain permissions only. Never modify policy.
 #include <stdio.h>
+#include <string.h>
 #include <sepol/policydb/policydb.h>
 
 static policydb_t policy;
@@ -29,7 +30,15 @@ int main(int argc, char **argv)
         policydb_init(&policy) || policydb_read(&policy, &file, 0))
         return 1;
     fclose(file.fp);
-    type_datum_t *s = hashtab_search(policy.p_types.table, "system_server");
+    const char *domain = "system_server";
+    if (!strcmp(argv[2], "--heatmap")) {
+        domain = "heatmap_default";
+        if (argc < 6)
+            return 1;
+        argc--;
+        argv++;
+    }
+    type_datum_t *s = hashtab_search(policy.p_types.table, domain);
     type_datum_t *t = hashtab_search(policy.p_types.table, argv[2]);
     class_datum_t *c = hashtab_search(policy.p_classes.table, argv[3]);
     if (!s || !t || !c || s->flavor != TYPE_TYPE || t->flavor != TYPE_TYPE ||

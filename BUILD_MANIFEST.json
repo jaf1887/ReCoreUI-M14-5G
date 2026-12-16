@@ -596,5 +596,44 @@
       "runtime_verified": false
     },
     "strict_policy_verified": false
+  },
+  "heatmap_policy": {
+    "stock17": {
+      "missing_unconditional": {
+        "sysfs_battery:file": [],
+        "sysfs_battery:dir": [],
+        "app_efs_file:file": [],
+        "app_efs_file:dir": []
+      },
+      "strict_policy_verified": false,
+      "runtime_verified": false
+    },
+    "trial": {
+      "missing_unconditional": {
+        "sysfs_battery:file": [
+          "getattr",
+          "open",
+          "read",
+          "write"
+        ],
+        "sysfs_battery:dir": [
+          "search"
+        ],
+        "app_efs_file:file": [
+          "create",
+          "getattr",
+          "open",
+          "read",
+          "write"
+        ],
+        "app_efs_file:dir": [
+          "add_name",
+          "search",
+          "write"
+        ]
+      },
+      "strict_policy_verified": false,
+      "runtime_verified": false
+    }
   }
 }

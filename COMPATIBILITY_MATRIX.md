@@ -233,3 +233,18 @@ Unconditional system_server rules cover battery file open/read/getattr,
 counter file open/read/getattr/write/create/setattr and parent directory
 search/write/add_name. No new grant indicated. Actual symlink resolution,
 parent traversal, DAC, live labels and successful writes remain unverified.
+
+### DZK6 heatmap service
+
+The system_ext API 33 mapping already declares telephony_prop_33_0
+at line 327. Only heatmap_default_33_0 and heatmap_default_exec_33_0
+need declarations. The trial retains the platform sysfs_usb label
+at /bus/usb/devices and leaves all access and assertion rules intact.
+
+DZK6 init.sec-heatmap.rc declares a core and charger service absent
+on DZI1. It references sec_auth battery nodes and EFS FactoryApp files.
+The temporary mixed policy lacks all 13 checked unconditional permissions
+for heatmap_default across sysfs_battery and app_efs_file. The equivalent
+DZK6 probe lacks none. The system_server result does not cover this
+separate domain. Do not assume the service can run or import broad
+donor EFS access. No service or battery protection was disabled.

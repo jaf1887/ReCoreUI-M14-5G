@@ -47,6 +47,10 @@ def probe(framework, hardware, files):
         subprocess.run(["./policy-tools/secilc39", "-m", "-M", "true", "-G", "-N",
                         "-c", "30", "-o", path, "-f", "/dev/null", *files],
                        pass_fds=(fd,), check=True)
+        if os.environ.get("RECORE_HEATMAP_PROBE") == "1":
+            from counter_policy import heatmap_access
+            return dict(missing_unconditional=heatmap_access("./policy-tools/counter_access", path, fd),
+                        strict_policy_verified=False, runtime_verified=False)
         if os.environ.get("RECORE_COUNTER_PROBE") == "1":
             import setools
             from counter_policy import inspect_counter
@@ -62,4 +66,7 @@ def probe(framework, hardware, files):
 
 
 if __name__ == "__main__":
-    print(json.dumps(probe(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:]), indent=2))
+    result = probe(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3:])
+    print(json.dumps(result, indent=2))
+    if any(result.get("missing_unconditional", {}).values()):
+        sys.exit(2)
