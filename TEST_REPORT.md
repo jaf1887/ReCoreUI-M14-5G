@@ -140,3 +140,7 @@ blocked. The DZK6 controller audit returned 2 with both candidates blocked.
 dynamic lookup classification. Running `bash build.sh --check-dispatch
 ~/recore9` returned 2. Four same-name direct paths resolved statically,
 two dynamic paths are unverified and six paths use different names.
+
+130 WSL tests passed. Stock SELinux service lookup audit found 11 of
+12 unconditional lookup combinations on each build. The missing pair
+was sbauth with HIDL VaultKeeper on both. Physical operation unverified.

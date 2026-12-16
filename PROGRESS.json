@@ -63,7 +63,8 @@
     "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats.",
     "Traced DZK6 early control sentinel branches and multistage CPU and GPU sensor selection.",
     "Traced the first DZK6 controller input use and added a read-only current type 3 DZI1 probe.",
-    "Compared M17 consumer closures with exact-name M14 security client providers without editing images."
+    "Compared M17 consumer closures with exact-name M14 security client providers without editing images.",
+    "Queried stock service labels and unconditional HAL lookup permissions for system_server, scs and sbauth."
   ],
   "pending": [
     "Input verification",
@@ -114,7 +115,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "5daca821c17d2657542926e6048382c5ffaed5c8",
+  "last_successful_commit": "fa555962fbd2a3bc6cbe6739b3474fa538ead32b",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -149,7 +150,8 @@
     "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots.",
     "122 WSL tests passed. Two identical health limit reports exit 2.",
     "125 host tests passed. Health exit 2. Windows and WSL ADB report no authorized device.",
-    "128 host tests passed. Dispatch exit 2. Four direct closures resolve statically. Two dynamic routes and six filename differences remain."
+    "128 host tests passed. Dispatch exit 2. Four direct closures resolve statically. Two dynamic routes and six filename differences remain.",
+    "130 WSL tests passed. Both stock policies lack an unconditional sbauth HIDL VaultKeeper lookup."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -203,7 +205,8 @@
     "~/recore9/health-skin.json",
     "~/recore9/health-limits.json",
     "~/recore9/health-controller.json",
-    "~/recore9/dispatch-routes.json"
+    "~/recore9/dispatch-routes.json",
+    "~/recore9/service-policy.json"
   ],
-  "next": "Check Android 17 SELinux service labels and stock client domains against target HIDL declarations. Keep all security service gates closed."
+  "next": "Compare actual DZI1 and DZK6 vendor service registration and init startup conditions. Keep the security clients unmodified."
 }

@@ -167,3 +167,15 @@ verify message semantics, linker namespaces, SELinux, or live services.
 The two Engmode lookups use dynamic loading. The six ICCC and UCM
 consumer paths request different names. Do not alias the libraries.
 All four transport changes remain open and the images are unchanged.
+
+### Stock SELinux service lookup evidence
+
+The DZI1 and DZK6 ODM policies each have unconditional find rules for
+system_server on all four reviewed HIDL and AIDL interfaces. For
+VaultKeeper, scs has both lookups. The sbauth domain has the AIDL
+lookup, with no unconditional HIDL lookup found in either policy.
+DZK6 init starts /system/bin/sbauth and the stock CIL transitions
+init via sbauth_exec to sbauth. The same-name library trial therefore
+remains blocked despite symbol resolution. No allow rules were added.
+These are stock policy queries. They do not prove effective mixed
+policy behavior, registration or successful Binder transactions.

@@ -329,3 +329,9 @@ It checks model, device, PDA, bootloader and enforcing status before
 reading thermalservice. It prints type 3 values and a literal SKIN name
 match flag only. Keep the live sample outside Git. A missing live section
 or invalid value prevents a result. This does not validate throttling.
+
+Run `/usr/bin/python3 scripts/port9/service_policy.py ~/recore9`
+with Ubuntu python3-setools. The read-only checker uses the DZI1 and
+DZK6 ODM precompiled policies and vendor service contexts. Exit 2
+means an unconditional lookup rule was absent. Review the affected
+domain before considering any provider change.

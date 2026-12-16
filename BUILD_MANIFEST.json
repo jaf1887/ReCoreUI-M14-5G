@@ -462,5 +462,19 @@
     },
     "resolved": 4,
     "runtime_verified": false
+  },
+  "stock_service_lookup": {
+    "m14-tree": {
+      "checked": 12,
+      "missing_unconditional": [
+        "sbauth/security.vaultkeeper/hidl"
+      ]
+    },
+    "m17-fixed": {
+      "checked": 12,
+      "missing_unconditional": [
+        "sbauth/security.vaultkeeper/hidl"
+      ]
+    }
   }
 }
