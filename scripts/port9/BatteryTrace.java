@@ -44,6 +44,31 @@ public final class BatteryTrace extends DexBackedDexFile {
             for (var cl : dex.getClasses()) {
                 String type = cl.getType();
                 for (var method : cl.getMethods()) {
+                    if (Boolean.getBoolean("batterySelector")) {
+                        var body = method.getImplementation();
+                        if (body == null) continue;
+                        boolean found = false;
+                        for (var op : body.getInstructions())
+                            if (op instanceof ReferenceInstruction ref &&
+                                ref.getReference().toString().endsWith("/sec_auth/qr_code")) found = true;
+                        if (!found) continue;
+                        System.out.println(method);
+                        int pc = 0;
+                        for (var op : body.getInstructions()) {
+                            var line = new StringBuilder().append(pc).append(" ").append(op.getOpcode());
+                            if (op instanceof org.jf.dexlib2.iface.instruction.OneRegisterInstruction reg)
+                                line.append(" v").append(reg.getRegisterA());
+                            if (op instanceof org.jf.dexlib2.iface.instruction.NarrowLiteralInstruction val)
+                                line.append(" literal=").append(val.getNarrowLiteral());
+                            if (op instanceof ReferenceInstruction ref)
+                                line.append(" ").append(ref.getReference());
+                            if (op instanceof org.jf.dexlib2.iface.instruction.OffsetInstruction jump)
+                                line.append(" target=").append(pc + jump.getCodeOffset());
+                            System.out.println(line);
+                            pc += op.getCodeUnits();
+                        }
+                        continue;
+                    }
                     if (Boolean.getBoolean("wireless")) {
                         boolean reader = type.equals("Lcom/android/server/battery/BattUtils;")
                             && method.getName().equals("readNode");

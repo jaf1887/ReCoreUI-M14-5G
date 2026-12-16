@@ -198,3 +198,12 @@ DZK6 lists both drivers in modules.load and declares both compatible
 nodes as okay in the 0–32 overlay. DZI1 lists neither driver and has
 neither compatible node in revisions 0, 1–2 or 3–32. Block direct
 migration of this interface. A load list cannot prove driver binding.
+
+DZI1 BattInfoManager and DZK6 BatteryService constructors probe the
+same QR paths in order. sec_auth_2nd selects type 3/count 2, sec_auth
+1/1, sbp-fg-2 4/2 and sbp-fg 2/1. When absent, DZI1 offsets 74–76
+and DZK6 offsets 763–767 assign 0/1. Preserve that stock fallback.
+The four additional high/low full-status paths in DZK6 services.jar
+are strings only. Their runtime use remains unverified. The separate
+sbauth reference to vk_key_status matches DZK6 sec-battery.ko only
+among the two ramdisk inventories.

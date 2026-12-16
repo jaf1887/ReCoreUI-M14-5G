@@ -1,6 +1,8 @@
 """Read-only AuthOn evidence from pinned stock images."""
 import hashlib
+import re
 import struct
+from zipfile import ZipFile
 import subprocess
 
 from board_trees import DTBO, nodes, table
@@ -10,6 +12,7 @@ from module_graph import ramdisk, BOOST
 def modules(data):
     offset = 0
     hits = []
+    status = []
     count = 0
     while True:
         header = data[offset:offset+110]
@@ -23,9 +26,11 @@ def modules(data):
         if not name.endswith(b"\0") or body+size > len(data):
             raise ValueError("truncated newc entry")
         if name == b"TRAILER!!!\0":
-            return dict(count=count, authon_modules=sorted(hits))
+            return dict(count=count, authon_modules=sorted(hits), status_modules=sorted(status))
         if name.endswith(b".ko\0"):
             count += 1
+            if b"vk_key_status" in data[body:body+size]:
+                status.append(name[:-1].decode())
             if b"authon" in data[body:body+size].lower():
                 hits.append(name[:-1].decode())
         offset = (body+size+3) & ~3
@@ -51,6 +56,20 @@ def declarations(archive, dtbo):
                 overlays=overlays)
 
 
+def framework_paths(jar):
+    paths = set()
+    with ZipFile(jar) as archive:
+        for item in archive.infolist():
+            if re.fullmatch(r"classes[0-9]*\.dex", item.filename):
+                data = archive.read(item)
+                if not data.startswith(b"dex\n"):
+                    raise ValueError("invalid framework dex")
+                paths.update(re.findall(rb"/sys/class/power_supply/sec_auth(?:_2nd)?/[a-z0-9_]+(?=\x00)", data))
+    if not paths:
+        raise ValueError("missing battery service paths")
+    return {path.decode() for path in paths}
+
+
 def scan(root):
     image = subprocess.check_output(["lz4", "-dc", root/"m17-parts/AP/vendor_boot.img.lz4"])
     if hashlib.sha256(image).hexdigest() != "b9d63abbe19e7f311092ed2487c046543c0a43f3c22230acecfef3c8674797e2":
@@ -73,7 +92,10 @@ def scan(root):
     if (hashlib.sha256(a).hexdigest() != DTBO or
             hashlib.sha256(b).hexdigest() != "0319495a2d3d79fe329dd1354ef8742bbe4bfccb153267258e7c1640c0aae0a9"):
         raise ValueError("unexpected stock overlay")
-    return dict(dzi1=modules(target), dzk6=modules(donor),
+    old, new = (framework_paths(root/tree/"system/system/framework/services.jar")
+                for tree in ("m14-tree", "m17-fixed"))
+    return dict(shared_paths=len(old & new), added_paths=sorted(new-old), removed_paths=sorted(old-new),
+                dzi1=modules(target), dzk6=modules(donor),
                 target_declarations=declarations(target, a),
                 donor_declarations=declarations(donor, b),
                 dzi1_boot_literal=b"authon" in boot.lower(),

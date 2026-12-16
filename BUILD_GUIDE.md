@@ -339,3 +339,17 @@ domain before considering any provider change.
 Run `python3 -B scripts/port9/service_startup.py ~/recore9` with lz4
 and both stock image sets. Compare selected init declarations, pinned
 daemon strings and module contents offline. No services are executed.
+
+Trace the stock battery selector with the existing dexlib2 installation.
+Run from the repository root in WSL.
+
+```bash
+R=~/recore9
+javac -cp '/usr/share/java/*' -d "$R/dex-tools" scripts/port9/BatteryTrace.java
+for t in m14-tree m17-fixed; do
+  java -DbatterySelector=true -cp "$R/dex-tools:/usr/share/java/*" BatteryTrace \
+    "$R/$t/system/system/framework/services.jar" > "$R/$t-selector.txt"
+  test -s "$R/$t-selector.txt" || exit 1
+done
+sha256sum "$R"/*-selector.txt
+```

@@ -479,15 +479,27 @@
   },
   "service_startup": {
     "authon": {
+      "shared_paths": 16,
+      "added_paths": [
+        "/sys/class/power_supply/sec_auth/high_batt_full_status_usage",
+        "/sys/class/power_supply/sec_auth/low_batt_full_status_usage",
+        "/sys/class/power_supply/sec_auth_2nd/high_batt_full_status_usage",
+        "/sys/class/power_supply/sec_auth_2nd/low_batt_full_status_usage"
+      ],
+      "removed_paths": [],
       "dzi1": {
         "count": 296,
-        "authon_modules": []
+        "authon_modules": [],
+        "status_modules": []
       },
       "dzk6": {
         "count": 293,
         "authon_modules": [
           "lib/modules/sec-auth-ds28e30.ko",
           "lib/modules/sec-auth-sle956681.ko"
+        ],
+        "status_modules": [
+          "lib/modules/sec-battery.ko"
         ]
       },
       "target_declarations": {
@@ -539,5 +551,9 @@
     "daemon_property_operand": "vendor.security.vaultkeeper.native=1",
     "runtime_registration_verified": false,
     "scope": "Selected system, system_ext and vendor etc/init RC files only"
+  },
+  "battery_selector_trace_sha256": {
+    "m14-tree-selector.txt": "eec8fb56cd20a81972bfefc41804bb5957c85364c8b83a0a9bfc9fa03a020996",
+    "m17-fixed-selector.txt": "9867390128ae2086f875fd3d17e640a97242fa1b06b83d3b7fb4c3f86964a57d"
   }
 }

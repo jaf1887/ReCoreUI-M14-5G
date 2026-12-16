@@ -151,3 +151,8 @@ module contents from filenames and rejects truncated records. Duplicate
 start declarations do not prove repeated execution. Hardware tests blocked.
 
 134 host tests passed, including rejection of an empty modules.load. Two extended startup reports matched.
+
+135 WSL tests passed. Two startup reports matched. Stock baksmali
+rejected DEX 041. BatteryTrace validated the original container and
+decoded both selectors without changing firmware. Trace hashes are
+in BUILD_MANIFEST.json. Branch comparison was manual.

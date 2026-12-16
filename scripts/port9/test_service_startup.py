@@ -37,7 +37,7 @@ on post-fs
 
         data = (entry(b"x.ko", b"AuthOn") + entry(b"authon.ko", b"other") +
                 entry(b"modules.load", b"authon") + entry(b"TRAILER!!!", b""))
-        self.assertEqual(modules(data), dict(count=2, authon_modules=["x.ko"]))
+        self.assertEqual(modules(data), dict(count=2, authon_modules=["x.ko"], status_modules=[]))
         for invalid in (data[:-6], b"invalid", data[:113]):
             with self.assertRaises(ValueError):
                 modules(invalid)
@@ -48,3 +48,14 @@ on post-fs
         with patch("authon.subprocess.check_output", return_value=b""):
             with self.assertRaisesRegex(ValueError, "missing module"):
                 declarations(b"", b"")
+
+    def test_framework_path_scope(self):
+        from authon import framework_paths
+        from io import BytesIO
+        from zipfile import ZipFile
+        jar = BytesIO()
+        prefix = b"/sys/class/power_supply/sec_auth/"
+        with ZipFile(jar, "w") as z:
+            z.writestr("classes2.dex", b"dex\n"+prefix+b"asoc\0"+prefix+b"truncated")
+            z.writestr("assets/ignored.dex", prefix+b"other\0")
+        self.assertEqual(framework_paths(jar), {prefix.decode()+"asoc"})
