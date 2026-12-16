@@ -322,3 +322,10 @@ Run `bash build.sh --check-board ~/recore9` in WSL with the module
 checker dependencies and device-tree-compiler (tested with 1.6.1).
 Use original DZI1 boot-f/{vendor_boot,dtbo}.img. Temporary overlay
 merges are discarded. The JSON describes static evidence only.
+
+On an authorized USB-connected SM-M146B running stock M146BXXSFDZI1,
+run `python3 scripts/port9/stock_thermal.py` from the host with ADB.
+It checks model, device, PDA, bootloader and enforcing status before
+reading thermalservice. It prints type 3 values and a literal SKIN name
+match flag only. Keep the live sample outside Git. A missing live section
+or invalid value prevents a result. This does not validate throttling.

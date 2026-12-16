@@ -130,3 +130,8 @@ unknown service hashes and package-private method parsing.
 122 WSL tests passed including early sentinel return, absent versus
 empty tempType and value precedence. Two --check-health runs produced
 identical reports, exit 2. Both health candidates remain blocked.
+
+125 host tests passed. The DZI1 reader tests use simulated output for
+cached entries, private names, invalid readings and the wrong device.
+Both ADB hosts reported zero authorized devices. Physical testing remains
+blocked. The DZK6 controller audit returned 2 with both candidates blocked.

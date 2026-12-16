@@ -61,7 +61,8 @@
     "Mapped exception coverage on six DZI1 startup paths and verified DZK6 network and usage callback split",
     "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback",
     "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats.",
-    "Traced DZK6 early control sentinel branches and multistage CPU and GPU sensor selection."
+    "Traced DZK6 early control sentinel branches and multistage CPU and GPU sensor selection.",
+    "Traced the first DZK6 controller input use and added a read-only current type 3 DZI1 probe."
   ],
   "pending": [
     "Input verification",
@@ -112,7 +113,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "37475cb9a764a75ffd3b768ddb806e43661b6ed2",
+  "last_successful_commit": "238ed91daa241cf66a4b4d7b996290c32fa5c837",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -145,7 +146,8 @@
     "115 WSL tests passed. --check-health exit 2. No handler on battery stub construction path.",
     "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector.",
     "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots.",
-    "122 WSL tests passed. Two identical health limit reports exit 2."
+    "122 WSL tests passed. Two identical health limit reports exit 2.",
+    "125 host tests passed. Health exit 2. Windows and WSL ADB report no authorized device."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -197,7 +199,8 @@
     "~/recore9/health-protection.json",
     "~/recore9/health-subscriptions.json",
     "~/recore9/health-skin.json",
-    "~/recore9/health-limits.json"
+    "~/recore9/health-limits.json",
+    "~/recore9/health-controller.json"
   ],
-  "next": "Check n5/r0.b invalid input behavior and actual M14 sample availability. Retain stock hardware policies."
+  "next": "Validate DZI1 type 3 and Samsung thermal callback availability on hardware. Advance Core security service compatibility while hardware is unavailable."
 }

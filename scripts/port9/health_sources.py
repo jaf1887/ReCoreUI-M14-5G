@@ -67,7 +67,7 @@ def audit(root, apk, digest):
         cp = str(root/"dex-tools/usr/share/java/*")+":/usr/share/java/*"
         name = "com/sec/android/sdhms/settings/k"
         subprocess.run(["java", "-cp", cp, "org.jf.baksmali.Main", "d", "--classes",
-                        "L"+name+";,Lu0/d;,Lu0/f;,Lp3/d;,Lp3/e;,La0/b;,La1/g0;,La1/m;,La1/t;,La1/p;,Lj5/u;,Lj5/y;,Ln5/i0;,Lk5/a1;,Lk5/z0;,Lj5/d4;,Lcom/sec/android/sdhms/settings/SiopExpression;,L"+ENUM+";", "-o", tmp, source], check=True)
+                        "L"+name+";,Lu0/d;,Lu0/f;,Lp3/d;,Lp3/e;,La0/b;,La1/g0;,La1/m;,La1/t;,La1/p;,Lj5/u;,Lj5/y;,Ln5/i0;,Lk5/a1;,Lk5/z0;,Lj5/d4;,Ln5/r0;,Lcom/sec/android/sdhms/settings/SiopExpression;,L"+ENUM+";", "-o", tmp, source], check=True)
         loader((base/(name+".smali")).read_text())
         scans = {tree: inventory(root/tree, base/"manifest.apk") for tree in ("m14-tree", "m17-fixed")}
         for tree, scan in scans.items():

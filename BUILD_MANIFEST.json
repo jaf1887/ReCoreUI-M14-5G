@@ -426,6 +426,12 @@
     "ssrm_default": false
   },
   "thermal_limit_paths": {
+    "controller": {
+      "first_sample_use": "target minus input",
+      "history_limit": 3,
+      "sentinel_check_before_subtraction": false,
+      "caller_filtering_verified": false
+    },
     "early_control_returns_for": [
       -888,
       -999

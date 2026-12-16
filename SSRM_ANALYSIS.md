@@ -277,3 +277,17 @@ The enabled j5/d4.n path reads Temperature.p (processed value plus
 shift) and passes a potentially adjusted input to n5/r0.b. The
 early-control sentinel return cannot establish safe behavior for this
 separate controller. No limits, sensor mappings or shifts were changed.
+
+### DZK6 multistage error history
+
+In n5/r0.b(D)D the first direct use of the incoming double is the
+subtraction from the controller target. A timing branch can return
+before sampling. The update path prepends the difference to a history
+of at most three values. No comparison against an invalid temperature
+precedes that subtraction. This leaves a risk if an upstream producer
+provides an invalid processed sample. It does not prove a bad sample
+reaches an active controller or establish a physical throttling failure.
+
+The stock probe distinguishes current Android HAL type 3 readings from
+cached ones. Android type 3 readings alone cannot establish delivery to
+Samsung ISehThermal callbacks, which use a separate interface.
