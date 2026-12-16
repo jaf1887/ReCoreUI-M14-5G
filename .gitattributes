@@ -1,0 +1,2 @@
+kernel/m14x/anykernel.sh text eol=lf
+scripts/build_m14x_rc3.sh text eol=lf

@@ -4,7 +4,7 @@
   "branch": "kernel/resukisu-v4.1.0",
   "commit": "ee9a379",
   "remote": "jaf1887/ReCoreUI-Nexus-M14-5G",
-  "lastUpdated": "2026-12-15T22:22:02.0545770+00:00",
+  "lastUpdated": "2026-12-16T08:40:27.004986+00:00",
   "milestones": [
     {
       "id": 1,
@@ -27,27 +27,52 @@
     {
       "id": 4,
       "name": "Repackage flashable kernel zip + SHA256SUMS",
-      "status": "done",
-      "evidence": "Local flashable zip verified: BCE1E627...A27AD (25,551,471 bytes) with matching SHA256SUMS"
+      "status": "failed-validation",
+      "evidence": "Published Image fails DZI1 module ABI. Device checking disabled."
     },
     {
       "id": 5,
       "name": "GitHub Actions workflow",
-      "status": "done",
-      "evidence": "GitHub Actions workflow committed and pushed to origin/kernel/resukisu-v4.1.0; triggers public Release on run"
+      "status": "partial",
+      "evidence": "Read-only source CI passes actionlint. Automatic publication of unchecked kernels removed. Guard and export parser tests passed locally."
     },
     {
       "id": 6,
       "name": "Publish GitHub Release",
-      "status": "done",
-      "evidence": "GitHub Release 483961387 published with all 4 assets uploaded and verified"
+      "status": "prerelease-only",
+      "evidence": "Published combined SHA256SUMS and incompatible build warning."
     },
     {
       "id": 7,
       "name": "Nexus Kernel Manager rebrand + debug APK",
-      "status": "done",
-      "evidence": "Manager debug APK + SHA256SUMS uploaded as release assets"
+      "status": "partial",
+      "evidence": "Public APK matches SHA256, v2 signature and Nexus Kernel Manager label. Kernel pairing unverified."
     }
   ],
-  "notes": "MIT attribution preserved. No automatic flashing/rooting/signature bypass. User flashes manually via Odin/TWRP."
+  "notes": "MIT attribution preserved. No automatic flashing/rooting/signature bypass. User flashes manually via Odin/TWRP.",
+  "releaseAudit": {
+    "release": 483961387,
+    "prerelease": true,
+    "warning": "DO NOT FLASH",
+    "checksum_file": "SHA256SUMS",
+    "installer_device_check": false,
+    "stock_build": "M146BXXSFDZI1",
+    "stock_modules": 297,
+    "incompatible_modules": 297,
+    "mismatched_exports": 1483,
+    "stock_layout": "0x0222dd63",
+    "released_layout": "0xedfc7a5c",
+    "physical_boot_verified": false
+  },
+  "next": "Inspect live WSL make and build.log in ~/nexus-rc3-dzi1. Check the final image with scripts/check_release_abi.py and run offline packaging. Do not republish the incompatible release.",
+  "candidate": {
+    "source": "906601a25962356b037817ed5deaa483b44b9233",
+    "bakasu": "239e1e8871b8fcd51a6e5b3002e0ba522fdd99fb",
+    "ak3": "41f04bdb4ee30a44e429c2c1131d5e8bb32b15f1",
+    "workspace": "~/nexus-rc3-dzi1",
+    "status": "compiling",
+    "config": "arch/arm64/configs/m14x_defconfig",
+    "stock": "M146BXXSFDZI1",
+    "physical_boot_verified": false
+  }
 }
