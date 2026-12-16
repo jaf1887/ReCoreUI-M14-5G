@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 
+import client_routes
 from client_contract import CLIENTS, binding, inspect
 
 
@@ -83,7 +84,7 @@ def audit(root):
         overlap[abi] = dict(matching_donor_exports=len(candidates & donor),
                             also_on_target=len(candidates & donor & target))
     differences = sorted(k for k in CLIENTS if old[k]["transport"] != new[k]["transport"])
-    return dict(stock_pairs=reports, transport_changes=differences, engmode_literal_counts=overlap,
+    return dict(client_routes=client_routes.compare(root, reports), stock_pairs=reports, transport_changes=differences, engmode_literal_counts=overlap,
                 runtime_verified=False,
                 scope="Loose system and product ELFs only. A path plus loader imports is a candidate.")
 

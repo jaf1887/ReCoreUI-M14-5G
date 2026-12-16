@@ -135,3 +135,8 @@ identical reports, exit 2. Both health candidates remain blocked.
 cached entries, private names, invalid readings and the wrong device.
 Both ADB hosts reported zero authorized devices. Physical testing remains
 blocked. The DZK6 controller audit returned 2 with both candidates blocked.
+
+128 WSL tests passed including strict resolution, SONAME mismatch and
+dynamic lookup classification. Running `bash build.sh --check-dispatch
+~/recore9` returned 2. Four same-name direct paths resolved statically,
+two dynamic paths are unverified and six paths use different names.

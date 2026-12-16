@@ -453,5 +453,14 @@
       "GPUFreqMax/multistage/SKIN": 1,
       "GPUFreqMax/value": 5
     }
+  },
+  "security_client_routes": {
+    "counts": {
+      "direct dependency": 4,
+      "dynamic lookup unverified": 2,
+      "different library name": 6
+    },
+    "resolved": 4,
+    "runtime_verified": false
   }
 }

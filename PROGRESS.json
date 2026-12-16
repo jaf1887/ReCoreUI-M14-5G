@@ -1,7 +1,7 @@
 {
   "objective": "ReCoreUI 9 Ultra — Genuine Android 17 M17 Port with S23 FE Galaxy AI Integration for Galaxy M14 5G",
   "phase": "Core compatibility",
-  "task": "Core health application and thermal policy compatibility",
+  "task": "Core framework security service compatibility",
   "completed": [
     "Fork",
     "Sparse checkout",
@@ -62,7 +62,8 @@
     "Verified DZK6 policy selector incompatibility and mapped HIDL registration plus missing sample fallback",
     "Decoded stock type 3 SKIN threshold arrays and traced DZK6 missing sample propagation into BatteryStats.",
     "Traced DZK6 early control sentinel branches and multistage CPU and GPU sensor selection.",
-    "Traced the first DZK6 controller input use and added a read-only current type 3 DZI1 probe."
+    "Traced the first DZK6 controller input use and added a read-only current type 3 DZI1 probe.",
+    "Compared M17 consumer closures with exact-name M14 security client providers without editing images."
   ],
   "pending": [
     "Input verification",
@@ -113,7 +114,7 @@
     }
   },
   "branch": "9.0-m17-ultra",
-  "last_successful_commit": "238ed91daa241cf66a4b4d7b996290c32fa5c837",
+  "last_successful_commit": "5daca821c17d2657542926e6048382c5ffaed5c8",
   "build": "Development. One unsigned system-only diagnostic client trial verified offline. No ROM package.",
   "tests": [
     "22 WSL fixture cases passed",
@@ -147,7 +148,8 @@
     "116 host tests passed. Two identical --check-health reports exit 2. Zero of three DZK6 policies parse with the M14 selector.",
     "119 WSL tests passed. --check-health exits 2. Type 3 thresholds differ across ten slots.",
     "122 WSL tests passed. Two identical health limit reports exit 2.",
-    "125 host tests passed. Health exit 2. Windows and WSL ADB report no authorized device."
+    "125 host tests passed. Health exit 2. Windows and WSL ADB report no authorized device.",
+    "128 host tests passed. Dispatch exit 2. Four direct closures resolve statically. Two dynamic routes and six filename differences remain."
   ],
   "artifacts": [
     "~/recore9/m14-lp/layout.json",
@@ -200,7 +202,8 @@
     "~/recore9/health-subscriptions.json",
     "~/recore9/health-skin.json",
     "~/recore9/health-limits.json",
-    "~/recore9/health-controller.json"
+    "~/recore9/health-controller.json",
+    "~/recore9/dispatch-routes.json"
   ],
-  "next": "Validate DZI1 type 3 and Samsung thermal callback availability on hardware. Advance Core security service compatibility while hardware is unavailable."
+  "next": "Check Android 17 SELinux service labels and stock client domains against target HIDL declarations. Keep all security service gates closed."
 }

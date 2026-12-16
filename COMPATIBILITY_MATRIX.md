@@ -156,3 +156,14 @@ apart resolve to MUIC, fuel gauge, charger and flash LED. Verify with
 `readelf -Wr mfd_sm5714.ko` and `aarch64-linux-gnu-objdump -dr mfd_sm5714.ko`.
 No proof of successful probe or active charging path yet. Preserve both
 driver families and validate supply names and readings on stock hardware.
+
+### Security client selection in the Core framework
+
+The read-only dispatch comparison substitutes only same-name DZI1 client
+and binding providers in memory. The original and candidate graphs
+both resolve the strong imports for the 32-bit and 64-bit VaultKeeper
+JNI libraries and the 64-bit scs and sbauth binaries. This does not
+verify message semantics, linker namespaces, SELinux, or live services.
+The two Engmode lookups use dynamic loading. The six ICCC and UCM
+consumer paths request different names. Do not alias the libraries.
+All four transport changes remain open and the images are unchanged.
