@@ -45,3 +45,19 @@ v2 signing. Its signer must be accepted legitimately. Never override
 signature verification. No SUSFS or stealth features are requested
 by the build wrapper. Keep upstream GPL, AnyKernel3 and project notices
 and provide corresponding sources with any binary distribution.
+
+## Replacement development build, 2026-12-16
+
+The pinned build completed Image, modules and DTBs. The ARM64 Image
+contains 7,946 exports. Its version records match all 13,633 checked
+kernel imports from 297 stock modules. Both layout CRCs are 0x0222dd63.
+Two guard tests passed. Two packaging runs on this Image produced
+identical ZIPs (21,325,050 bytes). Both sha256sum -c and unzip -t passed.
+
+- Image SHA-256 `f1bd64bb0b1caa0bd173721d022729bbdf5521839c83e54f10ad5dbb6d451c34`
+- Local ZIP SHA-256 `d4aefee77ea8b2030431a0753eb50fd2eb268b8f23796a8cb59857ff4b792b3e`
+
+Do not flash the older public ZIP. This local replacement has no
+physical boot, recovery, manager pairing or charging safety evidence.
+Binary F alone does not identify DZI1. A wrong boot image can prevent
+startup and cause data loss. Keep the stock boot chain and backups.
